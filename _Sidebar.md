@@ -1,9 +1,15 @@
-**Wildcard Pipeline**
-* [[Home]]
-* [[Getting Started]]
-* [[Module Reference]]
+### 📖 Wildcard Pipeline
 
-**Links**
-* [Main Repository](https://github.com/DumiFlex/ComfyUI-Wildcard-Pipeline)
-* [Bug Report](https://github.com/DumiFlex/ComfyUI-Wildcard-Pipeline/issues/new?template=bug_report.yml)
-* [Feature Request](https://github.com/DumiFlex/ComfyUI-Wildcard-Pipeline/issues/new?template=feature_request.yml)
+- [[Home]]
+- [[Quick Start]]
+
+### 🧩 Reference
+
+- [[Nodes]]
+- [[Modules]]
+- [[Concepts]]
+
+### 🔗 Links
+
+- [Main repo](https://github.com/DumiFlex/ComfyUI-Wildcard-Pipeline)
+- [Issues](https://github.com/DumiFlex/ComfyUI-Wildcard-Pipeline/issues)
