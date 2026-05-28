@@ -31,5 +31,7 @@ ComfyUI prompt nodes either (a) take a single literal string or (b) pick from a 
 
 - 📦 [Main repository](https://github.com/DumiFlex/ComfyUI-Wildcard-Pipeline)
 - 📖 [README](https://github.com/DumiFlex/ComfyUI-Wildcard-Pipeline/blob/main/README.md)
+- 💬 [Discord](https://discord.gg/BFYR9WQdVR) — chat + show-and-tell + fastest path to a response
+- 💭 [GitHub Discussions](https://github.com/DumiFlex/ComfyUI-Wildcard-Pipeline/discussions)
 - 🐛 [Issue tracker](https://github.com/DumiFlex/ComfyUI-Wildcard-Pipeline/issues)
 - 🤝 [Contributing guide](https://github.com/DumiFlex/ComfyUI-Wildcard-Pipeline/blob/main/CONTRIBUTING.md)
