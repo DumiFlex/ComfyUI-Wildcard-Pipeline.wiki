@@ -26,7 +26,7 @@ Weighted random pick from a pool of options. Writes the picked value to a `$vari
 
 - **Value** — the text that lands in the prompt when this option is picked.
 - **Weight** — relative likelihood. Weight 2 is twice as likely as weight 1. Weight 0 disables without deleting.
-- **Sub-category** — optional label for grouping (matrix-style filtering in constraints, easy bulk selection).
+- **Sub-categories** — one or more labels per option, for grouping (constraint matrix axes, bulk selection) and the per-instance category filter.
 - **Null option** — at most one per pool. When picked the wildcard resolves to an empty string ("no pick").
 
 **Per-instance options** (set on the canvas, override library defaults)
@@ -36,6 +36,16 @@ Weighted random pick from a pool of options. Writes the picked value to a `$vari
 - **Pinned mode** — lock to one specific option regardless of seed.
 - **Lock seed** — freeze the pick across loop iterations (every iter gets the same result).
 - **Hide from prompt** — mark the variable internal so it doesn't render in the Assembler.
+- **Category filter** — a sub-category boolean expression (`and` / `or` / `not`, parens; comma = OR, e.g. `feline and warm, not lynx`) that narrows the pool before the pick.
+- **Exclude null** — drop the null option for this instance.
+
+**Multi-pick**
+
+A wildcard can pick a *count* of options instead of one. Set **Pick** to a number or an `N–M` range (equal = fixed count), a **separator** that joins the picks, and **Allow repeats** (independent / with replacement — the default is unique, no repeats). The result is a list: a bare `$name` joins it with the separator, `$name.K` indexes it 0-based (`$colors.0`). The null option stays in the pool unless excluded — a Pick of `0–N` allows "maybe nothing".
+
+**Nested references**
+
+An option's value can embed a `@{uuid}` reference to another wildcard ("nested wildcard"), with the `:filter` (sub-category boolean) and `!null` segments, plus inline `{a|b}` picks — e.g. `@{abcd1234:warm}`. On the wildcard surface `@{}` refs + `{a|b}` picks resolve, but `$var` reads do **not** (a wildcard is a producer). See [[Concepts]] → the `$variable` pipeline for the full token grammar + surface gate.
 
 **Constraint interaction**
 
@@ -112,6 +122,10 @@ When no branch matches, the rule's **else** action fires (or skips if no else de
 - Override the value any specific action writes (instance-only).
 - Reorder rules.
 
+**Nested references in actions**
+
+A rule's **action value** is fully resolved when the rule fires — it can embed `@{uuid}` wildcard refs (with `:filter` / `!null`), inline `{a|b}` picks, and `$vars`, e.g. `$accent = cinematic lighting, @{abcd1234:dramatic}`. The **condition value** stays a plain literal / `$var` comparison (refs + picks there are not resolved). See [[Concepts]] → the `$variable` pipeline.
+
 ---
 
 ## Constraint
@@ -134,11 +148,15 @@ The only module that writes no `$variable`. Watches a **source** wildcard's pick
 - **Matrix** rules sit at the sub-category × sub-category level — broad nudges (feline → intense).
 - **Exceptions** are per-option overrides (tiger → sleepy = Exclude). Exceptions win when both apply to the same pick.
 
-**Stack order**
+**Stack order + reach**
 
-The Constraint must sit **after** its source wildcard and **before** its target wildcard. Position controls which target instance it claims — each constraint is a one-shot, consuming the first downstream target wildcard it finds.
+The Constraint must sit **after** its source wildcard and **before** its target wildcard. By default it re-weights **every** matching target instance downstream; a per-instance **Target reach** selector narrows that to the **first**, the **next N**, or specific **picked** targets (direct instances or nested-ref carriers). A reach that covers no reachable target is flagged `constraint_orphan_target`.
 
-See [[Concepts]] → Constraints in depth for the full picture (carrier-via-nested-ref, never-fired warnings, multi-instance targeting).
+**Reattach a broken axis**
+
+If the source or target wildcard is missing from your library, that axis is *stranded* — the editor shows the dead uuid and locks the matrix read-only. **Reattach** re-points it at a local wildcard (or downloads the missing one from the community); the matrix + exceptions remap onto the new wildcard's sub-categories.
+
+See [[Concepts]] → Constraints in depth for the full picture (target reach, carrier-via-nested-ref, never-fired warnings).
 
 ---
 

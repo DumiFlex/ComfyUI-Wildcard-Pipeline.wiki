@@ -18,11 +18,26 @@ Every module in a Context publishes one or more `$variables` (except constraints
 
 The Prompt Assembler is the consumer: its template string mentions `$variables`, and the engine fills them in at run time.
 
-**Three syntaxes that appear in templates / option values:**
+**The token syntaxes that appear in templates, option values, and rule values:**
 
-- `$varname` — substitute the value of `$varname` from the context.
-- `{a|b|c}` — inline pick from a literal alternation list, evaluated at render time.
-- `@{uuid}` or `@{uuid#name}` — reference a library module by its uuid (the `#name` segment is cached for diagnostics when the library row is missing). Used by constraints + nested-ref tooling.
+- `$varname` — substitute the value of `$varname` from the context. `$varname.K` indexes a multi-pick result (0-based, e.g. `$colors.0`); a bare `$varname` joins the whole list with its separator.
+- `{a|b|c}` — inline pick from an alternation list, evaluated at render time. Weight an arm with `N::value` (`3::cat|dog`); escape a literal `$` / `@` / `{` as `$$` / `@@` / `{{`.
+  - **Multi-pick** — `{N$$sep$$a|b|c}` picks N arms joined by `sep`; `{N-M$$sep$$…}` picks a random count in the N–M range. Add `~` for *independent* (with replacement — arms may repeat): `{N~$$…}`. The default is *unique* (no repeats).
+  - **Nested arms** — an inline pick's arms are resolved recursively, so they can themselves contain `$vars`, `@{}` refs, and further `{…}` picks (subject to the surface gate below).
+- `@{uuid}` — reference another library module by its 8-hex uuid. Optional, combinable segments: `@{uuid#name}` caches a display name (shown if the row goes missing), `@{uuid:filter}` narrows a referenced wildcard's pool by a sub-category boolean expression (`warm or cool`), `@{uuid!null}` drops the null option. Full form: `@{abcd1234#Mood:calm or intense!null}`.
+
+**Not every token resolves on every surface.** Each module resolves only the tokens that make sense for it; anything else is left as literal text:
+
+| Surface | `$var` read | `@{uuid}` ref | `{a\|b}` pick |
+|---|:---:|:---:|:---:|
+| Wildcard option value | — | ✓ | ✓ |
+| Combine template | ✓ | literal | ✓ |
+| Derivation **action** value | ✓ | ✓ | ✓ |
+| Derivation **condition** value | ✓ | — | — |
+| Fixed Values value | — | — | ✓ |
+| Prompt Assembler template | ✓ | literal | literal |
+
+Wildcards are *producers* — they don't read `$vars`. The Assembler is seedless, so picks/refs in its template render verbatim. Derivation **action** values now resolve `@{}` refs (a rule can inject a nested wildcard's pick); derivation **conditions** stay plain comparisons.
 
 ---
 
@@ -100,6 +115,21 @@ If you have two `$mood` wildcards downstream of the constraint and want to influ
 ### Carrier-via-nested-ref
 
 A wildcard option whose value contains `@{uuid}` references a downstream wildcard "nested" inside it. A constraint targeting that nested wildcard fires when the **carrier** option is picked. The wiki UI flags carriers with a `↪×N` collapsed chip so you can drill into which constraints route through which option.
+
+### Target reach
+
+By default a constraint re-weights **every** matching target instance downstream. A per-instance **Target reach** selector narrows that:
+
+- **All** *(default)* — every downstream target instance.
+- **First** — only the first target instance after the constraint.
+- **Next N** — the next N target instances (a count).
+- **Pick** — only specific target rows you select (direct instances, or nested-ref carriers).
+
+A constraint whose reach covers zero reachable targets is flagged `constraint_orphan_target`.
+
+### Reattaching a broken axis
+
+If a constraint's source or target wildcard isn't in your library — you installed the constraint without its wildcards, or deleted one — that axis is **stranded**: the editor shows the dead uuid and locks the matrix read-only. **Reattach** re-points the axis at a local wildcard (or downloads the missing one from the community); the matrix + exceptions remap onto the new wildcard's sub-categories.
 
 ### "Never fired" warning
 
