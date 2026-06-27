@@ -67,6 +67,15 @@ Every Context node has a `seed` input. At generation time each module gets its o
 
 Any single module can flip its **Lock seed** runtime toggle. That module always makes the same pick regardless of the Context seed — useful for holding a background style or art direction steady while everything else varies. Locked modules are also unaffected by `WP Context Loop`'s per-iteration variation.
 
+### Seed scope: vary vs hold
+
+Inside a loop, each module decides whether it rides the per-iteration seed or the run's base seed. Wildcard, combine and fixed-values modules carry a **Hold across run** runtime toggle:
+
+- **Vary** (default) — the module re-rolls every iteration, so its pick changes across the batch.
+- **Hold across run** — the module rides the run's base seed, making the *same* pick on every iteration of a run, then a fresh pick next run. No manual lock needed.
+
+Hold is the "keep this element steady for the whole batch, re-roll next time" switch — distinct from a locked seed, which freezes the pick for good (every run, not just within one).
+
 ### Loop flow
 
 Drop a `WP Context Loop` in front of your Context and one Generate runs the whole chain N times in a single click — each iteration with its own seed and its own fresh roll of wildcards. The **Variation strategy** controls how those per-iteration seeds spread:
@@ -93,6 +102,43 @@ Inside each loop iteration, two `$variables` are available:
 - `$iteration_total` — total runs, constant per iter.
 
 Both are **internal by default** so they help downstream modules without leaking into the rendered prompt. Flip the `internal` toggle off in the loop config if you want them to appear.
+
+### Per-iteration seed locks
+
+Both `WP Context Loop` and `WP Seed List` carry a **Per-iteration seeds** button that opens the seed list for the run. From there:
+
+- Lock any single iteration to a fixed seed (the rest stay derived), or **Lock all** / **Unlock all**.
+- **Copy** / **Paste** the series as `#N: seed` text (Alt-click Copy grabs only the locked rows).
+- **Prev** — lock the seed an iteration *actually used on the previous run*, not the upcoming one.
+
+`Prev` is the one to use after a run you liked: with control-after-generate set to *randomize*, the base seed has already rotated, so the list's upcoming seeds won't reproduce what you just saw. Prev pins last run's seed — greyed out until a run has happened (and, on the loop, until **Override seed** is on).
+
+---
+
+## Per-iteration overrides
+
+A `WP Context Loop` fans the chain into N passes ("frames"). By default every frame resolves from the same **base** settings. An **override** is a per-frame exception — a single frame gets a different value while the rest keep the base. Think keyframes: most of the run follows the base; you pin only the spots that need to differ.
+
+### Editing a frame
+
+The loop widget carries an **edit frame** chip row: `base`, then `#1 #2 #3 …` up to the count. Pick a frame chip and the module editors switch to editing *just that frame* — open any module, change it, and the change is recorded as that frame's override, not the base. Switch back to `base` to edit the default every un-pinned frame uses.
+
+Overrides are sparse (a frame stores only the fields you changed) and **instance-level** — they patch how a module resolves (the pick, the lock, the template text, enable/disable), not its structure. Adding/removing a wildcard option, or changing a module's identity, always edits the base. A per-row badge marks which frames diverge; **revert to base** clears a frame's override.
+
+### What you can override
+
+- **Wildcard pick** — pin one frame's option while the rest re-roll.
+- **Combine template / fixed value** — give a frame its own text or value.
+- **Seed lock** — lock a module's seed on one frame only (the others keep varying).
+- **Enable / disable** — run a module only on some frames, or skip it on others.
+
+### Per-frame enable / disable
+
+The enable checkbox is frame-aware: effective state = the per-frame setting if you set one, else the base on/off. So **base on + frame off** skips select frames, and **base off + frame on** introduces a module on just a couple of frames. A skipped frame still produces an image; `WP Debug` distinguishes a per-frame skip from a globally-disabled module.
+
+### Per-frame seed lock
+
+Locking a module's seed while a frame chip is active pins the seed for *that frame only*. That's the difference between "hold one element steady across the batch" (lock at base) and "make frame #4 reproducible but let the rest roam" (lock on #4). While a frame is active the run-level toggles (**Hide from prompt**, **Hold across run**) are disabled — those apply to every frame, so switch to `base` to change them.
 
 ---
 

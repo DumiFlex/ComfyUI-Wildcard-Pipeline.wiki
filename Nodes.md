@@ -38,6 +38,7 @@ The heart of the pack. Holds a stack of modules (wildcards, fixed values, combin
 - **Chain two Contexts** to layer overrides (downstream wins).
 - **Drop a bundle** for a reusable group of modules.
 - **Add a Context Loop in front** to roll N variations from a single Generate.
+- **Hold across run** on a module makes it ride the base seed — same pick every iteration (the "steady this batch" switch); the loop's **edit frame** selector then gives one frame its own pick / lock / enable. See [[Concepts]] → Per-iteration overrides.
 
 ---
 
@@ -69,6 +70,11 @@ The loop publishes two `$variables` to each iteration: `$iteration` (1-based cur
 *A 2×2 grid showing four iterations rendered through KSampler, each labelled `iteration N of 4`.*
 
 > **Same prompt + same seed = same image.** Wire a [WP Seed List](#wp-seed-list) alongside the loop so every iteration also gets its own seed.
+
+**Per-iteration control**
+
+- **Per-iteration seeds** — opens the seed list for the run: lock individual iterations, **Lock/Unlock all**, **Copy/Paste** the series (`#N: seed`), or **Prev** to lock the seed an iteration actually used on the previous run. These locks take effect when **Override seed** is on.
+- **Edit frame** — the `base / #1 #2 …` chip row. Pick a frame and the module editors record a per-frame override (a pinned pick, a tweaked template, a per-frame seed lock or enable/disable) for just that frame. See [[Concepts]] → Per-iteration overrides.
 
 ---
 
@@ -115,6 +121,10 @@ WP Context Loop ──loop_config──► WP Seed List ──seed[]──► KS
 ```
 
 Both lists fan out in lockstep — iteration N's prompt pairs with seed N. See [[Concepts]] → Seeds and Loops.
+
+**Per-iteration seed locks**
+
+The **Per-iteration seeds** button opens the seed list: pin any iteration to a fixed seed (the rest stay derived), **Lock all** / **Unlock all**, **Copy** / **Paste** (`#N: seed` text), or **Prev** to lock the seed an iteration used on the previous run. Prev is greyed out until the node has produced a series at least once.
 
 ---
 
