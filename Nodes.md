@@ -38,7 +38,7 @@ The heart of the pack. Holds a stack of modules (wildcards, fixed values, combin
 - **Chain two Contexts** to layer overrides (downstream wins).
 - **Drop a bundle** for a reusable group of modules.
 - **Add a Context Loop in front** to roll N variations from a single Generate.
-- **Hold across run** on a module makes it ride the base seed — same pick every iteration (the "steady this batch" switch); the loop's **edit frame** selector then gives one frame its own pick / lock / enable. See [[Concepts]] → Per-iteration overrides.
+- **Hold across run** on a module makes it ride the base seed — same pick every iteration (the "steady this batch" switch); toggle it from the module's Runtime settings or straight from the row's right-click menu. The loop's **edit frame** selector then gives one frame its own pick / lock / enable. See [[Concepts]] → Per-iteration overrides.
 
 ---
 
