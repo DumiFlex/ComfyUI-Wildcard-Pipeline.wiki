@@ -69,10 +69,10 @@ Any single module can flip its **Lock seed** runtime toggle. That module always 
 
 ### Seed scope: vary vs hold
 
-Inside a loop, each module decides whether it rides the per-iteration seed or the run's base seed. Wildcard, combine and fixed-values modules carry a **Hold across run** runtime toggle:
+Inside a loop, each module decides whether it rides the per-iteration seed or the run's base seed. Wildcard, combine, fixed-values and derivation modules carry a **Hold across run** runtime toggle:
 
 - **Vary** (default) — the module re-rolls every iteration, so its pick changes across the batch.
-- **Hold across run** — the module resolves once at the first iteration and reuses that exact *value* every iteration, then re-rolls next run. It holds the resolved value, not just the seed: a constrained wildcard keeps its option even as the constraint reshapes the pool, and nested `@{}` refs stay frozen too — `@{color} jeans` that lands on "green jeans" stays "green jeans" all run. No manual lock needed. Flip it from the module's Runtime settings, or right-click the row and pick **Hold across run** for a two-click toggle.
+- **Hold across run** — the module resolves once at the first iteration and reuses that exact *value* every iteration, then re-rolls next run. It holds the resolved value, not just the seed: a constrained wildcard keeps its option even as the constraint reshapes the pool, and nested `@{}` refs stay frozen too — `@{color} jeans` that lands on "green jeans" stays "green jeans" all run. A held derivation freezes its derived output the same way — even if the inputs it reads keep changing across the batch. No manual lock needed. Flip it from the module's Runtime settings, or right-click the row and pick **Hold across run** for a two-click toggle.
 
 Hold is the "keep this element steady for the whole batch, re-roll next time" switch — distinct from a locked seed, which freezes the pick for good (every run, not just within one).
 
