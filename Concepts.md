@@ -84,6 +84,8 @@ Drop a `WP Context Loop` in front of your Context and one Generate runs the whol
 - **Sequential** — `base, base+1, base+2, …`. Adjacent iterations feel related and drift gradually.
 - **Stride** — large prime jumps. Wide spread, deterministic.
 
+To compare chosen options instead of random rolls, use the loop's **Sweep combinations** menu: it runs every combination of the wildcard options you pick, one iteration each, and can hold everything else steady. See [[Nodes]] → WP Context Loop.
+
 ### Sampler seeds inside a loop
 
 The loop emits a **list of prompts** — one per iteration. Downstream samplers run once per prompt. But a standard KSampler takes a single INT seed (not a list), so every iteration is sampled with that same seed. If two iterations happen to roll the same prompt string, the sampler produces the same image for both.

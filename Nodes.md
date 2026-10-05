@@ -75,6 +75,19 @@ The loop publishes two `$variables` to each iteration: `$iteration` (1-based cur
 
 - **Per-iteration seeds** — opens the seed list for the run: lock individual iterations, **Lock/Unlock all**, **Copy/Paste** the series (`#N: seed`), or **Prev** to lock the seed an iteration actually used on the previous run. These locks take effect when **Override seed** is on.
 - **Edit frame** — the `base / #1 #2 …` chip row. Pick a frame and the module editors record a per-frame override (a pinned pick, a tweaked template, a per-frame seed lock or enable/disable) for just that frame. See [[Concepts]] → Per-iteration overrides.
+- **Sweep combinations** — compare chosen options instead of random rolls. See below.
+
+**Sweep combinations**
+
+Open **Sweep combinations** on the loop node and switch it on. Pick one or more wildcards from the WP Context nodes after the loop, tick which of their options to include, and one Generate runs **every combination**, one frame each. Sweeping `$hair` (red, blonde, black) against `$mood` (calm, joyful, brooding) makes 9 prompts: red + calm, red + joyful, red + brooding, blonde + calm, and so on.
+
+| Setting | What it does |
+|---|---|
+| **Wildcards + options** | Each swept wildcard is one axis. The first axis changes slowest and the last fastest, so two axes read like a grid (row = first, column = second). Use the arrow to reorder. |
+| **Limit** | Most frames a sweep runs (default 64, max 999). When the combinations outnumber it, the first ones in order run and the menu says so. |
+| **Hold other picks** | On by default: everything you didn't sweep keeps the same pick on every frame, so only the swept wildcards change. Off: the rest re-rolls per frame as in a normal loop. |
+
+The menu shows the total and lists every frame before you run; the node's button shows the frame count, and **Count** follows it. Each frame pins the swept wildcards like pinning an option by hand, so their tag axes still roll and constraints they drive still apply downstream (the swept wildcard itself isn't re-weighted by constraints). Frame bypass and per-frame overrides work as usual. Keep the sampler on one fixed seed for a clean comparison.
 
 ---
 
