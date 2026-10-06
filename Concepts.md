@@ -212,6 +212,7 @@ A non-blocking advisory scanner walks every WP_Context on the graph and flags po
 - **`shadows_upstream`** — a module overrides an upstream `$var`. Often intentional; informational only.
 - **`duplicate_variable`** — two modules in the same Context write the same `$var`. Last one wins.
 - **`constraint_orphan_source` / `constraint_orphan_target`** — constraint's source/target uuid not in the catalog or no matching instance.
+- **`constraint_excludes_all`** ("rules out all") — for some source value, the constraint rules out every option of its target (excluded, shut out by an Only rule, or weighted 0) and the target has no fallback, so it would come out empty. The hover message lists those source values. Allow an option for them or give the target a fallback.
 - **`constraint_never_applied`** *(runtime)* — constraint ran but its target never came up.
 
 ![Warning surface](Images/conflicts-warning.png)

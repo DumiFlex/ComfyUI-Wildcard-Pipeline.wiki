@@ -178,6 +178,8 @@ The only module that writes no `$variable`. Watches a **source** wildcard's pick
 
 The Constraint must sit **after** its source wildcard and **before** its target wildcard. By default it re-weights **every** matching target instance downstream; a per-instance **Target reach** selector narrows that to the **first**, the **next N**, or specific **picked** targets (direct instances or nested-ref carriers). A reach that covers no reachable target is flagged `constraint_orphan_target`.
 
+A constraint that, for some source value, rules out every option of its target is flagged **rules out all** on the canvas when the target has no fallback option: that target would come out empty for those values.
+
 **Reattach a broken axis**
 
 If the source or target wildcard is missing from your library, that axis is *stranded* — the editor shows the dead uuid and locks the matrix read-only. **Reattach** re-points it at a local wildcard (or downloads the missing one from the community); the matrix + exceptions remap onto the new wildcard's sub-categories.
