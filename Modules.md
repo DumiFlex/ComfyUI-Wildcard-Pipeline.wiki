@@ -56,6 +56,27 @@ Place a [Constraint](#constraint) module *between* a source wildcard and this on
 
 *Source → Constraint → Target. The pink left-border on the constraint + target row visually pairs them; the constraint claims the first instance of `$mood` downstream of itself.*
 
+**Importing wildcard packs (A1111 / Forge)**
+
+Open **Import / Export → Wildcard packs** and choose a folder, files or a `.zip`, or drop them on the page (a pack dropped on the Import tab opens here too). It reads Dynamic Prompts, Prompt Post-Processor (PPP) and Impact Pack wildcards: `.txt` lists, `.yaml` / `.yml` and `.json` files, and `.zip` packs of them. Three steps: load the pack, review the plan, then pick what to import (everything starts selected).
+
+![Wildcard pack review](Images/wildcard-import.png)
+
+*Billions of Wildcards in review: 2,653 lists become 935 wildcards, 1,896 of them merged into 190 tagged wildcards. Open here: clothings/regular, 12 lists merged into one wildcard with a gender tag group (female, male, unisex) and a garment group.*
+
+- **Names**: each list is named by its path the way `__name__` finds it: `animals/cats.txt` → `animals/cats`, YAML `clothing: { tops: [...] }` → `clothing/tops`. A list that isn't merged becomes its own wildcard; the variable is the last part (`$cats`, `$tops`).
+- **Merging related lists** (on by default): a folder of small lists becomes one wildcard, like one you'd build by hand. `hair/colors/red.txt`, `blonde.txt` and `dark.txt` become one `hair/colors` wildcard tagged `red`, `blonde`, `dark`. Each folder level is a tag group, and same-named lists in sibling folders share a tag: `female/footwear` and `male/footwear` give a *gender* group and a `footwear` tag. A folder merges with at least two lists, up to 1,000 options and three levels; bigger folders split into subfolders. Entry points stay separate, and so does a list that points at another list in the same folder (a wildcard can't reference itself). Open a merged row to see each list with its tags, and click **Keep these lists separate** to undo it for that folder.
+- **Roles**: *entry points* build a prompt from other wildcards and nothing else uses them (what you drop on a Context); *compositions* build on other wildcards and are used by one; *vocabulary* is a plain list; *groups* are made for globs and folder references.
+- **Carries over**: each wildcard is *Exact*, *Close* (same outputs, a setting or label didn't carry over) or *Needs a look* (some text renders differently). Open a row to see why.
+- **Domains, category and tag**: domains are the top folders or YAML top keys; each gets a category unless you type one for all, plus a library tag for the whole pack (starts as the pack name).
+- **Bundles** (on by default): only the entry points go into bundles, one per domain inside a pack bundle. Lists stay in the library, reached through references, so dropping a bundle rolls the pack's prompts, not every list. A pack of plain lists gets no bundles.
+- **References**: `__other__` becomes an `@{}` chip to the imported wildcard; a reference to a merged list points at the merged wildcard filtered by its tags (`female and footwear`), so it still draws from that list. Globs (`__animals/*__`) and Impact parent keys (`__clothing__`) become a group wildcard that picks one matching wildcard, weighted by option count. PPP filters (`__colors'warm'__`) become a chip filter.
+- **Choices**: `{a|b}`, `{2::a|b}`, `{2$$a|b|c}` and `__2$$name__` (two different values of `name`) keep working; open ranges like `{-2$$…}` are filled in, `{~…}` samplers pick at random, and the default separator is a comma.
+- **Weights, labels, fallbacks**: `3::text`, PPP labels (`'summer, casual'::text`) and PPP's `else` choice become weights, sub-categories and the fallback. A line written twice becomes one option with twice the weight.
+- **Comments and encoding**: `#` lines (also inside multi-line YAML prompts) become the module description and ` # trailing` comments are cut; UTF-8 and Windows-1252 both read.
+
+Rows marked *Needs a look* list what changed: PPP `if` conditions are removed (the choice stays), `${name}` variables stay as plain text because a wildcard can't read a variable (rebuild that part with a Combine), template arguments like `__name(var=value)__` are dropped, and unknown references stay as plain text. You can leave single files out and press **Apply** to convert again. Importing the same pack again finds what you already have instead of adding copies.
+
 ---
 
 ## Fixed Values
