@@ -168,7 +168,7 @@ Fills `$var` placeholders in a template string with values from the upstream Con
 
 ## WP Prompt Cleaner
 
-Rule-based post-processor for an assembled prompt — collapses whitespace, drops orphan punctuation, deduplicates tags (exact + fuzzy), filters a custom blocklist.
+Rule-based post-processor for an assembled prompt — collapses whitespace, drops orphan punctuation, removes empty `()` groups, merges nested weights, tidies LoRA tags, deduplicates tags (exact + fuzzy), filters a custom blocklist.
 
 ![Cleaner with rule histogram](Images/wp-prompt-cleaner.png)
 
@@ -179,9 +179,19 @@ Rule-based post-processor for an assembled prompt — collapses whitespace, drop
 | Control | What it does |
 |---|---|
 | **Mode** | `tags` (split on `,`) or `text` (whole-string trim). |
-| **Intensity** | `gentle` (whitespace only), `balanced` (+ punct + exact dedupe), `aggressive` (+ fuzzy dedupe). |
+| **Intensity** | `gentle` (whitespace only), `balanced` (+ empty groups, LoRA spacing, punct, exact dedupe), `aggressive` (+ merge weights, fuzzy dedupe). |
 | **Rules** | Per-rule toggles override the intensity preset. |
 | **Blocklist** | Custom list of tags to drop. Auto-enables when entries are present. |
+
+**Prompt syntax rules**
+
+| Rule | Example | Preset |
+|---|---|---|
+| **empty groups** | `red (), dress` → `red, dress`; `(:1.2)`, `[]`, `( , )` removed | balanced |
+| **merge weights** | `((a:1.1):1.2)` → `(a:1.32)`, `((a))` → `(a:1.21)`, `(a:1.0)` → `a` | aggressive |
+| **LoRA spacing** | `&lt; lora : x : 0.8 &gt;` → `&lt;lora:x:0.8&gt;`, `girl&lt;lora:x:1&gt;` → `girl &lt;lora:x:1&gt;` | balanced |
+
+Escaped `\(` `\)` stay literal, LoRA and embedding names are never edited, and if the brackets don't balance the bracket rules leave the prompt as written. Merging only happens when the inner group is everything inside the outer one, so the weights mean the same thing.
 
 ---
 
