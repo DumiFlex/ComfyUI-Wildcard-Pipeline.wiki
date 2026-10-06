@@ -7,6 +7,7 @@ Every WP_* node the pack registers, in the order you'd typically wire them.
 | [WP Context](#wp-context) | Roll a stack of modules into a `$variable` context |
 | [WP Context Loop](#wp-context-loop) | Emit N Contexts so the chain auto-iterates per run |
 | [WP Context Injector](#wp-context-injector) | Lift external node outputs into named `$variables` |
+| [WP Model Info](#wp-model-info) | Name the loaded checkpoint (`$model_family`, `$model_variant`) so rules can branch on it |
 | [WP Seed List](#wp-seed-list) | Emit N derived seeds — one per loop iteration |
 | [WP Prompt Assembler](#wp-prompt-assembler) | Fill `$var` placeholders in a template string |
 | [WP Prompt Cleaner](#wp-prompt-cleaner) | Rule-based cleanup of a prompt string |
@@ -103,6 +104,36 @@ Lift any ComfyUI node output (a multiline String, an INT from another sampler, e
 
 - Patch a single `$variable` without adding a full Context node.
 - Bring in an external value (a sampler's chosen step count, an injected username) as a `$var` so the prompt template can read it.
+
+---
+
+## WP Model Info
+
+Reads the loaded checkpoint into the Context so derivations and constraints can branch on it: Pony gets these LoRAs and tags, Illustrious gets those.
+
+![WP Model Info node](Images/wp-model-info.png)
+
+*WP Model Info after a run: the detected values with where each came from, and the variant rules with the matching rule lit.*
+
+It writes three variables:
+
+- **`$model_family`** — the architecture, read from the model itself (`sd15`, `sdxl`, `flux`, `sd3`, …). Needs the **model** input.
+- **`$model_variant`** — the fine-tune line, read from the file name by the **variant rules** (`pony`, `illustrious`, `noobai`, `animagine`, or empty). Pony and Illustrious are both SDXL underneath, so only the file name tells them apart.
+- **`$model_name`** — the file name without folders or extension.
+
+**Wiring**
+
+Put it first: `Load Checkpoint → MODEL → WP Model Info → context → WP Context`. It finds the file name by following the MODEL wire back to the loader, through LoRA loaders and other patches, so nothing needs converting to an input. If a node that loads LoRAs *from the prompt* sits on the model, take MODEL from before it, or the graph loops. Its only output is the context; to use a value outside the pipeline, turn its globe off and put it in an Assembler template.
+
+**Detected** shows the three values and where each came from. Variant and name follow the loader's checkpoint as you change it; the family appears after the first run. The **globe** on each row decides whether the Assembler can use that variable: all three start internal, so later rules read them but the prompt and the Assembler's chips leave them out until you click the globe. Click a row's **pin** to use your own value instead (a file name when no model is wired, or a variant to try your Pony rules without switching checkpoint); click it again to go back to detection.
+
+**Variant rules** are `variant` + `pattern` rows: first match wins, case-insensitive, `|` for alternatives. The matching row lights up, a broken one is outlined in red and skipped, and **reset** brings back the shipped rules.
+
+**LoRAs per model** — the derivation editor's **LoRA by model** button adds a rule that sets `$loras` per `$model_variant`. Swap in your LoRA names and put `$loras` in the Assembler template.
+
+**Constraints from the model** — constraints react to wildcard picks, not variables. Make a wildcard (say *Model*) with options `pony` and `illustrious`, and set **Match variable** to `model_variant` in its node settings. It picks the matching option instead of rolling, so any constraint can use it as its source. Mark an option like `other` as the fallback for checkpoints your rules don't recognise.
+
+No schema change: shared modules that branch on these variables work on older versions too.
 
 ---
 

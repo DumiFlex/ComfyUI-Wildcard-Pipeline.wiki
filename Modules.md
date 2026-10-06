@@ -38,6 +38,7 @@ Weighted random pick from a pool of options. Writes the picked value to a `$vari
 - **Hide from prompt** — mark the variable internal so it doesn't render in the Assembler.
 - **Category filter** — a sub-category boolean expression (`and` / `or` / `not`, parens; comma = OR, e.g. `feline and warm, not lynx`) that narrows the pool before the pick.
 - **Exclude null** — drop the null option for this instance.
+- **Match variable** — instead of rolling, pick the option whose text equals a variable's value (ignoring case), e.g. `model_variant` from [WP Model Info](Nodes#wp-model-info). No match uses the fallback option, otherwise it rolls as usual. This is how a variable drives a constraint: the matched pick is a normal source pick.
 
 **Multi-pick**
 
@@ -121,6 +122,10 @@ When no branch matches, the rule's **else** action fires (or skips if no else de
 - Disable a whole rule, or just one branch within it.
 - Override the value any specific action writes (instance-only).
 - Reorder rules.
+
+**LoRA by model preset**
+
+The editor's **LoRA by model** button adds a ready-made rule for [WP Model Info](Nodes#wp-model-info): `$model_variant` equals `pony` → `$loras = &lt;lora:my_pony_lora:0.8&gt;`, `illustrious` → the Illustrious one, else empty. Replace the placeholder names and put `$loras` in your template.
 
 **Nested references in actions**
 
