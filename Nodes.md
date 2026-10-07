@@ -11,6 +11,7 @@ Every WP_* node the pack registers, in the order you'd typically wire them.
 | [WP Seed List](#wp-seed-list) | Emit N derived seeds — one per loop iteration |
 | [WP Prompt Assembler](#wp-prompt-assembler) | Fill `$var` placeholders in a template string |
 | [WP Prompt Cleaner](#wp-prompt-cleaner) | Rule-based cleanup of a prompt string |
+| [WP Image Filter](#wp-image-filter) | Pause the run, pick which images (and their prompts) go on, and refine them first |
 | [WP Debug](#wp-debug) | Inspect snapshot, trace, picks, warnings |
 | [WP Var → Int / Float / Bool](#wp-var--int--float--bool) | Parse a typed value out of a `$variable` |
 
@@ -80,7 +81,7 @@ The loop publishes two `$variables` to each iteration: `$iteration` (1-based cur
 
 **Sweep combinations**
 
-Open **Sweep combinations** on the loop node and switch it on. Pick one or more wildcards from the WP Context nodes after the loop, tick which of their options to include, and one Generate runs **every combination**, one frame each. Sweeping `$hair` (red, blonde, black) against `$mood` (calm, joyful, brooding) makes 9 prompts: red + calm, red + joyful, red + brooding, blonde + calm, and so on.
+Open **Sweep combinations** on the loop node and switch it on. Pick one or more wildcards from the WP Context nodes after the loop, tick which of their options to include, and one Generate runs **every combination**, one frame each. Sweeping `$hair` (red, blonde, black) against `$mood` (calm, joyful, brooding) makes 9 prompts: red + calm, red + joyful, red + brooding, blonde + calm, and so on. Above each wildcard's options, **all** ticks every option, **none** clears them so you can tick just the few you want, and **enabled only** goes back to the wildcard's enabled options.
 
 | Setting | What it does |
 |---|---|
@@ -88,7 +89,7 @@ Open **Sweep combinations** on the loop node and switch it on. Pick one or more 
 | **Limit** | Most frames a sweep runs (default 64, max 999). When the combinations outnumber it, the first ones in order run and the menu says so. |
 | **Hold other picks** | On by default: everything you didn't sweep keeps the same pick on every frame, so only the swept wildcards change. Off: the rest re-rolls per frame as in a normal loop. |
 
-The menu shows the total and lists every frame before you run; the node's button shows the frame count, and **Count** follows it. Each frame pins the swept wildcards like pinning an option by hand, so their tag axes still roll and constraints they drive still apply downstream (the swept wildcard itself isn't re-weighted by constraints). Frame bypass and per-frame overrides work as usual. Keep the sampler on one fixed seed for a clean comparison.
+The menu shows the total and lists every frame before you run; the node's button shows the frame count, and **Count** follows it. Each frame pins the swept wildcards like pinning an option by hand, so their tag axes still roll and constraints they drive still apply downstream (the swept wildcard itself isn't re-weighted by constraints). Frame bypass and per-frame overrides work as usual; changing the sweep moves each seed lock and bypassed frame with its combination (or drops it when that combination no longer runs), and lowering **Count** drops the ones past it. Keep the sampler on one fixed seed for a clean comparison.
 
 ---
 
@@ -223,6 +224,42 @@ Rule-based post-processor for an assembled prompt — collapses whitespace, drop
 | **LoRA spacing** | `&lt; lora : x : 0.8 &gt;` → `&lt;lora:x:0.8&gt;`, `girl&lt;lora:x:1&gt;` → `girl &lt;lora:x:1&gt;` | balanced |
 
 Escaped `\(` `\)` stay literal, LoRA and embedding names are never edited, and if the brackets don't balance the bracket rules leave the prompt as written. Merging only happens when the inner group is everything inside the outer one, so the weights mean the same thing.
+
+---
+
+## WP Image Filter
+
+Pauses the run so you can pick which images go on. Put it between the first KSampler and the upscaler: only the picked images continue, and their latent, masks, conditioning, prompt text and Context are filtered with them, so the upscaler gets each picked image's own prompt.
+
+![WP Image Filter node](Images/wp-image-filter.png)
+
+*WP Image Filter after a loop run: the settings, and the strip of what the last run kept.*
+
+**Slots** — every input has a matching output; connect only what you need. **images** is required (it's what the picker shows). **latent** and **masks** are sliced to the picks. **positive** / **negative** CONDITIONING is sliced when it's batched like the images, otherwise kept for each frame that keeps an image. **positive_text**, **negative_text** and **context** are kept or dropped with their frame. **extra_1** / **extra_2** take any type and the output matches it. **clip** (input only, optional) re-encodes a prompt you edit in the picker. The **picks** output lists what was kept as `frame:image` (1-based), like `1:2, 3:1`.
+
+**Frames** — a Context Loop (or any list) makes one frame per iteration. Lists line up by frame, and a shorter list repeats its last item.
+
+![The picker](Images/wp-image-filter-picker.png)
+
+*The picker for a 12-frame sweep, grouped by frame, with Fit on.*
+
+**The picker** — click an image to pick it, a frame's **all** button to pick the whole frame, Ctrl+A for everything. Click the frame around an image (its border or label), or **Zoom & refine** in the header, to zoom in and compare, edit the prompt or paint a mask; **Space** zooms the image under the mouse (←/→ move, ↑ picks). **Enter** keeps the picks, **Keep all** sends everything, **Stop branch** stops the nodes after this one while the rest of the run finishes. **Escape** tucks the picker away; a pill at the bottom of the screen reopens it with your picks intact. Cancelling the run closes it. While it waits, a short chime plays and the tab title starts with **● Pick images**; turn the chime off with **Image Filter sound** under Settings → Wildcard Pipeline → Runtime behavior, and turn on **Image Filter desktop notification** there for a system notification while the tab is in the background. **Fit** (**F**) makes the images as big as the picker allows. Leave the picker zoomed and the next one opens zoomed. In the zoom, **C** pins an image so a slider compares it with the next one you step to, and **I** (**Details**) shows the frame's variable values (Copy copies them), seed and other images, with each value marked in the positive prompt.
+
+![Sweep grid](Images/wp-image-filter-grid.png)
+
+*A sweep of `$color` × `$style` × `$mood`: rows and columns, split by `$mood`.*
+
+**Labels, grid and Send to Loop** — with a Context Loop each frame is labelled with its number and the options its sweep pinned (`#3 · red · pencil`); hover for the seed and prompt. A sweep of two or more wildcards opens as a grid: the bar above it picks which wildcard goes on **Rows** and **Columns** (⇄ swaps), any others **Split by** into one small grid per value, and clicking a row, column or group name picks all of it; **Frames** switches back to the list. **Send to Loop** writes the picks back: picked frames get their seeds locked (when the loop overrides seeds) and the rest are bypassed, so the next run repeats only what you kept.
+
+![Refine panel](Images/wp-image-filter-refine.png)
+
+*Zoomed in with Details on: the frame's values, each one marked in the prompt, above the Refine panel.*
+
+**Refine before it goes on** — the zoom's **Refine** panel edits the frame's positive and negative prompt and paints a mask (**M**: brush, eraser, size, invert, clear). An edited prompt replaces the text output; wire a CLIP into the optional **clip** input and the conditioning is re-encoded to match. With Same shape a prompt edit covers the whole frame, with One per image just that image. A painted mask goes to the **masks** output, resized to the image; images you don't paint keep the incoming mask, or an empty one.
+
+![How the picks carry over](Images/how-picks-carry-over.png)
+
+**Settings** — **Mode**: Pause & pick (asks every run), Reuse last picks (no asking while the picks still fit), Pass all. **Send picks as**: Same shape (each frame's picks stay one batch) or One per image (every pick its own item, with its own copy of the frame's prompt, conditioning and Context). **Timeout**: seconds to wait, 0 for no limit; afterwards it keeps all, keeps the first image, or stops the branch.
 
 ---
 
