@@ -8,6 +8,7 @@
 - [[Nodes]]
 - [[Modules]]
 - [[Concepts]]
+- [[AI Assistant]]
 
 ### 🔗 Links
 

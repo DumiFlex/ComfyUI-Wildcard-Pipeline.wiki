@@ -12,6 +12,7 @@ A ComfyUI custom-node pack for **weighted wildcards**, **module-based prompt ass
 - **[[Nodes]]** — every WP_* node with controls, inputs, outputs
 - **[[Modules]]** — wildcard / fixed_values / combine / derivation / constraint / bundle
 - **[[Concepts]]** — `$variable` pipeline, context chaining, seeds + loops, constraints, internal vars
+- **[[AI Assistant]]** — optional model you bring: drafts and edits modules, chat, Test Runner help, whole packs
 
 ## The pieces
 
