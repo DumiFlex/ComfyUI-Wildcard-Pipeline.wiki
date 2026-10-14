@@ -17,7 +17,7 @@ Open the manager, then **Settings → AI assistant**.
 | **Model** | Picked from the list your server reports, or typed in. |
 | **Unload after** | For local servers: idle seconds before the model leaves the GPU so ComfyUI gets its memory back. 0 unloads right away. |
 | **Model size** | How much the assistant asks of the model. Small models (under 20B) get shorter instructions, smaller tool results and steadier settings; large ones and hosted models get everything. Automatic reads the size from the model's name. |
-| **Most context to use** | For Ollama: the assistant asks for as much context as each request needs, up to this many tokens (16384 by default). Ollama's own default is far smaller and silently cuts the instructions off. Lower it if the model no longer fits on your GPU. |
+| **Most context to use** | For Ollama: the assistant asks for as much context as each request needs, up to this many tokens (16384 by default). Ollama's own default is far smaller and silently cuts the instructions off. Lower it if the model no longer fits on your GPU. A new chat also checks how much context the model really has (LM Studio and llama.cpp report it) and, when the full instructions and every tool wouldn't leave room to answer, starts leaner: fewer tools up front (the rest stay one call away) and a shorter library summary. If the server still says the request is too long, the chat tries once more with less and otherwise tells you how much context to load the model with. |
 | **Test connection** | Lists the models, then asks the chosen one for a tiny JSON answer, and reports whether it worked and how long it took. For LM Studio and llama.cpp it also warns when the model was loaded with under 8192 tokens of context. |
 
 ## Add options to a wildcard
