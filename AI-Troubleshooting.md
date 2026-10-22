@@ -8,7 +8,8 @@
 - **Refused when using a domain**: Requests that don't come from a local address are refused. If you reach ComfyUI through your own domain name, add it to WP_AI_ALLOWED_HOSTS and restart ComfyUI.
 - **Tool calls show as text**: In Ollama, Qwen 3.5 / 3.6 models pulled from Hugging Face miss the tool-call reader. Make a Modelfile copy as described on Set up a model.
 - **It forgets or ignores instructions**: The model probably has too little context. Load it with at least 16k, or 32k for chats that take several steps (LM Studio: Context Length in the load settings). Ollama gets the Most context to use setting. Test connection warns when it is too small.
-- **The reply ends with “Cut off”**: The model reached its output limit. Thinking models can spend it all before they answer; set Thinking to Off or Low.
+- **The reply ends with “Cut off”**: The model reached its output limit. Thinking models can spend it all before they answer. When that happens, the assistant asks again with thinking off and keeps it off for that model until you change Thinking. You can also set Thinking to Off or Low yourself.
+- **A thinking level does nothing**: The server may not hand the level to the model. LM Studio only turns thinking on or off, so a Qwen 3.8 model thinks the same at every level. See [Thinking levels with LM Studio](AI-Setup#thinking-levels-with-lm-studio) for a small file that fixes it.
 - **It's slow**: Turn Thinking off, use a smaller model, or keep the model loaded longer with Unload after. A pack takes one request per item, so a few minutes with a local model is normal.
 - **Answers are poor or it gets stuck**: Use a builder model for chat, rules and packs. Check Model size matches your model. Try Choose the tool first under Advanced. If you also have a cloud provider set up, the chat says once when switching would likely help.
 - **The image button is off**: Your server says the model can't see images. Pick a vision model.

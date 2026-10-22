@@ -26,7 +26,7 @@ Test connection lists the models, asks the chosen one for a tiny answer and tell
 - **API key**: Stored on the ComfyUI side and never shown again; Remove deletes it. A key is only sent to the address it was saved for.
 - **Model**: Picked from your server's list (refresh after downloading a new one), or typed in.
 - **Unload after**: For local servers: how long an idle model stays loaded, so ComfyUI gets the GPU memory back. From right after each answer up to 1 hour, or Custom.
-- **Thinking**: How much a thinking model reasons before it answers: As the model does, Off (faster), Low, Medium or High. The same picker sits in the chat header. For a small or medium local model, As the model does means Off, and a level you pick holds for the whole answer (switching between steps made LM Studio re-read the whole prompt).
+- **Thinking**: How much a thinking model reasons before it answers. The list only shows what the chosen model takes (see [Thinking per model](#thinking-per-model)). The same picker sits in the chat header. For a small or medium local model, As the model does means Off, and a level you pick holds for the whole answer (switching between steps made LM Studio re-read the whole prompt).
 
 Each setting shows its **Recommended** value under it, and lists mark the recommended choice. **Reset to recommended** puts every AI setting back after showing what will change; your provider, keys, addresses and chosen models stay as they are. Context is the one exception: Reset raises a window under 16k to 32k and leaves a bigger one alone.
 
@@ -42,7 +42,90 @@ Keys from the environment work too: `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` onl
 
 Test connection also shows how many tokens every new chat starts with (instructions, tool list and your library summary), and for small models it tries one tool step. If the server still says a request is too long, the chat tries once more with less and otherwise tells you how much context to load the model with.
 
-OpenAI is reached through its Responses API, which its newest models need for tool calls; their reasoning is carried between steps in encrypted form. Thinking levels: OpenAI, OpenRouter, LM Studio and Claude take the level; llama.cpp, vLLM and most Ollama models only have on and off (Ollama's gpt-oss takes the level). The newest Claude models always think a little, so Off leaves them at their default.
+OpenAI is reached through its Responses API, which its newest models need for tool calls; their reasoning is carried between steps in encrypted form.
+
+## Thinking per model
+
+The **Thinking** list only shows what the chosen model takes. A line under it says which kind of model it is.
+
+- **On/off models** (Qwen 3 on LM Studio, most Ollama models) show As the model does, Off and On. A level you saved for another model counts as On here, and the list shows it that way, for example "High (means On)".
+- **Models with levels** (Claude, OpenAI, OpenRouter, gpt-oss on Ollama, a llama.cpp model whose template takes `reasoning_effort`) show their own levels: Low, Medium, High, Extra high or Max.
+- **Models that must think** (the newest Claude and GPT) have no Off. Off asks for their lowest level instead.
+- A level the model doesn't have becomes the nearest one it does.
+
+The picker in the chat header lists the same choices. It now also has On, Extra high and Max.
+
+The assistant fixes two problems by itself:
+
+- If the server refuses a value, it asks again without it and remembers that for the model.
+- If thinking uses up a whole reply, it asks again with thinking off. It keeps thinking off for that model until you change Thinking.
+
+### Thinking levels with LM Studio
+
+LM Studio only turns thinking on or off. It never hands a level to the model's chat template. So Qwen 3.8, whose template has low, medium and xhigh, always runs at xhigh, whatever you pick.
+
+You can fix that with a small `model.yaml` file. It adds the level as a setting LM Studio knows about.
+
+1. Make a folder `~/.lmstudio/hub/models/<you>/<name>/` (on Windows `C:\Users\<you>\.lmstudio\hub\models\...`).
+2. Put a `model.yaml` in it. `base` names the GGUF you already have: its Hugging Face `<user>/<repo>`, in lowercase for the key.
+3. Add a `customFields` entry: a `select` with low, medium and xhigh, whose effect sets the template variable `reasoning_effort`.
+4. Copy your model's load settings into `config`. The new entry doesn't take the old one's settings, and without them the first answer can be slow enough to time out.
+
+```yaml
+model: me/qwen3.8-27b-effort
+base:
+  - key: some-user/some-qwen3.8-27b-gguf   # <user>/<repo> of your GGUF, lowercase
+    sources:
+      - type: huggingface
+        user: some-user
+        repo: Some-Qwen3.8-27B-GGUF
+metadataOverrides:
+  domain: llm
+  architectures: [qwen35]
+  compatibilityTypes: [gguf]
+  reasoning: true
+  trainedForToolUse: true
+config:
+  load:
+    fields:
+      - key: llm.load.contextLength
+        value: 32768
+      - key: llm.load.numParallelSessions
+        value: 1
+      - key: llm.load.llama.kCacheQuantizationType
+        value: { checked: true, value: q4_0 }
+      - key: llm.load.llama.vCacheQuantizationType
+        value: { checked: true, value: q4_0 }
+  operation:
+    fields:
+      - key: llm.prediction.reasoning.budgetTokens
+        value: { checked: true, value: 2048 }
+customFields:
+  - key: enableThinking
+    displayName: Enable Thinking
+    description: Think before replying
+    type: boolean
+    defaultValue: true
+    effects:
+      - type: setJinjaVariable
+        variable: enable_thinking
+  - key: reasoningEffort
+    displayName: Reasoning Effort
+    description: How much the model thinks
+    type: select
+    options:
+      - { label: Low, value: low }
+      - { label: Medium, value: medium }
+      - { label: XHigh, value: xhigh }
+    defaultValue: xhigh
+    effects:
+      - type: setJinjaVariable
+        variable: reasoning_effort
+```
+
+LM Studio picks it up without a restart. It shows as a second model on top of the same file: nothing is copied and the chat template is the same. Pick the new one in Settings › AI assistant, and Thinking lists Off, Low, Medium and Extra high. Load only one of the two at a time, because each load takes its own GPU memory.
+
+llama.cpp server hands the level straight to the template, so there the plain model works without any of this.
 
 ## Which model
 
