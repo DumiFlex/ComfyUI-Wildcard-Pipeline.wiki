@@ -7,7 +7,7 @@
 - **It can't connect**: Press Test connection in Settings › AI assistant. Check the server is running and the address and port are right. A saved key is only sent to the address it was saved for, so paste it again after changing the address.
 - **Refused when using a domain**: Requests that don't come from a local address are refused. If you reach ComfyUI through your own domain name, add it to WP_AI_ALLOWED_HOSTS and restart ComfyUI.
 - **Tool calls show as text**: In Ollama, Qwen 3.5 / 3.6 models pulled from Hugging Face miss the tool-call reader. Make a Modelfile copy as described on Set up a model.
-- **It forgets or ignores instructions**: The model probably has too little context. Load it with at least 16k (LM Studio: Context Length in the load settings). Ollama gets the Most context to use setting. Test connection warns when it is too small.
+- **It forgets or ignores instructions**: The model probably has too little context. Load it with at least 16k, or 32k for chats that take several steps (LM Studio: Context Length in the load settings). Ollama gets the Most context to use setting. Test connection warns when it is too small.
 - **The reply ends with “Cut off”**: The model reached its output limit. Thinking models can spend it all before they answer; set Thinking to Off or Low.
 - **It's slow**: Turn Thinking off, use a smaller model, or keep the model loaded longer with Unload after. A pack takes one request per item, so a few minutes with a local model is normal.
 - **Answers are poor or it gets stuck**: Use a builder model for chat, rules and packs. Check Model size matches your model. Try Choose the tool first under Advanced. If you also have a cloud provider set up, the chat says once when switching would likely help.

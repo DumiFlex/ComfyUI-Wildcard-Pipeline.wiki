@@ -16,7 +16,7 @@ Test connection lists the models, asks the chosen one for a tiny answer and tell
 *Settings › AI assistant: the switch that turns it on, the provider buttons, and the server address, model and API key fields.*
 
 > [!TIP]
-> Load local models with at least 16k of context. In LM Studio that's the Context Length in the model's load settings; load the model again after you change it.
+> Load local models with at least 16k of context; that is the minimum. 32k or more is recommended for chats that take several steps, which often reach 20k to 26k on a 27B model. In LM Studio that's the Context Length in the model's load settings; load the model again after you change it.
 
 ## The basic settings
 
@@ -28,10 +28,10 @@ Test connection lists the models, asks the chosen one for a tiny answer and tell
 - **Unload after**: For local servers: how long an idle model stays loaded, so ComfyUI gets the GPU memory back. From right after each answer up to 1 hour, or Custom.
 - **Thinking**: How much a thinking model reasons before it answers: As the model does, Off (faster), Low, Medium or High. The same picker sits in the chat header. For a small or medium local model, As the model does means Off, and a level you pick holds for the whole answer (switching between steps made LM Studio re-read the whole prompt).
 
-Each setting shows its **Recommended** value under it, and lists mark the recommended choice. **Reset to recommended** puts every AI setting back after showing what will change; your provider, keys, addresses and chosen models stay as they are.
+Each setting shows its **Recommended** value under it, and lists mark the recommended choice. **Reset to recommended** puts every AI setting back after showing what will change; your provider, keys, addresses and chosen models stay as they are. Context is the one exception: Reset raises a window under 16k to 32k and leaves a bigger one alone.
 
 **Advanced settings.** - **Model size**: How much the assistant asks of the model. Small models (under 20B) get shorter instructions, smaller tool results and the extra help described on Troubleshooting. Automatic reads the size from the model's name; set it when the name doesn't say.
-- **Most context to use**: Tokens of context the assistant uses (16384 by default; presets 4k to 128k, or Custom). Ollama gets exactly this much, because its own default is far smaller and silently cuts the instructions off. Lower it if the model no longer fits on your GPU. A new chat also checks how much context the model really has and starts leaner when it is tight.
+- **Most context to use**: Tokens of context the assistant uses (16384 by default; presets 4k to 128k, or Custom). 16k is the minimum and 32k is recommended for chats that take several steps. Ollama gets exactly this much, because its own default is far smaller and silently cuts the instructions off. Lower it if the model no longer fits on your GPU. A new chat also checks how much context the model really has and starts leaner when it is tight.
 - **Tool format**: How the chat calls its tools. Native tool calls are what most models are trained for; JSON steps work with any model. Automatic uses JSON steps for small and medium local models (a 9B on LM Studio did twice as well that way) and for any server that refuses or garbles native calls. A chat keeps the format it started with.
 - **Choose the tool first**: Off by default. A small or medium model names the tool it will call, then writes only that tool's arguments. Some models pick better this way; each step is a little slower.
 - **Embedding model**: Under Search. Turns on meaning search, so “warm colors” finds a wildcard of amber and crimson. Pick a small embedding model such as nomic-embed-text or embeddinggemma (Ollama) or text-embedding-3-small (OpenAI). Off by default; word search already covers most questions. Claude has no embeddings.
