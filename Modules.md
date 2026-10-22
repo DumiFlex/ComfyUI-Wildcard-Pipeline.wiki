@@ -117,9 +117,9 @@ Your wildcard packs can be imported: see [Import wildcard packs](Modules#import-
 
 Importing the same pack again finds the wildcards you already have instead of adding copies.
 
-![Billions of Wildcards in review: 2,653 lists become 935 wildcards, 1,896 of them merged into 190 tagged wildcards. Open here is clothings/regular, 12 lists merged into one wildcard with a gender tag group (female, male, unisex) and a garment group; each list shows the tags that pick it, and Keep these lists separate undoes the merge.](Images/wildcard-import.png)
+![A small fantasy pack in review: 49 files become 11 wildcards, 43 lists merged into 5 tagged wildcards. Open here is characters, 11 lists merged into one wildcard; each list shows the tags that pick it, and Keep these lists separate undoes the merge.](Images/wildcard-import.png)
 
-*Billions of Wildcards in review: 2,653 lists become 935 wildcards, 1,896 of them merged into 190 tagged wildcards. Open here is clothings/regular, 12 lists merged into one wildcard with a gender tag group (female, male, unisex) and a garment group; each list shows the tags that pick it, and Keep these lists separate undoes the merge.*
+*A small fantasy pack in review: 49 files become 11 wildcards, 43 lists merged into 5 tagged wildcards. Open here is characters, 11 lists merged into one wildcard; each list shows the tags that pick it, and Keep these lists separate undoes the merge.*
 
 ### What you get
 

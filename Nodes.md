@@ -131,9 +131,9 @@ Skipped frames and seed locks move with their combination when you change the sw
 
 `$iteration` is the frame number (from 1) and `$iteration_total` the count. A template of `frame $iteration of $iteration_total, $subject` gives "frame 1 of 4, a fox", "frame 2 of 4, a cat" and so on. Both are hidden from the prompt until you switch off the globe and Σ buttons; while hidden you can still use them in derivation rules.
 
-![A full looped workflow with a WP Seed List on the sampler: four portraits labelled 'iteration 1 of 4' to 'iteration 4 of 4', each with its own prompt and seed.](Images/wp-context-loop-grid.png)
+![A full looped workflow: the loop's loop_config feeds a WP Seed List on the sampler, so each of the four frames gets its own prompt and its own seed.](Images/wp-context-loop-grid.png)
 
-*A full looped workflow with a WP Seed List on the sampler: four portraits labelled 'iteration 1 of 4' to 'iteration 4 of 4', each with its own prompt and seed.*
+*A full looped workflow: the loop's loop_config feeds a WP Seed List on the sampler, so each of the four frames gets its own prompt and its own seed.*
 
 ### Good to know
 
@@ -435,11 +435,6 @@ Upscaling every image of a batch costs time on the ones you'd throw away. Put **
 
 ### Where it goes
 
-![WP Image Filter node](Images/wp-image-filter.png)
-
-*WP Image Filter after a loop run: the settings, and the strip of what the last run kept.*
-
-
 *KSampler + VAE Decode (images, latent) → WP Image Filter (you pick) → Upscaler (picked only)*
 
 > [!TIP]
@@ -460,10 +455,9 @@ Every input has a matching output. Connect only what you need.
 
 ### The picker
 
-![The picker](Images/wp-image-filter-picker.png)
+![The picker for a 12-frame sweep with Fit on: each frame is labelled with its number and the options it pinned. Three images are picked.](Images/wp-image-filter-picker.png)
 
-*The picker for a 12-frame sweep, grouped by frame, with Fit on.*
-
+*The picker for a 12-frame sweep with Fit on: each frame is labelled with its number and the options it pinned. Three images are picked.*
 
 - **Click**: Pick or unpick an image. A frame's all button picks the whole frame; Ctrl+A picks everything.
 - **Frame**: Click the frame around an image (its border or label) to zoom in, where you can compare, edit the prompt and paint a mask. The Zoom & refine button in the header does the same.
@@ -482,21 +476,15 @@ Every input has a matching output. Connect only what you need.
 
 ### Labels, sweep grid and Send to Loop
 
-![Sweep grid](Images/wp-image-filter-grid.png)
-
-*A sweep of `$color` × `$style` × `$mood`: rows and columns, split by `$mood`.*
-
-
 With a **Context Loop**, each frame is labelled with its number and the options its sweep pinned (for example `#3 · red · pencil`). Hover a label to see the frame's seed and prompt. A sweep of two or more wildcards opens as a **grid**. The bar above it picks which wildcard goes on **Rows** and which on **Columns** (⇄ swaps them); any others **Split by**, one small grid per value. Click a row, column or group name to pick all of it. **Frames** in the header switches back to the list.
+
+![A sweep of $time × $medium × $mood as a grid: rows and columns, split by $mood.](Images/wp-image-filter-grid.png)
+
+*A sweep of $time × $medium × $mood as a grid: rows and columns, split by $mood.*
 
 **Send to Loop** writes your picks back to the loop: the picked frames' seeds are locked (when the loop overrides seeds) and every other frame is bypassed, so the next run repeats only what you kept.
 
 ### Refine before it goes on
-
-![Refine panel](Images/wp-image-filter-refine.png)
-
-*Zoomed in with Details on: the frame's values, each one marked in the prompt, above the Refine panel.*
-
 
 In the zoom, the **Refine** panel edits the frame's positive and negative prompt and paints a mask for the upscaler. Edits travel with the picks; tiles show ✎ for an edited prompt and ◐ for a painted mask.
 
@@ -504,7 +492,15 @@ In the zoom, the **Refine** panel edits the frame's positive and negative prompt
 - With **Same shape** a frame's picks go on together, so a prompt edit covers the whole frame. With **One per image** it covers just that image.
 - A painted mask goes to the `masks` output, resized to the image. Images you don't paint keep the incoming mask, or an empty one when nothing is wired in.
 
+![Zoom & refine on frame 5 with Details open: the frame's values, its prompt with each value marked, the negative, and Paint for a mask.](Images/wp-image-filter-refine.png)
+
+*Zoom & refine on frame 5 with Details open: the frame's values, its prompt with each value marked, the negative, and Paint for a mask.*
+
 ### Settings on the node
+
+![WP Image Filter after a run, next to a Preview Image of the three images it kept.](Images/wp-image-filter.png)
+
+*WP Image Filter after a run, next to a Preview Image of the three images it kept.*
 
 - **Mode**: Pause & pick asks every run. Reuse last picks keeps the same picks without asking, and asks again when they no longer fit. Pass all lets everything through.
 - **Send picks as**: Same shape keeps each frame's picks together as one batch. One per image sends every pick as its own item, with its own copy of its frame's prompt, conditioning and Context.
