@@ -1,0 +1,114 @@
+# Chat
+
+*Ask about your library or the docs, or ask for a change you apply as a card.*
+
+## Ask anything
+
+Press **AI** in the top bar to open the chat. Some things to try:
+
+- "Which wildcards set $outfit?"
+- "What's missing for a fantasy pack?"
+- "Make my Weather wildcard gloomier."
+- "Why does wool coat never come up?"
+- "Where do I set the context size?"
+
+The assistant searches and reads your items and these docs by itself; the lines above each reply say what it looked at. It also sees the page you're on: in an editor it reads the item as it is now, unsaved changes included, so "this wildcard" means what you see.
+
+A new chat offers a few starter questions that fit the page you're on. **What can you do?** lists the rest.
+
+## Point at things with @
+
+Type **@** and a few letters to pick a wildcard, module or bundle, so "add more options to @Hairstyle" can't land on a look-alike. Type **$** for a variable. With tag and model completion on, a few letters also offer Danbooru tags, LoRAs and embeddings. This works in the chat box, every Draft with AI box and the Pack builder.
+
+## When it asks you first
+
+If a request could go several ways (a style, how many, which item), the assistant asks up to four short questions with answers to click. Pick one, type your own under **Other…**, or press **Decide for me**. With several questions, press **Send answers**. It remembers your answers for the rest of the chat.
+
+## Cards: how changes reach your library
+
+The assistant only ever proposes. Every change is a card, and nothing happens until you press **Apply**.
+
+- **Apply**: Makes the change. A change to the item open in your editor goes into the editor; keep it with Save there. Other changes save to the library.
+- **Undo**: Puts back what the card replaced, or deletes what it created.
+- **Dismiss**: Tells the assistant you said no.
+- **Open in editor**: On a new item: fills the editor with it so you can change things before you save.
+- **Apply all**: On a card that needs others first (a constraint between two new wildcards): applies them in order.
+- **Magnifier**: Opens the whole card in a larger window.
+
+Three or more cards of one kind come as one **group card** with a row per item. Untick the rows you don't want and press **Apply**. **Undo all** takes them all back.
+
+Every card is checked before you see it, and warns about things like a wildcard that mixes two subjects, repeated options, or a constraint that can leave a wildcard empty. A warning with **Fix it** (for example **Merge the repeats** or **Even out the weights**) fixes the card in place; **Fix all** runs every one. **Ask to fix** asks the assistant for a corrected card.
+
+## What it can change
+
+- Create wildcards (with tag groups, negatives, an empty option, a fallback and references), or change one: add, remove, rewrite, retag, re-weight and reorder options, set negatives, pick the fallback, rename its variable.
+- Create or change fixed values, combines and prompt templates.
+- Create derivations, and add, replace, move or remove rules, including AND / OR tests.
+- Create constraints, or change their rules, their reach, or the wildcard on either side.
+- Create bundles in the right running order with per-use settings, and group a pack into sub-bundles.
+- Change descriptions, tags, categories and ratings, find duplicates, and tell you what reads a variable before you rename it.
+- Make or rename categories and rename library tags everywhere. Each is a card with Undo.
+- Hand a whole new pack to the [Pack builder](AI-Pack-Builder) with **Plan it**.
+
+It only changes items you named, have open, or that its last answer showed you. Asked for something new, it makes a new item instead of rewriting yours.
+
+## It can show you around and test its work
+
+- **Show you around.** It opens an editor, a docs page or a Settings section, and points at the part you asked about with an outline and a caption. Esc or a click closes it. On a list it can select rows for you.
+- **Use the page's AI tools.** It can open an item and ask its Describe or Draft with AI panel for you, open **Organize with AI** on the rows it means, or set up and run the Test Runner. You review the result there as usual.
+- **Run a stack on the engine.** Before it answers, it can run modules from your library and report what moves ("wool coat 40% → 0%"). Running changes nothing in your library. The run shows as a card with **Open in Test Runner**.
+
+## Images
+
+With a model that sees images (Gemma 3, Qwen2.5-VL, Llama 3.2 Vision, Claude, GPT-4o and others), attach up to 4 images: the image button, paste, or drop them on the chat. Try **Make wildcards from this image**: the assistant describes the subject, clothing, pose, setting, lighting, style and camera, and proposes wildcards from them.
+
+Images are shrunk to at most 1568 pixels on the long side and saved again as JPEG, which drops camera details and location. The model sees the newest 8 images of a chat. If your server says the model can't see images, the image button is off.
+
+## Ask about a test run or the docs
+
+After a run in the **Test Runner**, the bar above the results offers **Explain this run**, **Fix the warnings** and **Why do I never get…**. The assistant runs the scenario again itself to check its answer and offers fixes as cards.
+
+It answers questions about Wildcard Pipeline from these docs and names the page it used. It doesn't guess: if the docs don't cover something, it says so. On any docs page, **Ask the assistant** explains the page in simpler words.
+
+Select text anywhere in the manager and a small bar appears: **Explain** sends it to the chat, **Ask** quotes it in the message box. `Ctrl+Shift+X` explains the selection directly. Turn the bar off with **Settings › AI assistant › Show Explain on selected text**.
+
+## Using the chat
+
+- **Stop**: Ends the answer.
+- **Try again**: Asks the same message again; the new answer replaces the old one. It waits until you undo changes you applied from that answer.
+- **Edit**: The pencil on your last message puts it back in the box to change and send again (Esc cancels).
+- **Copy**: Copies an answer as Markdown.
+- **Chats**: Your saved chats, newest first, with search. Rename, pin or delete each. ComfyUI keeps the newest 100 plus every pinned one.
+- **New chat**: Starts over with an empty box.
+- **Model menu**: The model name in the header: switch models from the next message on. If the new model can't carry on, start a new chat.
+- **Width**: Drag the chat's left edge (or focus it and use the arrow keys). Double-click to reset.
+- **Context bar**: How much of the model's memory the chat uses. Past three quarters, older messages are summarised into a short note; Compact does it now.
+
+While it works, a line shows what the model is doing (reading, thinking, writing) and for how long; the same line shows in the top bar on every page. What it writes between steps folds into a **Working note**, and a thinking model's reasoning folds into **Thinking**. To see only replies and cards, turn off **Show thinking**, **Show working notes** or **Show what it did** under **Settings › AI assistant › Chat**.
+
+A thanks or a 👍 gets an emoji reaction straight away, without asking the model. If you delete an item the answer mentioned, its chip is struck through.
+
+> [!TIP]
+> Chat works best with a model that follows instructions well. A small model may need a second try or a more specific request; see [Troubleshooting](AI-Troubleshooting).
+
+## Good to know
+
+**How it works.** **Replies.** Replies use Markdown: headings, lists, tables, quotes and code blocks with a copy button. Prompt syntax is coloured like in the editors, every item it mentions is a chip you can click, and lines starting "Tip:" or "Warning:" (or a GitHub-style `[!NOTE]` alert) stand out. Links show as text and are never opened. Code blocks over 20 lines are folded.
+
+**Finding the right item.** Before the model answers, the chat searches your library for what your message is about and hands it the clear matches, so "make the outfit wildcard warmer" starts from the right item. The search reads option texts, values and rules, not only names, and broad subjects widen ("characters" also finds hair and eye wildcards). It runs on a full-text index, so it stays quick with thousands of items. A how-to question also gets pointers to the matching docs sections.
+
+**Which items it may change.** Items you named ("add rain to my Weather", a chip), the one you have open, ones its last answer showed you as a chip, or ones it read in full for your request. When several share a name, the one you named or it already read is meant. Options a constraint points at are never removed this way. If you edit an item after asking, its card says it's out of date. A card made before the item changed is blocked, so it can't undo the newer change.
+
+**Cards.** A new item's card already carries its future id, so cards that point at it are linked from the start. Several changes to one item come as one **Change** card with one Apply and one Undo. Deletes, links and library-wide changes stay single cards. A card shows its first lines with "+N more"; the magnifier shows all of it. Grey notes only tell you something and have no button.
+
+**Keeping it honest.** The assistant tests module changes before it answers, so the reply says what the change does. An answer that claims something was made or tested with no call behind it, puts part of your request off until later, comes back empty or garbled, or names a setting or variable that nothing mentions is sent back once to fix it. A tool call written as text ("I call: read …") still runs. It doesn't ask "should I go ahead?", since the card is already the asking.
+
+**Limits.** One answer reads about 6 items with a small model, 8 with a medium one and 12 with a large or cloud one before it must answer. A local model gets up to 20 minutes per answer, a cloud model 10. "Cut off" means the model hit its output limit; thinking models can spend it all before they answer.
+
+**Memory.** The chat keeps every search, read, test run and card, and is told what you did with each card and what changed in your library, so "use the second one" or "undo that" works. Each request starts with exactly what the last one sent, so the server can reuse what it already read: follow-ups are faster and, on a paid provider, cheaper. In a long chat, old tool results shrink and the oldest turns may be left out. The summary is written by your own model and kept with the chat. "~" on the context bar means an estimate, and "about" means a cloud model's usual size.
+
+**Questions.** Number keys pick in the focused question, and some questions take several answers. It asks at most twice per message, then decides and says what it assumed.
+
+---
+
+**AI assistant pages:** [AI assistant](AI-Assistant) · [Set up a model](AI-Setup) · [Draft with AI](AI-Drafts) · [Chat](AI-Chat) · [Pack builder](AI-Pack-Builder) · [Organize and import](AI-Organize-and-Import) · [Web search and tag lookup](AI-Web-Search) · [Privacy and safety](AI-Privacy) · [Troubleshooting](AI-Troubleshooting)

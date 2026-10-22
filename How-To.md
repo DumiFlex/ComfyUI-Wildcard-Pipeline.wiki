@@ -1,0 +1,134 @@
+# How to
+
+Short recipes for the things people ask most.
+
+- [Make variations in one click](#make-variations-in-one-click)
+- [Make two picks agree](#make-two-picks-agree)
+- [Keep something the same](#keep-something-the-same)
+- [Share a pack or workflow](#share-a-pack-or-workflow)
+
+---
+
+## Make variations in one click
+
+*Several prompts and images from one Generate, or every combination of a few options.*
+
+### Several random variations
+
+1. Add a **WP Context Loop** and wire its `context` output into your first WP Context's `upstream` input.
+2. Set **count** to how many variations you want, say 4.
+3. Add a **WP Seed List**: wire the loop's `loop_config` into it and its `seed` output into your sampler's seed.
+4. Press Generate once. You get four prompts and four images.
+
+![WP Context Loop (count 4) → WP Context → WP Prompt Assembler using $iteration of $iteration_total → one prompt per frame.](Images/wp-context-loop-graph.png)
+
+*WP Context Loop (count 4) → WP Context → WP Prompt Assembler using $iteration of $iteration_total → one prompt per frame.*
+
+> [!WARNING]
+> Skip the Seed List and the sampler uses the same seed for every frame, so two frames with the same prompt give the same image.
+
+### Every combination of a few options
+
+To compare options side by side, open **Sweep combinations** on the loop, switch it on and add the wildcards to sweep. Three hair colours against two moods make six frames, one per pair. Keep the sampler on one fixed seed so only the prompt changes. More on [WP Context Loop](Nodes#wp-context-loop).
+
+### Keep one thing the same across the batch
+
+Switch on **Hold across run** on a row, such as the character, and every frame keeps that pick while the rest changes. The next Generate picks a new one. See [Keep something the same](How-To#keep-something-the-same).
+
+### Number the frames
+
+`$iteration` is the frame number and `$iteration_total` the count. They're hidden from the prompt until you click their globe and Σ buttons on the loop. A derivation can also test `$iteration` to tell a story over the frames.
+
+---
+
+## Make two picks agree
+
+*Stop clashes: let one pick steer another with a constraint, an accepts group or a derivation.*
+
+### Pick the right tool
+
+- **Constraint**: One pick changes the odds of another: winter rules out summer clothes, stormy makes moody likelier. The usual answer.
+- **Accepts tag group**: The matching choice travels with the option: each outfit lists the shoes that go with it, and $outfit.SHOES prints one of them.
+- **Derivation**: Adds or changes text after a pick: if $season is winter, add "a scarf". Use it for text, not for steering another pick.
+- **Reference with a filter**: An option draws from another wildcard, narrowed by tags: "@{Color:warm} jeans". Good when the match is always the same.
+
+### With a constraint
+
+1. Tag the options of both wildcards, for example the season wildcard with and , the outfit wildcard with and .
+2. Create a **Constraint**. Source: the season wildcard. Target: the outfit wildcard.
+3. In the rule matrix set winter × light to **Exclude**, and summer × warm too. Use **Boost** or **Reduce** for a nudge instead of a ban.
+4. On the WP Context, put the constraint between the two wildcards: season, then constraint, then outfit.
+
+![Source wildcard, then the constraint, then the target wildcard. The #1 badges link the constraint to its target.](Images/wildcard-constraint-order.png)
+
+*Source wildcard, then the constraint, then the target wildcard. The #1 badges link the constraint to its target.*
+
+> [!TIP]
+> Give the target a **fallback** option, so a combination you didn't plan for still prints something. The constraint's **Preview** shows the odds for every pair before you run.
+
+For a strict pairing, such as "maid always wears the frilled apron", use an **Only** rule. More on [Constraint](Modules#constraint).
+
+### When the deciding value isn't a pick
+
+Constraints react to picks. To steer from a variable, such as the loaded model from WP Model Info, make a wildcard whose options spell the variable's values and set **Match variable** on it. It then picks the matching option and can be a constraint's source.
+
+### Check it
+
+Run the **Test Runner** over a few hundred seeds: the Samples tab shows every pair that came up. Or wire a WP Debug and look at the Trace tab to see which constraint changed which odds. A constraint that did nothing shows ; that usually means it sits in the wrong place. `$season` and `$outfit` here are only examples.
+
+---
+
+## Keep something the same
+
+*Keep a style, a character or a whole prompt while the rest changes.*
+
+### Choose how long it should stay
+
+- **Keep one pick for good: Lock pick**: Click the lock on a row (Lock seed on modules other than wildcards). It keeps its result on every Generate until you unlock it. Good for a style you've settled on.
+- **Keep one pick for a batch: Hold across run**: Right-click a row, or switch it on in the row's editor. Every loop frame of one Generate shares the pick; the next Generate picks again. Good for one character through a story.
+- **Always the same option: untick the others**: In the row's editor, untick every option but one. Or use a Fixed Values module if it never changes at all.
+- **Keep every pick: fix the Context seed**: Set the WP Context's seed to fixed (control after generate). The same seed and the same modules give the same prompt every time.
+- **Keep the image too: fix the sampler seed**: The prompt and the sampler have separate seeds. For the same image, fix both. With a loop, lock the seeds in WP Seed List.
+- **Keep one frame: lock it on that frame**: With a loop, pick the frame's chip and lock the row there. Only that frame keeps its pick.
+
+> [!TIP]
+> Found a prompt you like? In WP Debug, note the Context's seed and put it back in the seed box later, or lock the rows that matter. The Test Runner's **Copy seed** does the same for a seed you found there.
+
+### Good to know
+
+- A lock keeps the module's dice the same. If you edit its options, or a constraint above it changes the odds, the result can still change. Hold across run keeps the finished text instead.
+- Hide from prompt and Hold across run apply to every frame, so they're greyed out while you edit a single frame.
+- The full story of seeds is on [Seeds & loops](Concepts#seeds--loops).
+
+---
+
+## Share a pack or workflow
+
+*Send a workflow, export modules to a file, or publish to the community.*
+
+### Share a workflow
+
+Save the workflow in ComfyUI as usual and send the file. Every row on a WP Context is a copy of the module, so the workflow runs on another machine even if that library is empty.
+
+- An `@{…}` reference looks on the node first, then in the library. Keep every wildcard a reference needs on the node (switched off is fine) and it works anywhere.
+- The person you send it to sees **missing** on rows they don't have. Right-click → **Save to library** adds them.
+- Per-frame changes and the loop's settings are saved in the workflow too.
+
+### Share modules as a file
+
+1. In the manager open **Import / Export** → **Export**.
+2. Tick what to share: the whole library, a kind, or single modules and bundles. **Select with dependencies** adds the wildcards they reference.
+3. Download the file and send it.
+
+To bring one in, use the **Import** tab: pick the file or paste its text, choose what to add, and decide what happens when a name already exists. An import can be undone from the message that follows.
+
+### Publish to the community
+
+On a module or bundle, the **Publish to community** button opens the publish form with everything filled in; the Export tab has the same button for a selection. Others find it in the **Community** tab and install it in one click, with the wildcards it needs.
+
+> [!TIP]
+> A pack that uses a newer feature asks people on an older version to update before it installs, so nothing gets dropped on the way.
+
+### Coming from A1111 or Forge
+
+Text and YAML wildcard packs import directly: see [Import wildcard packs](Modules#import-wildcard-packs).

@@ -1,225 +1,424 @@
 # Modules
 
-Modules are stack items inside a `WP Context` node. Each one (except `constraint`) writes a `$variable` to the context; the order of the stack is the order the engine runs them.
+Modules are the pieces you build in the manager and add to a WP Context. Each one sets or changes `$variables`.
 
-| Module | Writes | What it does |
-|---|---|---|
-| [Wildcard](#wildcard) | `$<name>` | Weighted random pick from a pool |
-| [Fixed Values](#fixed-values) | `$<name>` (× N) | Static name → value bindings |
-| [Combine](#combine) | `$<name>` | Template-fill `$vars` into one output `$var` |
-| [Derivation](#derivation) | `$<name>` | IF/ELIF/ELSE rules that read picked `$vars` and rewrite others |
-| [Constraint](#constraint) | *(none)* | Tilt a downstream wildcard's odds based on what a source wildcard picked |
-| [Bundle](#bundle) | *(group)* | Frozen group of modules — drop in as a reusable unit |
-| [Template](#template) | *(asm side)* | Saved Prompt Assembler template string |
+- [Wildcard](#wildcard)
+- [Import wildcard packs](#import-wildcard-packs)
+- [Fixed Values](#fixed-values)
+- [Combine](#combine)
+- [Derivation](#derivation)
+- [Constraint](#constraint)
+- [Bundles](#bundles)
+- [Templates](#templates)
 
 ---
 
 ## Wildcard
 
-Weighted random pick from a pool of options. Writes the picked value to a `$variable`.
+*A list of options; each run picks one into a $variable.*
 
-![Wildcard editor](Images/wildcard-editor.png)
+### What it does
 
-*The Starter subject wildcard modal — `$subject` variable binding, sub-category chips `feline · 2 / canine · 2` above a four-row pool (cat, tiger, dog, wolf — each at 25% probability, weight 1). Footer carries Lock pick + Hide from prompt runtime toggles.*
+A wildcard holds options such as "a cat", "a dog", "a fox" and picks one each run. The pick goes into a `$variable` you name, so your template and later modules can use it. Weights make some options more likely, and tags let constraints and filters work with groups of options.
 
-**Per-option fields**
+**Good for:** Any choice something else reacts to: a constraint, a derivation, Match variable, a sweep; Any list you want weights, tags, a fallback or Test Runner counts on; A shared vocabulary with no variable, drawn through @{} references.
 
-- **Value** — the text that lands in the prompt when this option is picked.
-- **Weight** — relative likelihood. Weight 2 is twice as likely as weight 1. Weight 0 disables without deleting.
-- **Sub-categories** — one or more labels per option, for grouping (constraint matrix axes, bulk selection) and the per-instance category filter.
-- **Null option** — at most one per pool. When picked the wildcard resolves to an empty string ("no pick").
+**Better with something else:** Always-on text: use Fixed Values; A tiny variant inside one option: an inline {a|b}; A phrase built from other picks: use a Combine.
 
-**Per-instance options** (set on the canvas, override library defaults)
+![The Starter subject wildcard: four options with weights, chances and categories, and the Runtime buttons (Lock pick, Hide from prompt, Hold across run, Match variable).](Images/wildcard-editor.png)
 
-- **Random mode** (default) — pick any option using weights.
-- **Subcategory mode** — pre-narrow the pool to a chosen sub-category, then pick.
-- **Pinned mode** — lock to one specific option regardless of seed.
-- **Lock seed** — freeze the pick across loop iterations (every iter gets the same result).
-- **Hide from prompt** — mark the variable internal so it doesn't render in the Assembler.
-- **Category filter** — a sub-category boolean expression (`and` / `or` / `not`, parens; comma = OR, e.g. `feline and warm, not lynx`) that narrows the pool before the pick.
-- **Exclude null** — drop the null option for this instance.
-- **Match variable** — instead of rolling, pick the option whose text equals a variable's value (ignoring case), e.g. `model_variant` from [WP Model Info](Nodes#wp-model-info). No match uses the fallback option, otherwise it rolls as usual. This is how a variable drives a constraint: the matched pick is a normal source pick.
+*The Starter subject wildcard: four options with weights, chances and categories, and the Runtime buttons (Lock pick, Hide from prompt, Hold across run, Match variable).*
 
-**Multi-pick**
+### Make one
 
-A wildcard can pick a *count* of options instead of one. Set **Pick** to a number or an `N–M` range (equal = fixed count), a **separator** that joins the picks, and **Allow repeats** (independent / with replacement — the default is unique, no repeats). The result is a list: a bare `$name` joins it with the separator, `$name.K` indexes it 0-based (`$colors.0`). The null option stays in the pool unless excluded — a Pick of `0–N` allows "maybe nothing".
+1. In the manager, use **Quick create → Wildcard** on the dashboard, or the new button on the Wildcards page.
+2. Give it a name. The variable name follows it (`$subject`).
+3. Add options, one per row, or paste a list with **Bulk edit**.
+4. Save, then add it to a WP Context with **Add module**.
 
-**Nested references**
+### Option fields
 
-An option's value can embed a `@{uuid}` reference to another wildcard ("nested wildcard"), with the `:filter` (sub-category boolean) and `!null` segments, plus inline `{a|b}` picks — e.g. `@{abcd1234:warm}`. On the wildcard surface `@{}` refs + `{a|b}` picks resolve, but `$var` reads do **not** (a wildcard is a producer). See [[Concepts]] → the `$variable` pipeline for the full token grammar + surface gate.
+- **Value**: The text that goes into the prompt, such as "a cat". It can hold {a|b} choices and @{} references to other wildcards.
+- **Weight**: How likely the option is next to the others: weight 2 comes up twice as often as weight 1. 0 switches it off without deleting it.
+- **Sub-categories (tags)**: Labels on an option, such as "feline" or "warm". An option can have several. Constraints and the category filter work with them, and you can sort them into groups (species, temperature).
+- **Null option**: An option that prints nothing, for "sometimes leave this out". At most one per wildcard.
+- **Fallback**: Hover an option's probability and click "set as fallback". It rolls like any other option, and is also used when nothing else is left to pick (constraints ruled everything out, or every weight is 0). Give it weight 0 if it should only ever stand in. One per wildcard. WP Debug and the Test Runner say "Fallback used" when it kicks in.
 
-**Constraint interaction**
+### Change it for one node
 
-Place a [Constraint](#constraint) module *between* a source wildcard and this one to tilt its option weights based on what the source picked. Stack order matters:
+Open the row's editor on the node to change how this one use behaves. The library entry stays as it is.
 
-![Wildcard + Constraint stack order](Images/wildcard-constraint-order.png)
+- **Variable binding**: The variable this use writes. It starts as the library's; change it to use the same wildcard twice ($hair and $hair_b) without one overwriting the other.
+- **Option toggles**: Untick options this use may not pick. Leaving one ticked fixes the value, though a constraint can still rule it out (keep a fallback for that).
+- **Per-use weights**: Change an option's weight for this use only. The library editor doesn't show them.
+- **Category filter**: Only pick options with certain tags, e.g. "feline and warm, not lynx" (a comma means or). Click the tag pills or type it under Advanced.
+- **Pick, separator, Allow repeats**: Pick several options at once. See below.
+- **Exclude null**: Leaves the null option out for this use, so something always prints.
+- **Fallback**: Untick the fallback to switch it off for this use; then nothing prints when nothing is left.
+- **Match variable**: Instead of rolling, pick the option whose text equals a variable's value (case doesn't matter), e.g. $model_variant from WP Model Info. No match uses the fallback, or rolls as usual. This is how a variable can drive a constraint.
+- **Lock pick**: Keeps the same pick on every Generate and loop frame until you unlock it. Good for an art style you've settled on.
+- **Hold across run**: The same pick on every frame of one loop run, a new one next Generate. Good for a character who stays the same through a story.
+- **Hide from prompt**: The variable prints nothing, but constraints, combines and derivations can still use it.
 
-*Source → Constraint → Target. The pink left-border on the constraint + target row visually pairs them; the constraint claims the first instance of `$mood` downstream of itself.*
+> [!TIP]
+> To fix one value on a node, untick every other option or use Lock pick.
 
-**Importing wildcard packs (A1111 / Forge)**
+### Pick several at once
 
-Open **Import / Export → Wildcard packs** and choose a folder, files or a `.zip`, or drop them on the page (a pack dropped on the Import tab opens here too). It reads Dynamic Prompts, Prompt Post-Processor (PPP) and Impact Pack wildcards: `.txt` lists, `.yaml` / `.yml` and `.json` files, and `.zip` packs of them. Three steps: load the pack, review the plan, then pick what to import (everything starts selected).
+Set **Pick** to a range, e.g. 2–3, and the wildcard picks that many options, joined by the **separator**. **Allow repeats** lets the same option come up twice. `$colors` prints them all ("red, blue, green"); `$colors.0` is just the first ("red").
 
-![Wildcard pack review](Images/wildcard-import.png)
+> [!TIP]
+> When picking several, the null option is left out. Set the lower end to 0 for "maybe none".
 
-*Billions of Wildcards in review: 2,653 lists become 935 wildcards, 1,896 of them merged into 190 tagged wildcards. Open here: clothings/regular, 12 lists merged into one wildcard with a gender tag group (female, male, unisex) and a garment group.*
+### Wildcards inside wildcards
 
-- **Names**: each list is named by its path the way `__name__` finds it: `animals/cats.txt` → `animals/cats`, YAML `clothing: { tops: [...] }` → `clothing/tops`. A list that isn't merged becomes its own wildcard; the variable is the last part (`$cats`, `$tops`).
-- **Merging related lists** (on by default): a folder of small lists becomes one wildcard, like one you'd build by hand. `hair/colors/red.txt`, `blonde.txt` and `dark.txt` become one `hair/colors` wildcard tagged `red`, `blonde`, `dark`. Each folder level is a tag group, and same-named lists in sibling folders share a tag: `female/footwear` and `male/footwear` give a *gender* group and a `footwear` tag. A folder merges with at least two lists, up to 1,000 options and three levels; bigger folders split into subfolders. Entry points stay separate, and so does a list that points at another list in the same folder (a wildcard can't reference itself). Open a merged row to see each list with its tags, and click **Keep these lists separate** to undo it for that folder.
-- **Roles**: *entry points* build a prompt from other wildcards and nothing else uses them (what you drop on a Context); *compositions* build on other wildcards and are used by one; *vocabulary* is a plain list; *groups* are made for globs and folder references.
-- **Carries over**: each wildcard is *Exact*, *Close* (same outputs, a setting or label didn't carry over) or *Needs a look* (some text renders differently). Open a row to see why.
-- **Domains, category and tag**: domains are the top folders or YAML top keys; each gets a category unless you type one for all, plus a library tag for the whole pack (starts as the pack name).
-- **Bundles** (on by default): only the entry points go into bundles, one per domain inside a pack bundle. Lists stay in the library, reached through references, so dropping a bundle rolls the pack's prompts, not every list. A pack of plain lists gets no bundles.
-- **References**: `__other__` becomes an `@{}` chip to the imported wildcard; a reference to a merged list points at the merged wildcard filtered by its tags (`female and footwear`), so it still draws from that list. Globs (`__animals/*__`) and Impact parent keys (`__clothing__`) become a group wildcard that picks one matching wildcard, weighted by option count. PPP filters (`__colors'warm'__`) become a chip filter.
-- **Choices**: `{a|b}`, `{2::a|b}`, `{2$$a|b|c}` and `__2$$name__` (two different values of `name`) keep working; open ranges like `{-2$$…}` are filled in, `{~…}` samplers pick at random, and the default separator is a comma.
-- **Weights, labels, fallbacks**: `3::text`, PPP labels (`'summer, casual'::text`) and PPP's `else` choice become weights, sub-categories and the fallback. A line written twice becomes one option with twice the weight.
-- **Comments and encoding**: `#` lines (also inside multi-line YAML prompts) become the module description and ` # trailing` comments are cut; UTF-8 and Windows-1252 both read.
+An option can hold a reference to another wildcard: type **@** and pick it. Picking "`@{color}` jeans" then also picks a color. A reference can narrow what it draws, such as only the warm colors. See [Chips & references](Concepts#chips--references).
 
-Rows marked *Needs a look* list what changed: PPP `if` conditions are removed (the choice stays), `${name}` variables stay as plain text because a wildcard can't read a variable (rebuild that part with a Combine), template arguments like `__name(var=value)__` are dropped, and unknown references stay as plain text. You can leave single files out and press **Apply** to convert again. Importing the same pack again finds what you already have instead of adding copies.
+> [!WARNING]
+> Option text can't read a `$variable`: `$mood` in an option prints as typed. To build text from other picks, use a Combine.
+
+### Tags you can read as variables
+
+Each tag group has a kind, set on its header:
+
+- **classify (default)**: The tags describe what the option is: casual, t-shirt, skirt. All of them are true at once, and a constraint on the group uses them together.
+- **accepts**: The tags are choices the option offers: an outfit that goes with sneakers, heels or sandals. One of them is rolled with the pick, you can print it as $outfit.SHOES, and a constraint reacts to that one tag.
+
+Ask what the tag says about the option. "Is this outfit casual?" is classify. "Which shoes go with this outfit?" is accepts.
+
+**Reading an accepts group.** If `$outfit` has an accepts group named `SHOES`, then `$outfit.SHOES` is the shoe rolled with this run's outfit. It is rolled once, so it reads the same everywhere. With several picks, `$outfit.0.SHOES` is the first pick's. Only accepts groups can be read this way; anything else prints nothing and gets a warning. The group name must be letters, digits and underscores, and renaming it breaks templates that read it.
+
+### With constraints
+
+A **Constraint** can change this wildcard's odds based on another pick, such as making "stormy" likelier when the subject is "ocean". It must sit after the source wildcard and before this one.
+
+![Source wildcard, then the constraint, then the target wildcard. The #1 badges link the constraint to its target.](Images/wildcard-constraint-order.png)
+
+*Source wildcard, then the constraint, then the target wildcard. The #1 badges link the constraint to its target.*
+
+Constraints react to picks, not variables. To steer one from a variable (such as the loaded model), give a wildcard options that spell the variable's values and set **Match variable** on it. WP Model Info has an example.
+
+### Coming from A1111 or Forge?
+
+Your wildcard packs can be imported: see [Import wildcard packs](Modules#import-wildcard-packs).
+
+---
+
+## Import wildcard packs
+
+*Bring in A1111, Forge, Dynamic Prompts, PPP or Impact Pack wildcards.*
+
+### Import a pack
+
+1. Open **Import / Export → Wildcard packs**.
+2. Choose a folder, files or a `.zip`, or drop them on the page. It reads `.txt` lists and `.yaml`, `.yml` and `.json` files.
+3. Review the plan: what each list becomes and how well it carries over.
+4. Pick what to import (everything starts selected) and import.
+
+Importing the same pack again finds the wildcards you already have instead of adding copies.
+
+![Billions of Wildcards in review: 2,653 lists become 935 wildcards, 1,896 of them merged into 190 tagged wildcards. Open here is clothings/regular, 12 lists merged into one wildcard with a gender tag group (female, male, unisex) and a garment group; each list shows the tags that pick it, and Keep these lists separate undoes the merge.](Images/wildcard-import.png)
+
+*Billions of Wildcards in review: 2,653 lists become 935 wildcards, 1,896 of them merged into 190 tagged wildcards. Open here is clothings/regular, 12 lists merged into one wildcard with a gender tag group (female, male, unisex) and a garment group; each list shows the tags that pick it, and Keep these lists separate undoes the merge.*
+
+### What you get
+
+- **Folders of small lists become one tagged wildcard.** hair/colors/red.txt and hair/colors/blonde.txt become one hair/colors wildcard whose options are tagged red and blonde. Untick **Merge related lists** to keep every list separate.
+- **Entry points go into bundles.** The wildcards that build a whole prompt go into one bundle per top folder, so dropping a bundle on a Context rolls the prompts the pack was written for.
+- **References keep working.** `__name__` becomes an `@{}` chip pointing at the imported wildcard, and `{a|b}` choices work as before.
+- **Everything gets the pack's tag** and a category per top folder, so the pack stays together in your library.
+
+> [!WARNING]
+> Rows marked **Needs a look** list what changed. PPP `if` conditions are removed (the choice stays), Dynamic Prompts variables like `${name}` stay as plain text (rebuild that part with a Combine), template arguments like `__name(var=value)__` are dropped, and a reference to a list the pack doesn't contain stays as text.
+
+### The details
+
+**How each part of a pack is converted.** - **Lists and their names**: Each list is named by its path the way __name__ finds it: animals/cats.txt is animals/cats, and a YAML key clothing: { tops: [...] } is clothing/tops. A list that isn't merged becomes its own wildcard, and its variable is the last part ($cats, $tops).
+- **Merging related lists**: With Merge related lists ticked (the default), a folder of small lists becomes one wildcard, like one you'd build by hand: hair/colors/red.txt, hair/colors/blonde.txt and hair/colors/dark.txt become one hair/colors wildcard whose options are tagged red, blonde and dark. Each folder level is a tag group, and lists with the same name in sibling folders share a tag: female/footwear and male/footwear give a gender group (female, male) and a footwear tag, like the axes of a hand-built wildcard. A folder merges when it holds at least two lists and up to 1,000 options over at most three levels; a bigger folder is split into its subfolders. Entry points stay separate, and so does a list that points at another list in the same folder, because a wildcard can't reference itself.
+- **Keep separate**: Merged rows show a lists chip. Open one to see each list with its tag and the tag groups, and click Keep these lists separate to import that folder as one wildcard per list again; Merge again under the settings undoes it. Untick Merge related lists to keep every list separate.
+- **Roles**: The review sorts every wildcard by what it does in the pack. Entry points build a prompt from other wildcards and nothing else uses them: these are what you drop on a Context. Compositions build on other wildcards and are used by one. Vocabulary is a plain list. Groups are made for globs and folder references.
+- **Carries over**: Each wildcard is marked Exact, Close (same outputs, but a setting or label didn't carry over) or Needs a look (some text no longer renders as it did, like a dropped if-condition). Open a row to see why.
+- **Domains**: The top folders (or YAML top keys) of the pack. Pick one to review it on its own. Each wildcard goes in a category named after its domain, unless you type one category for all.
+- **Library tag**: Every module gets the library tag, which starts as the pack's name, so the whole pack sits together on the Tags page.
+- **Bundles**: With Bundle the entry points ticked (the default) the entry points go into one bundle per domain, inside one pack bundle. Lists stay in the library, where the entry points reach them through references, so dropping a bundle rolls the prompts the pack was written to make, not every list. A pack of plain lists gets no bundles.
+- **References**: __other__ references become @{} chips that point at the imported wildcard. A reference to a list that was merged points at the merged wildcard, filtered by that list's tags (female and footwear), so it still draws from that list only. A glob like __animals/*__, or a parent key like __clothing__ in Impact packs, becomes a group wildcard that picks one of the matching wildcards, weighted by how many options each has. PPP filters such as __colors'warm'__ become a category filter on the chip.
+- **Choice syntax**: {a|b}, weights like {2::a|b} and multi-pick like {2$$a|b|c} keep working, and so does __2$$name__: it picks two different values of name. Open ranges like {-2$$a|b} get their missing end filled in, samplers like {~a|b} pick at random, and the default separator is a comma.
+- **Weights, labels and fallbacks**: Weighted lines (3::text), PPP labels ('summer, casual'::text) and PPP's else choice carry over as option weights, sub-categories and the wildcard's fallback. A line written twice becomes one option with twice the weight, so the odds stay the same.
+- **Comments and encoding**: Lines starting with # are skipped and kept as the module's description, as is the # text inside multi-line YAML prompts. Text after a # with a space before it is cut (so C# survives). Files saved as UTF-8 or Windows-1252 both read correctly.
 
 ---
 
 ## Fixed Values
 
-Hard-coded name → value bindings. Like a wildcard with one option you can't roll past.
+*Set $variables to text you type.*
 
-![Fixed Values editor](Images/fixed-values.png)
+### What it does
 
-*Starter style modal — two rows: `$style = oil painting`, `$quality = 8k, masterpiece`. Each row has its own enable checkbox; footer `2 of 2 enabled · 1 added` flags the instance-added row over the library baseline.*
+Fixed Values sets each `$variable` to the text you typed, every run. Nothing is picked at random unless you write a `{a|b|c}` choice in the value.
 
-**Use cases**
+Use it for text that stays the same: a style like "oil painting", quality tags like "8k, masterpiece", or words you always want in the negative. Put it at the top so every module below can read it.
 
-- Pin a style ("oil painting") across every variation.
-- Set quality booster tags (`8k, masterpiece`) once at the top of the stack.
-- Hold a reusable negative-prompt fragment.
+![The Starter style fixed value: $style = oil painting, with a + negative button for negative words.](Images/fixed-values.png)
 
-**Per-instance options**
+*The Starter style fixed value: $style = oil painting, with a + negative button for negative words.*
 
-- Add new `$var` rows to ONE instance without modifying the library entry (the row carries a green ADDED chip; instance unique).
-- Disable individual rows (enable checkbox per row).
-- Lock seed / Hide from prompt — same runtime toggles as every other module.
+**Good for:** Style and quality tags that never change; A model's required prefix or a standing negative; A switch you flip by hand.
+
+**Better with something else:** Real variety: use a Wildcard (it has weights, tags, constraints and Test Runner counts); Text built from other picks: use a Combine.
+
+> [!WARNING]
+> Don't let a fixed value and a wildcard write the same variable: whichever runs later wins, without a warning.
+
+### Row fields
+
+- **Name**: The variable to set: "style" sets $style.
+- **Value**: The text. A {a|b|c} choice adds a little variety; other $variables can't be read here (use a Combine).
+- **Enable / disable**: Switch a row off without deleting it, such as an optional quality booster.
+
+### Change it for one node
+
+- **Value override**: Change a row's value, or its negative, on this node only. An empty negative clears it.
+- **Row toggles**: Switch rows on or off on this node only.
+- **Lock seed**: Keeps any {a|b|c} choice the same on every Generate.
+- **Hold across run**: Keeps the choices the same for one loop run, and rolls again next Generate.
+- **Hide from prompt**: The variables print nothing; other modules can still read them.
+
+> [!TIP]
+> A fixed value can't read `$variables` other modules set. To build a value from earlier picks, use a Combine.
 
 ---
 
 ## Combine
 
-Templated string that interpolates `$variables` from earlier modules into a single output `$variable`.
+*Build a new $variable from text and other variables.*
 
-![Combine editor](Images/combine.png)
+### What it does
 
-*Starter scene combine modal — output binding `$prompt_fragment`, template `$style portrait of $subject, $mood lighting`. Detected vars chip strip lists `$style $subject $mood`. Resolved preview swaps in static picks → `oil painting portrait of cat, serene lighting`.*
+Write a template such as `$style portrait of $subject, $mood lighting`. The combine fills in the variables set above it and writes the result to one new variable, such as `$shot`, for the Assembler or later modules.
 
-**Template syntax**
+You can also sprinkle `{a|b|c}` inline picks directly inside the template for any on-the-fly variation that doesn't need its own wildcard.
 
-- `$varname` — substituted with whatever that variable holds at this point in the stack.
-- `{a|b|c}` — inline pick at render time. Good for small variations that don't need their own wildcard.
-- `$$` — literal `$` character.
+![The Starter scene combine: '$mood $subject' resolves to 'serene cat' and is stored as $scene. The Negative field sends words to the Assembler's negative.](Images/combine.png)
 
-**Notes**
+*The Starter scene combine: '$mood $subject' resolves to 'serene cat' and is stored as $scene. The Negative field sends words to the Assembler's negative.*
 
-- The Detected strip flags missing variables — add an upstream module that writes them, or rename.
-- The Resolved preview uses deterministic (no-RNG) resolution so you can iterate on the template without re-running the graph.
+**Good for:** Joining picks into one phrase: “wearing $outfit and $shoes”; Printing a hidden driver inside a phrase; Reading an accepts group as text.
+
+**Better with something else:** Making a pick: a combine isn't a pick, so nothing can constrain it. Use a Wildcard; Text that depends on a condition: use a Derivation.
+
+### What you type in the template
+
+- `$name` prints what that variable holds at this point. A module above must set it.
+- `{a|b|c}` picks one part each run, for small variations that don't need a wildcard.
+- `$$` prints a plain `$`.
+- `$name.0`, `$outfit.SHOES` and `$name.neg` read one pick of a multi-pick, an accepts group, or a variable's negatives.
+- `@{}` references are dropped here: they print nothing and WP Debug notes it. Put a reference in a wildcard option instead.
+
+> [!TIP]
+> The variables your template reads show as chips under it. A chip marked missing means no module above sets that variable.
+
+### Change it for one node
+
+- **Template override**: Change the template on this node only.
+- **Output variable**: Write to a different $variable on this node.
+- **Negative override**: Change the combine's negative on this node. An empty one clears it.
+- **Lock seed**: Keeps the template's {a|b} choices the same on every Generate.
+- **Hold across run**: Keeps the result the same for one loop run.
+- **Hide from prompt**: The result prints nothing; other modules can still read it.
 
 ---
 
 ## Derivation
 
-IF/ELIF/ELSE rules that read what previous modules picked and rewrite or extend the context accordingly. Conditional logic for your prompt.
+*If/then rules: when a variable says one thing, change another.*
 
-![Derivation editor](Images/derivation.png)
+### What it does
 
-*Starter accent derivation modal — Rule 1: `$mood = dramatic → $accent = cinematic lighting`. The engine falls through to the rule's else branch when `$mood` resolves to anything else.*
+A derivation checks variables that earlier modules set and changes others to match. For example: IF `$subject` equals "ocean", append ", with crashing waves" to `$mood`.
 
-**Rule shape**
+![The Starter accent derivation: when $mood is dramatic, $accent becomes cinematic lighting.](Images/derivation.png)
 
-A rule has one or more **branches**. Each branch has:
-- **Condition** — read a `$variable`, check it against a value (`equals`, `not_equals`, `contains`, …).
-- **Action** — write a `$variable` (`replace`, `append`, `prepend` modes).
+*The Starter accent derivation: when $mood is dramatic, $accent becomes cinematic lighting.*
 
-When no branch matches, the rule's **else** action fires (or skips if no else defined). Multiple rules run top-to-bottom.
+**Good for:** Text that follows from a pick (“if winter, add a scarf”); A pick that only happens sometimes (an action holding @{Accessories:winter}); A LoRA or injected value replacing a rolled pick; Story text on $iteration, and negatives that depend on a pick.
 
-**Per-instance options**
+**Better with something else:** Changing the odds of another pick: use a Constraint; A long lookup from one pick to another: a constraint on a tagged list; Overwriting a variable a constrained wildcard sets: the pick is thrown away.
 
-- Disable a whole rule, or just one branch within it.
-- Override the value any specific action writes (instance-only).
-- Reorder rules.
+### How rules run
 
-**LoRA by model preset**
+A derivation can hold several rules, and every rule is checked, top to bottom, even when an earlier one fired. Inside one rule only the first branch that matches runs: IF, then each ELIF, then ELSE. Several small rules are easier to read than one big one.
 
-The editor's **LoRA by model** button adds a ready-made rule for [WP Model Info](Nodes#wp-model-info): `$model_variant` equals `pony` → `$loras = &lt;lora:my_pony_lora:0.8&gt;`, `illustrious` → the Illustrious one, else empty. Replace the placeholder names and put `$loras` in your template.
+### Tests
 
-**Nested references in actions**
+- **equals**: The value is exactly this text. Capitals count.
+- **contains**: The text appears somewhere in the value. Capitals count.
+- **matches**: The value fits a regular expression (a text pattern). A broken pattern never matches.
+- **exists**: The variable is there at all. A second switch narrows it: any, is empty (there but empty, such as a wildcard that rolled its null option) or has value.
+- **is set / is unset**: Is set: there and not empty. Is unset: missing or empty.
+- **NOT**: The NOT switch turns any test around: equals becomes not equals, contains does not contain, and so on. Does not contain and does not match need this version or newer.
 
-A rule's **action value** is fully resolved when the rule fires — it can embed `@{uuid}` wildcard refs (with `:filter` / `!null`), inline `{a|b}` picks, and `$vars`, e.g. `$accent = cinematic lighting, @{abcd1234:dramatic}`. The **condition value** stays a plain literal / `$var` comparison (refs + picks there are not resolved). See [[Concepts]] → the `$variable` pipeline.
+A test compares with plain text. `$variable`, `@{}` and `{a|b}` written there are not read. To compare two variables, test one and write the other's values as branches. You can test `$colors.0`, `$outfit.SHOES` or `$hair.neg` like any variable.
+
+### Several tests in one branch
+
+Click **+ Condition** to add another test. The word between them reads **AND** (all must match); click it to make it **OR** (any may match). AND groups tighter than OR, the way it reads, and tests joined by AND are drawn in a box so you see what goes together.
+
+**+ Group** adds a box yourself: IF `$time` equals "night" AND (`$weather` equals "rain" OR `$weather` equals "fog"). Groups nest up to three deep.
+
+### Actions
+
+- **Replace**: The variable becomes the action text.
+- **Append**: Adds the text at the end. Nothing goes in between, so start it with its own comma (", with a scarf").
+- **Prepend**: Adds the text at the start. End it with its own comma ("wet, ").
+- **Add to negative**: Leaves the variable's text alone and adds the words to its negative, so they go wherever the variable is printed.
+- **Replace negative**: Like Add to negative, but the words replace whatever negative the variable had.
+
+Click **+ And** under an action to add another. They run in order, and each sees what the one before wrote: IF `$tier` equals "warmup", set `$pose` to `$pose_portrait` AND add `$pose_portrait.neg` to its negative.
+
+An action's text can hold `$variables`, a `{a|b}` choice or a `@{}` reference with a filter, so a rule can pull a fresh pick: `cinematic lighting, @{Lighting:dramatic}` writes "cinematic lighting," plus a pick from the dramatic lights.
+
+**What happens to negatives.** Replace swaps the variable's negative for those of the variables its new text read; Append and Prepend keep the old one and add. A reference inside Add to negative never changes a pick.
+
+### LoRA by model
+
+**LoRA by model** in the editor adds a ready-made rule for WP Model Info: if `$model_variant` is pony, `$loras` gets a Pony LoRA tag; if illustrious, an Illustrious one; otherwise nothing. Put your LoRA names in, add a branch per model you use, and write `$loras` in your template.
+
+### Change it for one node
+
+- **Switch off a rule or branch**: Skip one rule, or one IF, ELIF or ELSE, on this node only.
+- **Change a value**: Change what an action writes, or the text a test compares with, on this node only.
+- **Rule order**: Reorder the rules on this node.
+- **Lock seed**: Keeps the {a|b} and @{} rolls inside the actions the same on every Generate.
+- **Hold across run**: Keeps those rolls the same for one loop run. The tests still run every frame, so a frame can still take another branch.
+- **Hide from prompt**: The variables the rules set print nothing; other modules can still read them.
 
 ---
 
 ## Constraint
 
-The only module that writes no `$variable`. Watches a **source** wildcard's pick and adjusts a downstream **target** wildcard's option weights before that target makes its own pick.
+*Let one pick change the odds of another.*
 
-![Constraint matrix editor](Images/constraint-matrix.png)
+### What it does
 
-*Starter pairing — source Starter subject (feline/canine) → target Starter mood (calm/intense). Matrix boosts feline×intense + canine×calm by ×3.0 and reduces the mismatched diagonals to ×0.3. Exceptions row below overrides `tiger → sleepy = EXCLUDE`.*
+A constraint watches the pick of a *source* wildcard and changes the odds of a *target* wildcard below it, before the target rolls. The target still picks at random; you're only shifting the odds.
 
-**Reweight modes**
+Example: when `$weather` picks "stormy", boost "dramatic" and "moody" in `$mood` and reduce "sunny" and "cheerful".
 
-- **Allow** — only these options can be picked; everything else is removed.
-- **Exclude** — these options are removed; everything else stays.
-- **Boost** — multiply matched options' weights by a factor (e.g. ×3).
-- **Reduce** — multiply matched options' weights down (e.g. ×0.3).
+![The Starter pairing constraint: feline subjects lean intense, canine subjects lean calm. Below are exceptions and the target reach (First, Next N, All, Pick).](Images/constraint-matrix.png)
 
-**Matrix vs Exceptions**
+*The Starter pairing constraint: feline subjects lean intense, canine subjects lean calm. Below are exceptions and the target reach (First, Next N, All, Pick).*
 
-- **Matrix** rules sit at the sub-category × sub-category level — broad nudges (feline → intense).
-- **Exceptions** are per-option overrides (tiger → sleepy = Exclude). Exceptions win when both apply to the same pick.
+**Good for:** Two picks that must agree (winter rules out summer clothes); Whole families of options with the tag matrix, single pairs with exceptions; Allow-lists with Only.
 
-**Stack order + reach**
+**Better with something else:** Adding text: use a Derivation; A narrowing that never changes: a category filter or @{X:tag}.
 
-The Constraint must sit **after** its source wildcard and **before** its target wildcard. By default it re-weights **every** matching target instance downstream; a per-instance **Target reach** selector narrows that to the **first**, the **next N**, or specific **picked** targets (direct instances or nested-ref carriers). A reach that covers no reachable target is flagged `constraint_orphan_target`.
+### Make one
 
-A constraint that, for some source value, rules out every option of its target is flagged **rules out all** on the canvas when the target has no fallback option: that target would come out empty for those values.
+1. Create a constraint and pick the **Source wildcard** (the one that decides) and the **Target wildcard** (the one that follows).
+2. In the **Rule matrix**, set a rule for whole tag pairs: rows are the source's tags, columns the target's. For example, winter × summer clothes = Exclude.
+3. Add **Exceptions** for single option pairs. An exception wins over the matrix.
+4. Check the **Preview**, save, and add the constraint to your WP Context between the two wildcards.
 
-**Reattach a broken axis**
+*Source wildcard (its pick) → Constraint (reweights) → Target wildcard (picks to match)*
 
-If the source or target wildcard is missing from your library, that axis is *stranded* — the editor shows the dead uuid and locks the matrix read-only. **Reattach** re-points it at a local wildcard (or downloads the missing one from the community); the matrix + exceptions remap onto the new wildcard's sub-categories.
+> [!WARNING]
+> Order matters: the source sits above the constraint, and the target below it. The source must be a wildcard in the stack; a pick made only inside a reference sets no variable, so a constraint on it never applies.
 
-See [[Concepts]] → Constraints in depth for the full picture (target reach, carrier-via-nested-ref, never-fired warnings).
+### Rule modes
 
----
+- **Neutral**: No rule. The pair rolls as if the constraint weren't there.
+- **Boost**: Makes the target options more likely, by the factor you set.
+- **Reduce**: Makes them less likely, without removing them.
+- **Exclude**: Removes them from the pool for this source pick.
+- **Only**: An allow-list: when the source picks this, the target can only pick options with a rule of their own in this row. Everything else is shut out, including options you add to the target later.
 
-## Bundle
+### Linking picks with Only
 
-A frozen group of modules you can drop into any Context as a single unit. Think of it as a library-saved "preset" of an entire module stack.
+Only ties one wildcard's pick to another's. Add an exception maid → frilled apron in Only mode, and whenever the source picks "maid" the target can only pick "frilled apron". You don't list every outfit to rule out.
 
-![Two bundles side by side](Images/bundles-concept.png)
+- Several Only exceptions for the same source value make a short list: "maid" can pick "frilled apron" or "kimono" and nothing else.
+- In the matrix, Only works on tags: summer → open means a summer pick can only reach targets tagged open. The rest of that row shows a faint × so you can see what's shut out. A Neutral cell doesn't count as a rule.
+- Other source values are unaffected: a "biker" pick still rolls every outfit.
 
-*Three nodes. Left WP Context: Starter set bundle expanded (6 child rows: subject, pairing, mood, style, scene, accent). Middle Context: same bundle collapsed into a single row. Right Prompt Assembler reads the resolved `$vars` from either Context the same way — the bundle is transparent at runtime.*
+### Preview
 
-**Frozen snapshot**
+The **Preview** card shows the constraint in numbers: one row per source option, one column per target option, and in each cell the chance of that target option when the source picked that row. A dash means ruled out. A row marked **nothing left** would leave the target empty, and **fallback** means the target's fallback option stands in. Other constraints, filters and toggles aren't included.
 
-When you create a bundle, the editor takes a snapshot of every child module's payload at that moment. Later edits to the library entries do **not** propagate into already-inserted bundle instances — the snapshot keeps the bundle reproducible across machines + workflow saves.
+### When it rules out everything
 
-**Drift detection**
+If, for some source value, every target option is excluded or shut out, the target would come out empty. The constraint row then shows a **rules out all** badge before you run; hover it to see which source values do it. Allow an option for those values, or mark one of the target's options as its **fallback**.
 
-If a library module a bundle references changes after the bundle was saved, the canvas flags the bundle row with a `MODIFIED` chip so you can re-snapshot if you want the update.
+### A missing source or target
 
-**Bundle of bundles**
-
-A bundle can reference another bundle — inner bundles resolve by id at insert time, with the same frozen-snapshot semantics.
-
----
-
-## Template
-
-Not a Context-stack module — a saved **Prompt Assembler template string** living in the library. Lets you reuse a template across multiple Assembler nodes / workflows without retyping.
-
-**How**
-
-- In any WP Prompt Assembler, click **Save** to push the current template into the library.
-- Click **Load** to swap any saved template into the current Assembler.
-- Manage / edit / categorize templates from the manager SPA → Templates page.
+If the constraint's source or target isn't in your library (you installed it without its wildcards, or deleted one), the editor shows the missing wildcard's name and locks the matrix. **Reattach** points it at a wildcard you have, or **Download from community** fetches the missing one. The rules are then mapped onto the new wildcard's tags; rules for tags it doesn't have are dropped, and the editor shows how many first.
 
 ---
 
-[← Back to Home](Home) | [Previous: Nodes](Nodes) | [Next: Concepts](Concepts)
+## Bundles
+
+*Several modules saved together, added in one go.*
+
+### What a bundle is
+
+A bundle is a saved group of modules: a character, a wardrobe, a whole pack. Drop it into a WP Context and all its modules arrive at once, in order. In the stack it shows as one frame you can collapse to keep long setups tidy.
+
+When the pipeline runs, a bundle's modules run exactly as if they sat in the stack on their own. The bundle itself adds nothing; it only groups.
+
+![A WP Context with the Starter set bundle expanded and a loose Pose module below it.](Images/bundles.png)
+
+*A WP Context with the Starter set bundle expanded and a loose Pose module below it.*
+
+**Good for:** A set of modules you reuse together: a character, a wardrobe, a whole pack; Sub-bundles for the sections of a pack.
+
+**Better with something else:** Keeping two copies apart: a bundle doesn't scope its variables. Insert it twice and rename the second copy's variables.
+
+### Make a bundle
+
+- On the canvas, select rows in a WP Context, right-click and choose **Save as bundle**.
+- In the manager, create one on the **Bundles** page and add modules to it.
+- Drop a saved bundle into a Context with **Add Bundle**.
+
+### When you edit a module later
+
+A bundle keeps its own copy of each module. What happens when you edit the original:
+
+- **Bundles in the library** follow. Saving a module updates it in every library bundle that holds it, and each bundle keeps its own settings for it.
+- **Bundles already on a canvas** don't change by themselves. Their header shows **library updated**. Right-click the bundle and choose **Reset to library snapshot**, or **Refresh from library** on one row, to pull the change.
+- **Push to library…** goes the other way: it saves your canvas edits into the library.
+
+If a module is deleted from the library, the bundle keeps working from its copy, and the row shows a **MISSING** badge. When you delete a wildcard, the manager lists the bundles that hold it and offers to clean up its other uses.
+
+### Two copies of one bundle
+
+Inserting a bundle twice gives two independent sets of rows, still linked to the library, and references and constraints inside it keep working. But both copies write the same $variables, and the later one wins. To keep both, rename the second copy's variables (each row's Variable binding), or use **Duplicate** on single rows, which renames for you ($hair becomes $hair_2).
+
+**Extract to library** in the bundle editor makes the modules into new stand-alone library modules (a copy you can change freely), points the references between them at the new copies, and leaves the per-use settings behind.
+
+### Switch a bundle off
+
+Each bundle has an enable toggle. Turning it off silences all its modules without touching their own settings; turn it back on and everything is as it was. Handy for testing.
+
+---
+
+## Templates
+
+*Save an Assembler template and load it anywhere.*
+
+### What a template is
+
+A template is the text you write in the **WP Prompt Assembler**: words and `$variables`, such as `$scene, $style, $accent, masterpiece, highly detailed`. The Assembler fills in each variable every run.
+
+Saved templates live in your library next to modules, but they don't go on a Context. A bundle reuses a set of modules; a template reuses the wording around their variables.
+
+**Good for:** A prompt skeleton you reuse, one per model family (tags or prose); A fixed system prompt a model needs.
+
+**Better with something else:** Variety: a template rolls nothing, and {a|b} prints as typed in the Assembler. Put choices in wildcards.
+
+See **Writing prompts for your model** for the order each model family wants.
+
+### How it pairs with the Assembler
+
+The Assembler's toolbar has **Save** and **Load**. Save puts its template in your library; Load replaces the template with one from the library.
+
+> [!TIP]
+> A variable in the template needs a module before the Assembler that sets it. If none does, it prints nothing and is underlined in the preview; add the module or fix the name.

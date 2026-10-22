@@ -1,0 +1,37 @@
+# Fix common problems
+
+*Something prints nothing, never changes, or won't install: causes and fixes.*
+
+Start with a
+
+**WP Debug**
+
+on the Context's output. Its Variables tab shows every value and who set it, and the Warnings tab names most of the problems below.
+
+### Something prints wrong
+
+- **A $variable prints nothing (MISSING VAR)**: Nothing before the Assembler sets it, the name is misspelt, or it's hidden (the globe on its row is on). WP Model Info and the loop's $iteration are hidden by default.
+- **A wildcard prints nothing**: It picked its null option, a constraint ruled out every option, or a tag filter matched none. Give it a fallback option; WP Debug's Warnings tab says which it was.
+- **{a|b} prints as typed**: The Assembler doesn't roll anything. Put the choice in a wildcard, fixed value or combine and print its variable.
+- **@{…} prints nothing**: References only work in wildcard options and derivation actions. In a combine or the Assembler they print nothing.
+- **$name in a wildcard option prints as typed**: Options and fixed values can't read variables. Use a Combine below them.
+- **Commas or words go missing around an empty variable**: The Assembler tidies the commas and joining words around a variable that came out empty. Write the template so it still reads well when something is empty.
+
+### Picks don't change the way you expect
+
+- **The same prompt every Generate**: The Context's seed is set to fixed, or the rows are locked or hold their pick. Set the seed to randomize, or unlock the rows.
+- **Every loop frame gives the same image**: The sampler uses one seed for all frames. Add a WP Seed List between the loop and the sampler.
+- **A constraint does nothing**: Check the order: source wildcard, then the constraint, then the target. WP Debug's Trace tab shows whether it applied; Constraint never applied means the target didn't run after it.
+- **An option never comes up**: Its weight is 0, it's unticked on the node, a constraint excludes it, or a filter leaves it out. The Test Runner shows each option's share over many seeds.
+- **A later Context undoes my pick**: When two Contexts set the same variable, the later one wins. The row shows a blue dot for this.
+
+### Library and packs
+
+- **A row says missing**: The module isn't in your library, often because the workflow came from someone else. It still works; right-click → Save to library to keep it.
+- **A row says drift (library updated on a bundle)**: You changed the library entry after adding it. Right-click → Refresh from library (Reset to library snapshot on a bundle) to take the change.
+- **A pack won't install and asks for an update**: It uses a feature from a newer version. Update Wildcard Pipeline and try again.
+- **A constraint shows a missing wildcard**: Open it and use Reattach to point it at a wildcard you have, or Download from community.
+
+### Still stuck?
+
+Every warning is explained on [Warning & conflict types](Concepts#warning--conflict-types). Problems with the AI assistant have their own page: [Troubleshooting](AI-Troubleshooting).

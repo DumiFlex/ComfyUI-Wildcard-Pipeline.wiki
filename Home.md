@@ -1,38 +1,36 @@
-# ComfyUI Wildcard Pipeline
+# Wildcard Pipeline
 
-A ComfyUI custom-node pack for **weighted wildcards**, **module-based prompt assembly**, **per-iteration looping**, and a **persistent library** of reusable building blocks. Build a Context node once, drop wildcards / fixed values / combines / derivations / constraints into it, then assemble the resolved `$variables` into a prompt — all without leaving ComfyUI.
+Wildcard Pipeline builds a different prompt every run from lists and rules you set up once. Pick a subject, an outfit and a place at random, make the picks fit together, and get a matching negative prompt, all inside ComfyUI.
 
 ![A finished pipeline](Images/introduction-graph.png)
 
-*WP Context (Starter subject wildcard) → WP Prompt Assembler (template `a $subject`) → CLIP Text Encode → KSampler.*
+*A WP Context holding the Starter set bundle, then WP Prompt Assembler, CLIP Text Encode and KSampler.*
 
-## What's in this wiki
+## Start here
 
-- **[[Quick Start]]** — five-minute walkthrough from clean install to first generated prompt
-- **[[Nodes]]** — every WP_* node with controls, inputs, outputs
-- **[[Modules]]** — wildcard / fixed_values / combine / derivation / constraint / bundle
-- **[[Concepts]]** — `$variable` pipeline, context chaining, seeds + loops, constraints, internal vars
-- **[[AI Assistant]]** — optional model you bring: drafts and edits modules, chat, Test Runner help, whole packs
+- **[[Quick Start]]**: your first working pipeline in a few minutes.
+- **[[How to|How-To]]**: make variations in one click, make two picks agree, keep something the same, share a pack.
+- **[[Troubleshooting]]**: something prints nothing, never changes, or won't install.
 
-## The pieces
+## Reference
 
-| Layer | What it does |
-|---|---|
-| **Nodes** | ComfyUI graph nodes (`WP_Context`, `WP_ContextLoop`, `WP_SeedList`, `WP_PromptAssembler`, etc.) |
-| **Modules** | Stack items inside a Context node — each writes a `$variable` (or, for constraints, re-weights another module's pool) |
-| **Library** | Persistent SQLite store of reusable modules + bundles, browsed through the manager SPA |
-| **Bundles** | Frozen groups of modules you can drop into any Context as a unit |
-| **Templates** | Saved Prompt Assembler template strings, loadable from any assembler |
+- **[[Nodes]]**: every WP node, what it does and how to wire it.
+- **[[Modules]]**: wildcards, fixed values, combines, derivations, constraints, bundles and templates.
+- **[[Concepts]]**: the `$variable` syntax, seeds and loops, constraints, negatives, warnings and a glossary.
+- **[[AI assistant|AI-Assistant]]**: the optional assistant that works with a model you choose.
 
-## Why pipeline-style
+The same docs are built into the extension: open the manager and click **Docs**, or press **?** on any WP node. The built-in docs also have three longer guides: recommended pack structure, writing prompts for your model, and adult (NSFW) packs.
 
-ComfyUI prompt nodes either (a) take a single literal string or (b) pick from a flat wildcard file with no awareness of what else is in the prompt. Wildcard Pipeline lets a module read what previous modules picked (`$mood` reads `$weather` via a constraint, a `combine` interpolates `$style $subject` into `$scene`, a derivation flips `$accent` based on `$mood`), so a single Generate produces a coherent multi-element prompt instead of a Frankenstein concatenation.
+## How it fits together
+
+1. In the **manager** you build modules: a wildcard of hair colours, a fixed style, a rule that adds a scarf in winter.
+2. On the canvas a **WP Context** holds those modules and rolls them every run into `$variables`.
+3. A **WP Prompt Assembler** fills your template, such as `a photo of $subject, $style`, and gives you the prompt and its negative.
 
 ## Links
 
 - 📦 [Main repository](https://github.com/DumiFlex/ComfyUI-Wildcard-Pipeline)
-- 📖 [README](https://github.com/DumiFlex/ComfyUI-Wildcard-Pipeline/blob/main/README.md)
-- 💬 [Discord](https://discord.gg/BFYR9WQdVR) — chat + show-and-tell + fastest path to a response
-- 💭 [GitHub Discussions](https://github.com/DumiFlex/ComfyUI-Wildcard-Pipeline/discussions)
-- 🐛 [Issue tracker](https://github.com/DumiFlex/ComfyUI-Wildcard-Pipeline/issues)
-- 🤝 [Contributing guide](https://github.com/DumiFlex/ComfyUI-Wildcard-Pipeline/blob/main/CONTRIBUTING.md)
+- 💬 [Discord](https://discord.gg/BFYR9WQdVR)
+- 💭 [Discussions](https://github.com/DumiFlex/ComfyUI-Wildcard-Pipeline/discussions)
+- 🐛 [Report an issue](https://github.com/DumiFlex/ComfyUI-Wildcard-Pipeline/issues)
+- 📝 [What changed in 2.21](Changes-in-2.21)

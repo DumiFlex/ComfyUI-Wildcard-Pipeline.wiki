@@ -1,321 +1,677 @@
 # Nodes
 
-Every WP_* node the pack registers, in the order you'd typically wire them.
+Every WP node, in the order you would usually wire them. The same text is in the extension: open the manager and click **Docs**, or press **?** on a node for its help panel.
 
-| Node | One-liner |
-|---|---|
-| [WP Context](#wp-context) | Roll a stack of modules into a `$variable` context |
-| [WP Context Loop](#wp-context-loop) | Emit N Contexts so the chain auto-iterates per run |
-| [WP Context Injector](#wp-context-injector) | Lift external node outputs into named `$variables` |
-| [WP Model Info](#wp-model-info) | Name the loaded checkpoint (`$model_family`, `$model_variant`) so rules can branch on it |
-| [WP Seed List](#wp-seed-list) | Emit N derived seeds — one per loop iteration |
-| [WP Prompt Assembler](#wp-prompt-assembler) | Fill `$var` placeholders in a template string |
-| [WP Prompt Cleaner](#wp-prompt-cleaner) | Rule-based cleanup of a prompt string |
-| [WP Image Filter](#wp-image-filter) | Pause the run, pick which images (and their prompts) go on, and refine them first |
-| [WP Debug](#wp-debug) | Inspect snapshot, trace, picks, warnings |
-| [WP Var → Int / Float / Bool](#wp-var--int--float--bool) | Parse a typed value out of a `$variable` |
+- [WP Context](#wp-context)
+- [WP Context Loop](#wp-context-loop)
+- [WP Seed List](#wp-seed-list)
+- [WP Context Injector](#wp-context-injector)
+- [WP Model Info](#wp-model-info)
+- [WP Prompt Assembler](#wp-prompt-assembler)
+- [WP Prompt Cleaner](#wp-prompt-cleaner)
+- [WP Image Filter](#wp-image-filter)
+- [WP Debug](#wp-debug)
+- [WP Var → Int](#wp-var--int)
+- [WP Var → Float](#wp-var--float)
+- [WP Var → Bool](#wp-var--bool)
 
 ---
 
 ## WP Context
 
-The heart of the pack. Holds a stack of modules (wildcards, fixed values, combines, derivations, constraints, bundles) and emits a resolved `PIPELINE_CONTEXT` — a map of every `$variable` written by the stack.
+*Holds your modules, rolls them every run and passes the $variables on.*
 
-![WP Context with three modules](Images/wp-context.png)
+### What it does
 
-*A WP Context with three modules (Starter subject, Starter scene flagged MISSING VAR, Starter style) feeding a WP Prompt Assembler. The assembler's chip strip lists the three upstream `$vars`; the resolved preview shows `cat, oil painting,, masterpiece, highly detailed` — the empty `$scene` slot makes the missing-var warning concrete.*
+Add a wildcard and the node rolls it into `$subject`; add a fixed value and you get `$style`. On every Generate the node runs its modules from top to bottom and passes the finished list of variables to the next node.
 
-**Inputs**
+**Good for:** One per pack or per character; A second, chained Context that adds to or replaces the first.
 
-- `upstream` *(optional)* — another PIPELINE_CONTEXT. Last-write-wins: this node adds/overrides bindings on top.
-- `seed` — INT, controls every module's random stream.
-- `wp_modules` — the DOM widget holding the module stack (socketless).
+**Better with something else:** Text typed onto the canvas or an LLM caption: use WP Context Injector.
 
-**Output**
+![A WP Context with a few modules, wired into the next node.](Images/wp-context.png)
 
-- `context` — PIPELINE_CONTEXT carrying every `$variable` published by this node and its upstream chain.
+*A WP Context with a few modules, wired into the next node.*
 
-**Common patterns**
+### Use it
 
-- **Chain two Contexts** to layer overrides (downstream wins).
-- **Drop a bundle** for a reusable group of modules.
-- **Add a Context Loop in front** to roll N variations from a single Generate.
-- **Hold across run** on a module makes it ride the base seed — same pick every iteration (the "steady this batch" switch); toggle it from the module's Runtime settings or straight from the row's right-click menu. The loop's **edit frame** selector then gives one frame its own pick / lock / enable. See [[Concepts]] → Per-iteration overrides.
+1. Click **Add module** and pick from your library, or **Add Bundle** for a saved group.
+2. Mind the order: modules run top to bottom. A combine that reads `$mood` goes below the wildcard that picks it, and a constraint goes between its two wildcards.
+3. Wire `context` into a **WP Prompt Assembler** and write a template such as `a photo of $subject`.
+
+Drag a row by its handle to reorder it or move it to another Context. Untick a row to switch it off. Right-click a row for Edit, Duplicate, Hold across run, Save to library and more.
+
+### Inputs and outputs
+
+- **upstream (in)**: Optional. Another WP Context, an Injector, Model Info or a Loop. This node starts with their variables and can add to them or replace them.
+- **seed**: Decides every random pick in this node. See Seeds & loops.
+- **context (out)**: The variables. Wire it into a WP Prompt Assembler, a WP Debug or another WP Context.
+
+### What the row markers mean
+
+- **Coloured dot or label**: Something to look at, such as MISSING VAR or a variable set twice. Blue is for your information, amber is worth a look. Hover for the message. Nothing here stops a run.
+- **drift**: The library entry changed after you added it. Right-click → Refresh from library to take the change. On a bundle it reads library updated; right-click the bundle → Reset to library snapshot.
+- **missing**: The entry isn't in your library (deleted, or the workflow came from someone else). The row still works from its own copy; right-click → Save to library to add it.
+- **mod**: You changed this row on the node, so it differs from the library.
+- **held**: Hold across run is on.
+- **Lock / globe / bin**: The row buttons: lock the pick, hide the variable from the prompt, remove the row.
+
+### Good to know
+
+- **Chaining:** a later Context can set the same variable again, and the later value wins. See [Context chaining](Concepts#context-chaining).
+- **Keep a pick steady:** Lock pick / Lock seed keeps it for good, Hold across run for one Generate. See [Seeds & loops](Concepts#seeds--loops).
+- **Duplicate** renames the copy's variable (`$hair` becomes `$hair_2`) so the copy rolls on its own.
+- **Rows are copies.** Editing a module in the library doesn't change the workflow until you Refresh the row, so a saved workflow keeps giving the same results.
+
+**Where @{} references look.** A reference such as `@{color}` looks for its wildcard among this node's rows first (even a switched-off row), then in the library of the machine that runs the workflow. Keep the wildcards a reference needs on the node and a workflow you share works on someone else's machine too. WP Debug shows where each pick came from.
+
+> [!TIP]
+> Wire a **WP Debug** to the output to see exactly what each module picked.
 
 ---
 
 ## WP Context Loop
 
-Optional loop head. Wire its `context` output into your first `WP Context` and one Generate runs the chain N times — same one click, N different prompts.
+*Make several variations in one Generate.*
 
-![Context Loop wired into chain](Images/wp-context-loop-graph.png)
+### What it does
 
-*WP Context Loop (seed 42, count 4, hash strategy, `$iteration` var) → WP Context → WP Prompt Assembler with template `$iteration of $iteration_total: A picture of a $subject, in the style of $style` → Show Any printing four numbered lines side-by-side.*
+Set the **count** to 8, press Generate once, and you get eight prompts (and eight images from your sampler), each with its own picks. No queueing the same workflow by hand.
 
-**Controls**
+**Good for:** A batch of variations from one click; A story told over several frames; Comparing chosen options side by side (Sweep).
 
-| Control | What it does |
-|---|---|
-| **Seed** | Base seed for the batch. Same seed = same set of variations. |
-| **Count** | 1–999. Set to 1 to disable looping without removing the node. |
-| **Strategy** | `hash` (default, unrelated per iter), `sequential` (base, base+1, …), `stride` (large prime jumps). |
-| **Override seed** | When ON, the loop derives N seeds from base and forces each iteration's chain seed. When OFF, each downstream Context keeps using its own widget seed. |
-| **Iteration var** | Name of the per-iter variable (default `$iteration`). |
-| **Bypass** | Collapse to single run while keeping the node wired. |
+**Better with something else:** Just giving the sampler a new seed per frame: add WP Seed List.
 
-**Iteration variables**
+![WP Context Loop (count 4) → WP Context → WP Prompt Assembler using $iteration of $iteration_total → one prompt per frame.](Images/wp-context-loop-graph.png)
 
-The loop publishes two `$variables` to each iteration: `$iteration` (1-based current pass) and `$iteration_total` (the count). Both are **internal by default** — they help your modules but don't leak into rendered prompts unless you flip their `internal` toggle off.
+*WP Context Loop (count 4) → WP Context → WP Prompt Assembler using $iteration of $iteration_total → one prompt per frame.*
 
-![Looped workflow rendered as image grid](Images/wp-context-loop-grid.png)
+### Set it up
 
-*A 2×2 grid showing four iterations rendered through KSampler, each labelled `iteration N of 4`.*
+1. Add **WP Context Loop** and wire its `context` output into your first WP Context's `upstream`.
+2. Set **count**.
+3. Optional: add a **WP Seed List** on `loop_config` so each image also gets its own sampler seed.
 
-> **Same prompt + same seed = same image.** Wire a [WP Seed List](#wp-seed-list) alongside the loop so every iteration also gets its own seed.
+> [!WARNING]
+> Without a Seed List, a plain KSampler uses one seed for every frame. Two frames that roll the same prompt then give the same image.
 
-**Per-iteration control**
+### The controls
 
-- **Per-iteration seeds** — opens the seed list for the run: lock individual iterations, **Lock/Unlock all**, **Copy/Paste** the series (`#N: seed`), or **Prev** to lock the seed an iteration actually used on the previous run. These locks take effect when **Override seed** is on.
-- **Edit frame** — the `base / #1 #2 …` chip row. Pick a frame and the module editors record a per-frame override (a pinned pick, a tweaked template, a per-frame seed lock or enable/disable) for just that frame. See [[Concepts]] → Per-iteration overrides.
-- **Sweep combinations** — compare chosen options instead of random rolls. See below.
+- **seed**: The loop's own seed. Only used when Override Context seed is on.
+- **count**: How many frames one Generate makes (1–999). 1 switches looping off without unwiring the node.
+- **Strategy**: hash, sequential or stride: how the frame seeds are worked out when Override Context seed is on. See Seeds & loops.
+- **Per-iteration seeds**: The seed each frame will use. Lock single frames, Lock all, Copy / Paste, or Prev to keep the seed a frame used last run. Locks need Override Context seed on.
+- **Sweep combinations**: Run every combination of the options you pick instead of random rolls. See below.
+- **Edit frame**: The base / #1 #2 … chips. Pick a frame to change just that frame (see Per-iteration overrides). Ctrl-click skips a frame, Alt-click locks its seed.
+- **Override Context seed**: On: the loop sets every frame's seed from its own seed, so the batch can be repeated. Off (default): each WP Context keeps its own seed and the loop changes it a little per frame.
+- **Iteration var**: The name of the frame-number variable ($iteration). The globe and Σ buttons hide or show $iteration and $iteration_total in the prompt.
+- **Bypass loop**: Runs a single frame while the node stays wired.
 
-**Sweep combinations**
+### Sweep combinations
 
-Open **Sweep combinations** on the loop node and switch it on. Pick one or more wildcards from the WP Context nodes after the loop, tick which of their options to include, and one Generate runs **every combination**, one frame each. Sweeping `$hair` (red, blonde, black) against `$mood` (calm, joyful, brooding) makes 9 prompts: red + calm, red + joyful, red + brooding, blonde + calm, and so on. Above each wildcard's options, **all** ticks every option, **none** clears them so you can tick just the few you want, and **enabled only** goes back to the wildcard's enabled options.
+Instead of random rolls, run every combination of the options you choose. Open **Sweep combinations**, switch it on and add wildcards from the WP Contexts after the loop. Sweep `$hair` (3 options) against `$mood` (2 options) and one Generate makes 6 frames: red + calm, red + sad, blue + calm, and so on. The window shows the total and lists every frame before you run.
 
-| Setting | What it does |
-|---|---|
-| **Wildcards + options** | Each swept wildcard is one axis. The first axis changes slowest and the last fastest, so two axes read like a grid (row = first, column = second). Use the arrow to reorder. |
-| **Limit** | Most frames a sweep runs (default 64, max 999). When the combinations outnumber it, the first ones in order run and the menu says so. |
-| **Hold other picks** | On by default: everything you didn't sweep keeps the same pick on every frame, so only the swept wildcards change. Off: the rest re-rolls per frame as in a normal loop. |
+![The Sweep window: $subject (4 options) × $hair (4 options) = 16 combinations, each listed as a frame.](Images/loop-sweep.png)
 
-The menu shows the total and lists every frame before you run; the node's button shows the frame count, and **Count** follows it. Each frame pins the swept wildcards like pinning an option by hand, so their tag axes still roll and constraints they drive still apply downstream (the swept wildcard itself isn't re-weighted by constraints). Frame bypass and per-frame overrides work as usual; changing the sweep moves each seed lock and bypassed frame with its combination (or drops it when that combination no longer runs), and lowering **Count** drops the ones past it. Keep the sampler on one fixed seed for a clean comparison.
+*The Sweep window: $subject (4 options) × $hair (4 options) = 16 combinations, each listed as a frame.*
 
----
+- **all / none / enabled only**: Quick ways to tick a wildcard's options. A wildcard with nothing ticked isn't swept.
+- **Order**: The first wildcard changes slowest, so two wildcards read like a grid. Use the arrows to reorder.
+- **Limit**: The most frames a sweep runs (64 by default, up to 999). Past it, the first combinations run and the window says so.
+- **Hold other picks**: On by default: everything you aren't sweeping keeps one pick on every frame, so only the swept part changes.
 
-## WP Context Injector
+> [!TIP]
+> Keep the sampler on one fixed seed for a clean comparison, so the image only changes where the prompt does.
 
-Lift any ComfyUI node output (a multiline String, an INT from another sampler, etc.) into a named `$variable` so downstream Contexts can read it as if a module had produced it.
+**How it works.** A swept wildcard's pick is set by the sweep, so constraints don't change its odds. That means sweeping a constraint's target can show pairs your pack normally rules out. Constraints it drives still apply to the wildcards after it, and its tags still roll.
 
-![Injector wired to multiline String](Images/wp-context-injector.png)
+Skipped frames and seed locks move with their combination when you change the sweep, and are dropped when that combination no longer runs.
 
-*String (Multiline) → WP Context Injector (two binding rows: template_subject + subject) → WP Prompt Assembler → Show Any.*
+### Frame numbers in the prompt
 
-**Use cases**
+`$iteration` is the frame number (from 1) and `$iteration_total` the count. A template of `frame $iteration of $iteration_total, $subject` gives "frame 1 of 4, a fox", "frame 2 of 4, a cat" and so on. Both are hidden from the prompt until you switch off the globe and Σ buttons; while hidden you can still use them in derivation rules.
 
-- Patch a single `$variable` without adding a full Context node.
-- Bring in an external value (a sampler's chosen step count, an injected username) as a `$var` so the prompt template can read it.
+![A full looped workflow with a WP Seed List on the sampler: four portraits labelled 'iteration 1 of 4' to 'iteration 4 of 4', each with its own prompt and seed.](Images/wp-context-loop-grid.png)
 
----
+*A full looped workflow with a WP Seed List on the sampler: four portraits labelled 'iteration 1 of 4' to 'iteration 4 of 4', each with its own prompt and seed.*
 
-## WP Model Info
+### Good to know
 
-Reads the loaded checkpoint into the Context so derivations and constraints can branch on it: Pony gets these LoRAs and tags, Illustrious gets those.
-
-![WP Model Info node](Images/wp-model-info.png)
-
-*WP Model Info after a run: the detected values with where each came from, and the variant rules with the matching rule lit.*
-
-It writes three variables:
-
-- **`$model_family`** — the architecture, read from the model itself (`sd15`, `sdxl`, `flux`, `sd3`, …). Needs the **model** input.
-- **`$model_variant`** — the fine-tune line, read from the file name by the **variant rules** (`pony`, `illustrious`, `noobai`, `animagine`, or empty). Pony and Illustrious are both SDXL underneath, so only the file name tells them apart.
-- **`$model_name`** — the file name without folders or extension.
-
-**Wiring**
-
-Put it first: `Load Checkpoint → MODEL → WP Model Info → context → WP Context`. It finds the file name by following the MODEL wire back to the loader, through LoRA loaders and other patches, so nothing needs converting to an input. If a node that loads LoRAs *from the prompt* sits on the model, take MODEL from before it, or the graph loops. Its only output is the context; to use a value outside the pipeline, turn its globe off and put it in an Assembler template.
-
-**Detected** shows the three values and where each came from. Variant and name follow the loader's checkpoint as you change it; the family appears after the first run. The **globe** on each row decides whether the Assembler can use that variable: all three start internal, so later rules read them but the prompt and the Assembler's chips leave them out until you click the globe. Click a row's **pin** to use your own value instead (a file name when no model is wired, or a variant to try your Pony rules without switching checkpoint); click it again to go back to detection.
-
-**Variant rules** are `variant` + `pattern` rows: first match wins, case-insensitive, `|` for alternatives. The matching row lights up, a broken one is outlined in red and skipped, and **reset** brings back the shipped rules.
-
-**LoRAs per model** — the derivation editor's **LoRA by model** button adds a rule that sets `$loras` per `$model_variant`. Swap in your LoRA names and put `$loras` in the Assembler template.
-
-**Constraints from the model** — constraints react to wildcard picks, not variables. Make a wildcard (say *Model*) with options `pony` and `illustrious`, and set **Match variable** to `model_variant` in its node settings. It picks the matching option instead of rolling, so any constraint can use it as its source. Mark an option like `other` as the fallback for checkpoints your rules don't recognise.
-
-No schema change: shared modules that branch on these variables work on older versions too.
+- A module on **Lock pick** / **Lock seed** keeps its pick on every frame. **Hold across run** keeps it for one Generate. See [Seeds & loops](Concepts#seeds--loops).
+- Per-frame changes stay on the canvas: bundles don't save them and the Test Runner doesn't run them.
 
 ---
 
 ## WP Seed List
 
-Emits a **list** of N derived seeds — one per loop iteration. Wire its `seed` output (an `INT` list) into KSampler's seed input and the sampler auto-fans-out alongside the loop's prompt list, so every iteration gets its own (prompt, seed) combo. Solves the "same seed across the batch" problem at its root.
+*One sampler seed per loop frame, so each frame makes its own image.*
 
-**Controls**
+### What it does
 
-| Control | What it does |
-|---|---|
-| **Base seed** | Starting point for the seed series. |
-| **Count** | 1–999 seeds to derive. |
-| **Strategy** | hash / sequential / stride — same three the Loop uses. |
-| **Override base seed from loop** | When ON + `loop_config` wired, base seed mirrors the Loop's. |
-| **Override count from loop** | When ON + `loop_config` wired, count mirrors the Loop's. |
-| **Override strategy from loop** | When ON + `loop_config` wired, strategy mirrors the Loop's. |
-| **loop_config** (input socket) | Optional WP Context Loop side-output. Auto-on the count + strategy overrides on connect. |
+A plain KSampler takes one seed and uses it for every frame of a loop. Two frames that roll the same prompt then make the same image. WP Seed List gives the sampler a list of seeds instead, one per frame: frame 1 gets seed 1, frame 2 gets seed 2, and so on.
 
-**Output**
+**Good for:** Giving each loop frame its own sampler seed; Keeping an image you liked reproducible (lock its seed).
 
-- `seed` — list of N derived seeds (`is_output_list=True`). Every emitted seed is masked to 50 bits so it stays inside ComfyUI's frontend randomize range — copy any seed back into a standalone sampler and it reproduces identically.
+**Better with something else:** Prompt variety: it never changes a prompt. The Context seed and the Loop do that.
 
-**Wire it in**
+### Set it up
 
-```
-WP Context Loop ──loop_config──► WP Seed List ──seed[]──► KSampler.seed
-                ──context──► WP Context → WP Prompt Assembler → KSampler.positive
-```
+*WP Context Loop (N prompts) → WP Seed List (N seeds) → KSampler (N different images)*
 
-Both lists fan out in lockstep — iteration N's prompt pairs with seed N. See [[Concepts]] → Seeds and Loops.
+1. Wire the loop's `loop_config` output into the Seed List.
+2. Wire the Seed List's `seed` output into your sampler's seed input (right-click the sampler and convert seed to an input if needed).
 
-**Per-iteration seed locks**
+The count now follows the loop, so the two lists always line up.
 
-The **Per-iteration seeds** button opens the seed list: pin any iteration to a fixed seed (the rest stay derived), **Lock all** / **Unlock all**, **Copy** / **Paste** (`#N: seed` text), or **Prev** to lock the seed an iteration used on the previous run. Prev is greyed out until the node has produced a series at least once.
+![WP Context Loop's loop_config wired into WP Seed List, whose seed output drives the KSampler's seed.](Images/wp-seed-list.png)
+
+*WP Context Loop's loop_config wired into WP Seed List, whose seed output drives the KSampler's seed.*
+
+### The controls
+
+- **base_seed**: Where the seed list starts. Same base, same seeds.
+- **count**: How many seeds it gives (1–999). Follows the loop's count while Override count from loop is on.
+- **Strategy**: hash, sequential (base, base+1 …) or stride. It changes which numbers you get, not how varied the images are.
+- **Per-iteration seeds**: Lock single seeds, Lock all, Copy / Paste, or Prev to keep the seed a frame used last run.
+- **Override … from loop**: Three switches: take the base seed, the count and the strategy from the wired loop. Count and strategy switch on by themselves when you connect loop_config; base seed stays yours unless you switch it on.
+
+> [!TIP]
+> Prev is the one to use after a run you liked: the list shows the seeds for the next run, and Prev locks the seed the frame actually used.
+
+### Good to know
+
+- Without a loop it still gives **count** seeds, so the sampler runs that many times. Set count to 1 for a single seed.
+- Unplugging `loop_config` leaves the switches as they were; the node falls back to its own values.
+- Seeds stay in the range ComfyUI's own randomize button uses, so you can copy one into a plain sampler and get the same image.
+- More on seeds: [Seeds & loops](Concepts#seeds--loops).
+
+---
+
+## WP Context Injector
+
+*Turn any value on the canvas into a $variable.*
+
+### An example
+
+You have a text box with and another with . Wire both into an Injector, name the rows `$outfit` and `$place`, and a template of `a woman wearing $outfit, $place` prints "a woman wearing red hoodie, ripped jeans, rooftop at night".
+
+![Two text boxes wired into a WP Context Injector, named $outfit and $place, used in the Assembler's template.](Images/wp-context-injector.png)
+
+*Two text boxes wired into a WP Context Injector, named $outfit and $place, used in the Assembler's template.*
+
+**Good for:** Text from outside your library: something you type, an LLM caption, a LoRA name; A number from a slider or another node.
+
+**Better with something else:** Choices: an injected value isn't a pick, so nothing can constrain it. Use a wildcard with Match variable; Reusable text that rolls: a Combine in the library.
+
+### Use it
+
+1. Wire any output into the next free `input_N`. A row appears for it.
+2. Type the variable's name in the row.
+3. Wire `context` into a WP Context, an Assembler or a Debug. Wire an existing Context into `upstream` to add to it; its variables pass through.
+
+*Any node (any output) → WP Context Injector (names it $var) → WP Context (merged in)*
+
+### Row options
+
+Right-click a row → **Edit** for its template and negative.
+
+- **Name**: The $variable the value becomes. Letters, digits and underscores, starting with a letter.
+- **Template**: Optional. Wrap the value in text, e.g. wearing $input_0. Leave empty to use the value as it is. $$ prints a dollar sign.
+- **Negative**: Optional negative words for this variable (it can use $input_0 too, so another node can write it). Only reaches an Assembler that prints the variable. Rows with one show a NEG badge.
+- **Hide from prompt (globe)**: The variable still reaches combines and derivations, but prints nothing in the prompt.
+
+### Join several inputs
+
+Click **Add template row** and write a template like `$input_0 by $input_1`. A template row isn't tied to one input, stays when you rewire, and runs after the other rows, so it can also use the variables they made (`$outfit`).
+
+**How it works.** A row made for a wired input can only use its own input in its template. It disappears when you unplug that input. Up to 10 inputs per Injector; chain a second one for more. Text works best: images and latents turn into their text description, which is rarely useful in a prompt.
+
+> [!TIP]
+> Setting a variable here clears the negatives it had from earlier nodes; the row's own negative takes their place. A hidden row, or one that only feeds a derivation, never adds to a negative.
+
+---
+
+## WP Model Info
+
+*Name the loaded checkpoint so rules can branch on it.*
+
+### What it's for
+
+One prompt setup rarely suits every checkpoint. Pony wants its score tags, Illustrious wants different LoRAs, Flux reads plain sentences. **WP Model Info** looks at the model you loaded and writes what it found into the Context, so the rest of the pipeline can react to it.
+
+- **$model_family**: The architecture, read from the loaded model itself: sd15, sdxl, flux, sd3, chroma and so on. Needs the model input.
+- **$model_variant**: The fine-tune line, read from the checkpoint's file name by the variant rules: pony, illustrious, noobai, animagine, or empty when no rule matches.
+- **$model_name**: The checkpoint's file name without folders or extension, e.g. ponyDiffusionV6XL.
+
+Pony and Illustrious are both SDXL underneath, so `$model_family` reads sdxl for both. `$model_variant` tells them apart, and it can only come from the file name.
+
+Some models read in ways you might not expect:
+
+- **Flux.1 and Flux.2**: Both read as flux.
+- **Anima**: Probably reads as cosmos.
+- **Z-Image**: Probably reads as lumina2.
+- **Models with no entry**: Krea 2, Kolors and others read as their class name, in lower case with underscores.
+- **Merges**: A file name without "noob", "pony" or "illustrious" in it gets no variant.
+
+Check once what the node reads for your checkpoint, then pin the variant or add a rule for its file name. Notes per model are on **Writing prompts for your model**.
+
+**Good for:** One pack that writes different quality tags, LoRAs or styles per checkpoint.
+
+**Better with something else:** A workflow that only ever runs one model: a fixed value is simpler.
+
+### Where it goes
+
+*Load Checkpoint (MODEL) → WP Model Info ($model_variant) → WP Context (rules branch on it)*
+
+> [!WARNING]
+> If a node that loads LoRAs from the prompt sits on the model, wire Model Info to the MODEL from **before** that node. Otherwise the prompt needs the model and the model needs the prompt, and ComfyUI refuses to run the loop.
+
+![Load Checkpoint → WP Model Info → WP Context → Assembler. The family is pinned to sdxl, the variant is read from the file name, and the template prints both.](Images/wp-model-info.png)
+
+*Load Checkpoint → WP Model Info → WP Context → Assembler. The family is pinned to sdxl, the variant is read from the file name, and the template prints both.*
+
+### Inputs, outputs and controls
+
+- **upstream (in)**: An existing Context to extend. Only nodes after Model Info see its variables, so it usually goes first.
+- **model (in)**: The MODEL from your checkpoint loader. Gives the family, and the node follows the wire back to the loader for the file name, stepping over LoRA loaders and other model patches.
+- **Detected**: The three values and where each comes from. Variant and name update as soon as you change the loader's checkpoint; the family shows after the first run.
+- **Globe**: Whether the variable can print. All three start hidden: rules and constraints read them, but the Assembler leaves them out. Click the globe to print one.
+- **Pin**: Use your own value for a row instead of the detected one: a file name when no model is wired, or a variant to try your Pony rules without switching checkpoint. Click it again to go back to detection.
+- **Variant rules**: Rows of variant and pattern. The first pattern found in the file name sets $model_variant, and its row lights up. Capitals don't matter; | separates alternatives (pony|pdxl). A broken row is outlined in red and skipped. Reset brings back the built-in rules.
+- **context (out)**: The upstream Context plus the three variables.
+
+### LoRAs per model
+
+In the derivation editor, **LoRA by model** adds a ready-made rule: if `$model_variant` is pony, set `$loras` to a Pony LoRA tag; if illustrious, an Illustrious one; otherwise leave it empty. Swap the placeholder LoRA names for yours, add branches for other variants, and put `$loras` in your Assembler template. The same pattern works for quality tags, negatives or anything else a derivation can write.
+
+### Constraints from the model
+
+Constraints react to a wildcard's pick, not to a variable, so the model reaches them through a wildcard. Make a wildcard (say **Model**) with options `pony` and `illustrious`, tag them, add it to your Context, and in its node settings set **Match variable** to `model_variant`. Instead of rolling, it picks the option whose text equals the detected variant, and any constraint can use it as its source, for example “if Model is pony, exclude photo styles”.
+
+> [!TIP]
+> Mark one option of that wildcard as the fallback (for example “other”), so checkpoints your rules don't recognise still get a predictable pick. Without a fallback the wildcard rolls as usual and WP Debug notes that nothing matched.
+
+### Good to know
+
+> [!TIP]
+> The canvas previews `$model_variant` and `$model_name` from the loader's file name straight away. `$model_family` needs the loaded model, so it previews as a placeholder until the first run (or pin it).
+
+> [!TIP]
+> Model Info lives in the workflow, not your library, so packs that branch on `$model_variant` work on any version that has the node.
 
 ---
 
 ## WP Prompt Assembler
 
-Fills `$var` placeholders in a template string with values from the upstream Context. The output is a plain text prompt ready for CLIP Text Encode.
+*Write a template with $variables and get the prompt and its negative.*
 
-![Assembler with missing-var chips](Images/wp-prompt-assembler.png)
+### What it does
 
-*Template `$mood, $subject, $style, $accent, masterpiece, highly detailed`. Variables strip lists three upstream chips (`$style`, `$scene`, `$accent`) and two dashed-orange missing chips (`$mood`, `$subject`). Resolved preview fills the upstream chips and leaves the missing slots literal.*
+Write `a $style portrait of $subject, $lighting` and the Assembler puts each variable's value in its place, every run. The result is plain text for CLIP Text Encode. Variables you set to **Hide from prompt** print nothing.
 
-**Inputs**
+**Good for:** One per prompt you need: the main prompt, a face detailer, one per region; Each reads the same Context, so their picks agree.
 
-- `context` — PIPELINE_CONTEXT from upstream.
-- `template` — multiline string. Type free text and insert `$variable` names where Context values should appear. Supports inline `{a|b|c}` picks; `$$` escapes a literal `$`.
+**Better with something else:** Rolling anything: it has no seed. Pick in a wildcard and use its $variable.
 
-**Output**
+![The Assembler with a template, its variable chips and the resolved preview. A variable nothing sets is underlined and shown as a dashed chip.](Images/wp-prompt-assembler.png)
 
-- `prompt` — STRING ready for CLIP Text Encode.
+*The Assembler with a template, its variable chips and the resolved preview. A variable nothing sets is underlined and shown as a dashed chip.*
 
-**Tips**
+### Write a template
 
-- Variables marked **internal** in their module never appear in the rendered prompt — useful for `$mood` that drives a derivation but shouldn't leak into the text.
-- The chip strip flags missing variables in orange. Click missing chips to remove from the template.
-- Save / Load template buttons let you reuse a template across workflows (see [[Modules]] → Template).
+- Type `$` and pick a variable, or click a chip in the **variables** strip to insert it at the cursor.
+- A variable nothing sets is underlined in amber and shows as a dashed chip, and prints nothing when you run. Click the chip to remove it from the template.
+- `$$` prints a single dollar sign.
+- **Save** and **Load** in the toolbar keep templates in your library (see [Templates](Modules#templates)).
+
+> [!WARNING]
+> The Assembler doesn't roll. `{a|b|c}` prints exactly as typed and `@{…}` prints nothing. Put choices in a wildcard or combine and print its variable.
+
+**How empty variables are tidied.** When a variable comes out empty, the commas around it and a joining word left with nothing after it ("with", "and") are removed. Your own words stay: with `$hat`, `$scarf` and `$place` empty, `a girl wearing $hat with $scarf, $pose, in the $place` gives "a girl wearing, sitting". Write templates that still read well when something is empty (put the verb inside a combine), and use WP Prompt Cleaner to remove duplicates. Emoticon tags such as `:d` are kept.
+
+### The negative output
+
+Wildcard options, fixed values, combines and derivations can carry negative words. The `negative` output collects them, but only for variables this template printed: an Assembler for a face detailer that prints just `$face` never gets the hair negatives.
+
+![Hair, Weather and Quality feed an Assembler with both outputs wired. The negative preview shows the words collected from the variables the template printed.](Images/assembler-negative.png)
+
+*Hair, Weather and Quality feed an Assembler with both outputs wired. The negative preview shows the words collected from the variables the template printed.*
+
+- Put your standing negative in the negative template, e.g. `lowres, bad anatomy, $negatives`.
+- Leave it empty to output only the collected words. Without `$negatives` they're added at the end.
+- Repeated tags are dropped, also when written with a weight like `(blurry:1.2)`.
+- **Clear template** empties the negative template too.
+
+More in [Negatives](Concepts#negatives).
+
+### Inputs and outputs
+
+- **context (in)**: The variables from a WP Context (or anything that ends in one).
+- **template**: Your prompt with $variables in it.
+- **negative_template**: Optional, in the collapsible negative section. Your standing negative, with $negatives where the collected negative words go.
+- **prompt (out)**: The finished prompt. Wire it into CLIP Text Encode or a WP Prompt Cleaner.
+- **negative (out)**: The negative words of the variables this template printed, plus your negative template. Wire it into your negative CLIP Text Encode.
 
 ---
 
 ## WP Prompt Cleaner
 
-Rule-based post-processor for an assembled prompt — collapses whitespace, drops orphan punctuation, removes empty `()` groups, merges nested weights, tidies LoRA tags, deduplicates tags (exact + fuzzy), filters a custom blocklist.
+*Tidy a prompt: duplicates, stray commas, brackets, LoRA tags, blocked words.*
 
-![Cleaner with rule histogram](Images/wp-prompt-cleaner.png)
+### What it's for
 
-*WP Prompt Cleaner fed a deliberately messy tag dump. Mode `tags`, intensity `aggressive`. Rules pane lists hits per family: whitespace 3 · punctuation 6 · tag dedupe 3 · fuzzy dedupe 3 · blocklist 4. Show Any on the right renders the cleaned single-line output.*
+Wire a prompt, usually from a **WP Prompt Assembler**, into the Cleaner. It tidies spaces, empty brackets, stacked weights and LoRA tags, drops duplicate tags, and removes words on your blocklist. The clean text goes on to CLIP Text Encode. It needs no Context.
 
-**Controls**
+**Good for:** Removing duplicates and near-duplicates after the Assembler; Merging weights, spacing LoRA tags, blocking words.
 
-| Control | What it does |
-|---|---|
-| **Mode** | `tags` (split on `,`) or `text` (whole-string trim). |
-| **Intensity** | `gentle` (whitespace only), `balanced` (+ empty groups, LoRA spacing, punct, exact dedupe), `aggressive` (+ merge weights, fuzzy dedupe). |
-| **Rules** | Per-rule toggles override the intensity preset. |
-| **Blocklist** | Custom list of tags to drop. Auto-enables when entries are present. |
+**Better with something else:** Fixing a pack: if it often removes something, fix the option that wrote it.
 
-**Prompt syntax rules**
+> [!TIP]
+> Never blocklist or fuzzy-dedupe a LoRA's trigger words, or the LoRA stops working. The blocklist matches whole words, so list every form of a word you block (see **Adult (NSFW) packs**). For prose prompts use text mode on Gentle: tags mode splits on commas, so it would split sentences.
 
-| Rule | Example | Preset |
-|---|---|---|
-| **empty groups** | `red (), dress` → `red, dress`; `(:1.2)`, `[]`, `( , )` removed | balanced |
-| **merge weights** | `((a:1.1):1.2)` → `(a:1.32)`, `((a))` → `(a:1.21)`, `(a:1.0)` → `a` | aggressive |
-| **LoRA spacing** | `&lt; lora : x : 0.8 &gt;` → `&lt;lora:x:0.8&gt;`, `girl&lt;lora:x:1&gt;` → `girl &lt;lora:x:1&gt;` | balanced |
+![A messy tag list goes into WP Prompt Cleaner and comes out without the doubled tags and stray commas. Each rule shows how many fixes it made.](Images/wp-prompt-cleaner.png)
 
-Escaped `\(` `\)` stay literal, LoRA and embedding names are never edited, and if the brackets don't balance the bracket rules leave the prompt as written. Merging only happens when the inner group is everything inside the outer one, so the weights mean the same thing.
+*A messy tag list goes into WP Prompt Cleaner and comes out without the doubled tags and stray commas. Each rule shows how many fixes it made.*
+
+### Inputs and outputs
+
+- **prompt (in)**: The text to clean, usually from a WP Prompt Assembler. Any text works.
+- **cleaner widget**: Pick a mode and a preset, switch single rules on or off, and edit the blocklist. After a run it shows how many fixes each rule made.
+- **negative (in)**: Optional. A negative to clean too: type it or wire in the Assembler's negative. Left empty, the negative output is empty.
+- **prompt (out)**: The cleaned prompt, for CLIP Text Encode.
+- **negative (out)**: The cleaned negative, using the negative column's rules. Wire it into your negative CLIP Text Encode.
+
+### Mode
+
+**Tags** is for comma-separated tag lists, the usual SD style: the Cleaner works tag by tag. **Text** is for sentences: tag rules such as duplicate removal are off, and the blocklist removes just the word, not the whole phrase.
+
+### Presets
+
+- **Gentle**: Only tidies spaces: removes doubled spaces and spaces at the ends. The safest choice.
+- **Balanced**: Also removes empty brackets, tidies LoRA tags and stray punctuation, and drops exact duplicate tags. None of these change what the prompt means. A good default.
+- **Aggressive**: Also merges stacked weights and drops near-duplicates ("bad hand" and "bad hands"). Now and then it removes something you meant to keep.
+- **Custom**: Shown when you've switched single rules away from the preset.
+
+### Prompt syntax rules
+
+Three rules read brackets and tags the way ComfyUI does. They work in both modes and run first, so anything they leave behind is tidied in the same run.
+
+- **Empty groups**: Removes brackets with nothing inside: (), [], ( , ), (:1.2), and groups left empty once those go. red (), dress becomes red, dress. The usual cause is a weighted reference that printed nothing: (@{hat}:1.2) becomes (:1.2). On from Balanced.
+- **Merge weights**: Folds stacked weights into one group by multiplying them, as ComfyUI does (a bare ( ) counts as 1.1): ((a:1.1):1.2) becomes (a:1.32), (((a))) becomes (a:1.33), and (a:1.0) becomes plain a. Only merges when the inner group is everything inside the outer one, rounds to 2 decimals, and never touches [ ]. On in Aggressive.
+- **LoRA spacing**: Tidies <lora:…> tags (and lyco, locon, hypernet, <embedding:…>): < lora : x : 0.8 > becomes <lora:x:0.8>, and girl<lora:x:1> becomes girl <lora:x:1>. Spaces inside a file name stay. On from Balanced.
+
+> [!TIP]
+> Escaped `\(` `\)` stay literal, LoRA and embedding names are never edited, and if the brackets don't balance the bracket rules leave the prompt exactly as written.
+
+### Cleaning the negative
+
+With a negative wired in, one Cleaner cleans both. The rule list gets a second column of tick boxes for the negative. It follows the prompt column, except near-duplicate removal and the blocklist are off: near-duplicates in a negative are usually on purpose, and blocked words often belong in a negative.
+
+**Drop negative tags also in prompt** (off by default) removes a tag from the negative when the prompt asks for it too, since the model can't both draw it and avoid it. Either way, the run stats name the tags the two share.
+
+### Blocklist
+
+Add words or phrases you always want removed. Two modes:
+
+- **List:** words separated by commas or new lines; capitals don't matter. In Tags mode the whole tag with the word goes; in Text mode just the word.
+- **Regex:** one pattern per line; capitals don't matter. A broken pattern is skipped and named in the run stats.
+
+> [!TIP]
+> Hover a rule for what it does. After a run, the count next to each rule shows what it removed.
 
 ---
 
 ## WP Image Filter
 
-Pauses the run so you can pick which images go on. Put it between the first KSampler and the upscaler: only the picked images continue, and their latent, masks, conditioning, prompt text and Context are filtered with them, so the upscaler gets each picked image's own prompt.
+*Pause the run and pick which images (and their prompts) go on.*
+
+### What it's for
+
+Upscaling every image of a batch costs time on the ones you'd throw away. Put **WP Image Filter** between the first KSampler and the upscaler: the run stops there, a picker shows every image, and only the ones you pick continue. Everything that belongs to an image travels with it, so the upscaler gets each picked image's own latent, conditioning and prompt.
+
+**Good for:** A human pick before an expensive second pass (hires, upscale, detailer, video); Curating a sweep grid; Inpainting a picked image in the same run.
+
+**Better with something else:** Unattended runs: the queue waits while the picker is open. Set it to pass all, or give it a timeout.
+
+### Where it goes
 
 ![WP Image Filter node](Images/wp-image-filter.png)
 
 *WP Image Filter after a loop run: the settings, and the strip of what the last run kept.*
 
-**Slots** — every input has a matching output; connect only what you need. **images** is required (it's what the picker shows). **latent** and **masks** are sliced to the picks. **positive** / **negative** CONDITIONING is sliced when it's batched like the images, otherwise kept for each frame that keeps an image. **positive_text**, **negative_text** and **context** are kept or dropped with their frame. **extra_1** / **extra_2** take any type and the output matches it. **clip** (input only, optional) re-encodes a prompt you edit in the picker. The **picks** output lists what was kept as `frame:image` (1-based), like `1:2, 3:1`.
 
-**Frames** — a Context Loop (or any list) makes one frame per iteration. Lists line up by frame, and a shorter list repeats its last item.
+*KSampler + VAE Decode (images, latent) → WP Image Filter (you pick) → Upscaler (picked only)*
+
+> [!TIP]
+> With a **Context Loop**, every iteration is a frame. The picker groups images by frame, and the prompt, conditioning and Context of a frame are kept only when one of its images is.
+
+### Inputs & outputs
+
+Every input has a matching output. Connect only what you need.
+
+- **images**: The images to pick from. Required: this is what the picker shows.
+- **latent, masks**: Sliced to the picked images. A mask you paint in the picker replaces that image's mask.
+- **positive, negative**: CONDITIONING. A batched conditioning is sliced with the images; a single one is kept for every frame that keeps an image.
+- **positive_text, negative_text**: The prompt strings, kept or dropped with their frame.
+- **context**: Each frame's WP Context, kept or dropped with it.
+- **clip (in)**: Optional. Re-encodes a prompt you edit in the picker, so the positive/negative conditioning follows the edit. Without it, an edit changes only the text outputs.
+- **extra_1, extra_2**: Any type. The output takes the type of what you connect. Batched values are sliced, anything else follows its frame.
+- **picks (out)**: What was kept, as frame:image (1-based), for example 1:2, 3:1.
+
+### The picker
 
 ![The picker](Images/wp-image-filter-picker.png)
 
 *The picker for a 12-frame sweep, grouped by frame, with Fit on.*
 
-**The picker** — click an image to pick it, a frame's **all** button to pick the whole frame, Ctrl+A for everything. Click the frame around an image (its border or label), or **Zoom & refine** in the header, to zoom in and compare, edit the prompt or paint a mask; **Space** zooms the image under the mouse (←/→ move, ↑ picks). **Enter** keeps the picks, **Keep all** sends everything, **Stop branch** stops the nodes after this one while the rest of the run finishes. **Escape** tucks the picker away; a pill at the bottom of the screen reopens it with your picks intact. Cancelling the run closes it. While it waits, a short chime plays and the tab title starts with **● Pick images**; turn the chime off with **Image Filter sound** under Settings → Wildcard Pipeline → Runtime behavior, and turn on **Image Filter desktop notification** there for a system notification while the tab is in the background. **Fit** (**F**) makes the images as big as the picker allows. Leave the picker zoomed and the next one opens zoomed. In the zoom, **C** pins an image so a slider compares it with the next one you step to, and **I** (**Details**) shows the frame's variable values (Copy copies them), seed and other images, with each value marked in the positive prompt.
+
+- **Click**: Pick or unpick an image. A frame's all button picks the whole frame; Ctrl+A picks everything.
+- **Frame**: Click the frame around an image (its border or label) to zoom in, where you can compare, edit the prompt and paint a mask. The Zoom & refine button in the header does the same.
+- **Space**: Zoom the image under the mouse, or leave the zoom (same as Zoom & refine). In the zoom, ←/→ move and ↑ picks. The picker remembers: leave it zoomed and the next one opens zoomed.
+- **F**: Fit: make the images as big as the picker allows, so a few images fill the screen. Same as the Fit button; remembered for next time.
+- **I**: In the zoom: Details. Lists the frame's variable values (Copy copies them) and seed, shows the frame's other images with Pick whole frame, and marks each value in the positive prompt (click it to edit). Remembered for next time.
+- **C**: In the zoom: pin this image, then step to another to compare the two with a slider. C again stops.
+- **M**: In the zoom: paint a mask on this image (brush, eraser, size, invert, clear).
+- **Enter**: Keep the picks and let the run go on.
+- **Escape**: Tuck the picker away. A waiting pill at the bottom of the screen opens it again, picks intact.
+
+**Keep all** sends everything on. **Stop branch** stops the nodes after this one; the rest of the run finishes normally. Cancelling the run closes the picker.
+
+> [!TIP]
+> A short chime plays when the picker opens, and the tab title starts with **● Pick images** while something waits, so you notice from another tab. Turn the chime off with **Image Filter sound** in Settings; turn on **Image Filter desktop notification** to also get a system notification while the tab is in the background.
+
+### Labels, sweep grid and Send to Loop
 
 ![Sweep grid](Images/wp-image-filter-grid.png)
 
 *A sweep of `$color` × `$style` × `$mood`: rows and columns, split by `$mood`.*
 
-**Labels, grid and Send to Loop** — with a Context Loop each frame is labelled with its number and the options its sweep pinned (`#3 · red · pencil`); hover for the seed and prompt. A sweep of two or more wildcards opens as a grid: the bar above it picks which wildcard goes on **Rows** and **Columns** (⇄ swaps), any others **Split by** into one small grid per value, and clicking a row, column or group name picks all of it; **Frames** switches back to the list. **Send to Loop** writes the picks back: picked frames get their seeds locked (when the loop overrides seeds) and the rest are bypassed, so the next run repeats only what you kept.
+
+With a **Context Loop**, each frame is labelled with its number and the options its sweep pinned (for example `#3 · red · pencil`). Hover a label to see the frame's seed and prompt. A sweep of two or more wildcards opens as a **grid**. The bar above it picks which wildcard goes on **Rows** and which on **Columns** (⇄ swaps them); any others **Split by**, one small grid per value. Click a row, column or group name to pick all of it. **Frames** in the header switches back to the list.
+
+**Send to Loop** writes your picks back to the loop: the picked frames' seeds are locked (when the loop overrides seeds) and every other frame is bypassed, so the next run repeats only what you kept.
+
+### Refine before it goes on
 
 ![Refine panel](Images/wp-image-filter-refine.png)
 
 *Zoomed in with Details on: the frame's values, each one marked in the prompt, above the Refine panel.*
 
-**Refine before it goes on** — the zoom's **Refine** panel edits the frame's positive and negative prompt and paints a mask (**M**: brush, eraser, size, invert, clear). An edited prompt replaces the text output; wire a CLIP into the optional **clip** input and the conditioning is re-encoded to match. With Same shape a prompt edit covers the whole frame, with One per image just that image. A painted mask goes to the **masks** output, resized to the image; images you don't paint keep the incoming mask, or an empty one.
 
-![How the picks carry over](Images/how-picks-carry-over.png)
+In the zoom, the **Refine** panel edits the frame's positive and negative prompt and paints a mask for the upscaler. Edits travel with the picks; tiles show ✎ for an edited prompt and ◐ for a painted mask.
 
-**Settings** — **Mode**: Pause & pick (asks every run), Reuse last picks (no asking while the picks still fit), Pass all. **Send picks as**: Same shape (each frame's picks stay one batch) or One per image (every pick its own item, with its own copy of the frame's prompt, conditioning and Context). **Timeout**: seconds to wait, 0 for no limit; afterwards it keeps all, keeps the first image, or stops the branch.
+- An edited prompt replaces the text output. Wire a **CLIP** into the filter's `clip` input and the conditioning is re-encoded to match; without one the conditioning stays as it was, and the panel says so.
+- With **Same shape** a frame's picks go on together, so a prompt edit covers the whole frame. With **One per image** it covers just that image.
+- A painted mask goes to the `masks` output, resized to the image. Images you don't paint keep the incoming mask, or an empty one when nothing is wired in.
+
+### Settings on the node
+
+- **Mode**: Pause & pick asks every run. Reuse last picks keeps the same picks without asking, and asks again when they no longer fit. Pass all lets everything through.
+- **Send picks as**: Same shape keeps each frame's picks together as one batch. One per image sends every pick as its own item, with its own copy of its frame's prompt, conditioning and Context.
+- **Timeout**: Seconds to wait; 0 waits until you answer. After a timeout it keeps all, keeps the first image, or stops the branch.
+
+The **Last run** strip under the settings shows what the last run kept.
 
 ---
 
 ## WP Debug
 
-Read-only inspection. Wire any PIPELINE_CONTEXT into it and after each Generate the viewer fills with a tabbed snapshot of what flowed through that point.
+*See every variable, pick and warning after a run.*
 
-![Debug Snapshot tab](Images/wp-debug-viewer.png)
+### What it's for
 
-*WP Context expanding the Starter set bundle into WP Debug. Snapshot tab selected; JSON pane lists this run's resolved `$vars`: subject=tiger, mood=dramatic, style=oil painting, scene=dramatic tiger, accent=cinematic lighting.*
+Wire a Context's output into a **WP Debug**. After each Generate it shows everything that reached that point. It has no output and changes nothing.
 
-**Tabs**
+![A WP Context with the Starter set bundle and Hair, feeding WP Debug. The Variables tab lists each variable, its value, its tags and which module set it.](Images/wp-debug-viewer.png)
 
-| Tab | What it shows |
-|---|---|
-| **Snapshot** | Final resolved `$variable → value` map. |
-| **Trace** | Per-module step-by-step: what each ran, what it wrote, where the seed came from. |
-| **Picks** | For wildcards: which option was picked, its weight, its sub-category. |
-| **Warnings** | Runtime warnings (constraint never fired, missing variable, etc.). |
+*A WP Context with the Starter set bundle and Hair, feeding WP Debug. The Variables tab lists each variable, its value, its tags and which module set it.*
 
-**Placement**
+### When to use it
 
-Drop multiple Debug nodes at different points to compare upstream/downstream state side by side:
+**Good for:** Seeing why one run came out as it did: every variable, who wrote it, each pick and warning.
 
-![Two-Debug comparison](Images/wp-debug-two.png)
+**Better with something else:** How often options come up over many seeds: use the Test Runner.
 
-*Two Context→Debug pairs comparing Starter set vs Alt starter set OVERRIDE-flagged stack.*
+### The tabs
 
----
+- **Variables**: Every $variable and its value at this point, with the module that set it. The quickest way to check what your wildcards picked. Negative words show under the value in red, with the module they came from when it isn't the variable's own.
+- **Trace**: Every module in the order it ran, grouped by Context. Open one to see why it did what it did: a wildcard's odds and the constraints that changed them, which derivation branch ran, and the negative each one left.
+- **Warnings**: What came up during the run, such as missing variables or a constraint that changed nothing. Look here first when something seems off.
+- **Raw**: Everything as JSON, with a download button. Handy for bug reports.
 
-## WP Var → Int / Float / Bool
+> [!TIP]
+> The filter box at the top of each tab searches by variable name or warning.
 
-Three sibling nodes that parse a typed value out of a `$variable` so it can drive any ComfyUI INT/FLOAT/BOOLEAN input — image width, step count, sampler cfg, conditional switches.
+### Where to put it
 
-### Int
+After one Context to check that step, or after the last to see everything. Use as many as you like; each shows what it sees at its own spot.
 
-![Two Var → Int reading $resolution](Images/wp-var-to-int.png)
+![Two Context → Debug pairs. The second Debug shows a negative ('umbrella') riding along with $weather.](Images/wp-debug-two.png)
 
-*Two WP Var → Int nodes both reading `$resolution`, dropdown showing upstream chips. Index 0 → 1344 (wired into Empty Latent Image width); index 1 → 768 (wired into height).*
-
-**Controls**: `var_name` (picker), `index` (which number to extract when the variable contains multiple), `default` (fallback when missing / unparseable).
-
-**Output**: `INT`.
-
-### Float
-
-![Var → Float driving KSampler cfg](Images/wp-var-to-float.png)
-
-*WP Var → Float reading `$cfg`, last execute → 7.5, FLOAT output wired into KSampler's cfg input.*
-
-### Bool
-
-![Var → Bool reading yes/no value](Images/wp-var-to-bool.png)
-
-*WP Var → Bool reading `$true_or_false`, parsed from "yes" → True. Accepts yes/no/on/off/1/0/true/false (case-insensitive).*
+*Two Context → Debug pairs. The second Debug shows a negative ('umbrella') riding along with $weather.*
 
 ---
 
-[← Back to Home](Home) | [Next: Modules](Modules) | [Concepts](Concepts)
+## WP Var → Int
+
+*Turn a number in a $variable into a whole-number input.*
+
+### What it's for
+
+A pick can hold a number: a size like `1920x1080`, a step count like `30 steps`, or just `512`. **WP Var → Int** takes the number out and gives it to any node that wants a whole number. If there's no number, it gives your default.
+
+![WP Var → Int reads $resolution (1024) and sends it to Empty Latent Image's width.](Images/wp-var-to-int.png)
+
+*WP Var → Int reads $resolution (1024) and sends it to Empty Latent Image's width.*
+
+### When to use it
+
+**Good for:** A pick that drives a whole number: $steps, a width or height, a seed.
+
+**Better with something else:** Text that should stay in the prompt.
+
+> [!TIP]
+> Hide the variable it reads (the globe on its row), so the value doesn't print in the prompt. The node re-runs only when that value changes.
+
+### Controls
+
+- **context (in)**: The Context that holds the $variable.
+- **var_name**: The $variable to read. The list shows every variable the wired Context has.
+- **index**: Which number to take when there are several: 0 is the first, 1 the second. Usually 0.
+- **default**: The value to use when the variable is missing, has no numbers in it, or the index is beyond what was found. The node never stops the run; it uses this instead.
+- **value (out)**: The whole number, for any INT input: width, steps, batch size and so on.
+
+### How it finds the number
+
+The node finds every whole number in the text (a minus sign counts), in order, and **index** picks one:
+
+- `1920x1080`: index 0 gives 1920, index 1 gives 1080
+- `30 steps`: index 0 gives 30
+- `hello`: no number, so the default
+
+> [!TIP]
+> For width and height from one `$resolution`, use two WP Var → Int nodes on the same variable: index 0 for width, index 1 for height.
+
+---
+
+## WP Var → Float
+
+*Turn a number in a $variable into a decimal input.*
+
+### What it's for
+
+A pick can hold a number such as `0.75`, `cfg 7.5` or `8`. **WP Var → Float** takes it out and gives it to any node that wants a decimal. Whole numbers work too. If there's no number, it gives your default.
+
+![WP Var → Float reads $cfg (7.5) and sends it to the KSampler's cfg.](Images/wp-var-to-float.png)
+
+*WP Var → Float reads $cfg (7.5) and sends it to the KSampler's cfg.*
+
+### When to use it
+
+**Good for:** A pick that drives a decimal: $cfg, a LoRA strength, a denoise.
+
+**Better with something else:** Text that should stay in the prompt.
+
+> [!TIP]
+> Hide the variable it reads (the globe on its row), so the value doesn't print in the prompt. A derivation can write it from another pick (“if $model_family is flux, $cfg is 1”). The node re-runs only when that value changes.
+
+### Controls
+
+- **context (in)**: The Context that holds the $variable.
+- **var_name**: The $variable to read. The list shows every variable the wired Context has.
+- **index**: Which number to take when there are several: 0 is the first, 1 the second. Usually 0.
+- **default**: Used when the variable is missing, has no number, or has fewer numbers than the index. The node never stops the run; it uses this instead.
+- **value (out)**: The number, for any FLOAT input: CFG, denoise, a LoRA strength and so on.
+
+### How it finds the number
+
+The node finds every number in the text, in order, and **index** picks one:
+
+- `cfg 7.5`: index 0 gives 7.5
+- `1920x1080`: index 0 gives 1920.0, index 1 gives 1080.0
+- `1.5e-3`: index 0 gives 0.0015
+- `hello`: no number, so the default
+
+---
+
+## WP Var → Bool
+
+*Turn a yes/no in a $variable into a true/false input.*
+
+### What it's for
+
+**WP Var → Bool** reads a `$variable` as true or false. `true`, `yes`, `on` and `1` are true; `false`, `no`, `off` and `0` are false. Wire it into a switch or toggle, and a wildcard pick decides whether it's on.
+
+![WP Var → Bool reads $hires ('yes') and outputs True.](Images/wp-var-to-bool.png)
+
+*WP Var → Bool reads $hires ('yes') and outputs True.*
+
+### When to use it
+
+**Good for:** A pick that flips a switch in the graph: $hires into a switch node, a detailer on or off.
+
+**Better with something else:** Text that should stay in the prompt.
+
+> [!TIP]
+> Hide the variable it reads (the globe on its row), so the value doesn't print in the prompt. The node re-runs only when that value changes.
+
+### Controls
+
+- **context (in)**: The Context that holds the $variable.
+- **var_name**: The $variable to read. The list shows every variable the wired Context has.
+- **index**: Which yes/no word to use when there are several: 0 is the first, 1 the second. Other words don't count.
+- **default**: Used when the variable is missing or has no yes/no word. The node never stops the run; it uses this instead.
+- **value (out)**: True or false, for any BOOLEAN input: a switch node, a toggle and so on.
+
+### How it reads the text
+
+The node splits the text at spaces, commas, semicolons, pipes and slashes and checks each word (capitals don't matter). Other words are skipped and don't count for the index:
+
+- True: `true`, `yes`, `on`, `1`
+- False: `false`, `no`, `off`, `0`
+- Everything else (e.g. `maybe`, `1.5`, `hello`) is ignored
+
+So `true maybe false` has two: index 0 is `true`, index 1 is `false`.
+
+> [!TIP]
+> A wildcard with options `on` and `off` through WP Var → Bool switches any true/false input at random. Weights set how often.

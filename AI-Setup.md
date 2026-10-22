@@ -1,0 +1,76 @@
+# Set up a model
+
+*Turn the assistant on, connect a server or API key, and pick a model.*
+
+## Connect in four steps
+
+1. Open **Settings → AI assistant** and switch on **Enable**.
+2. Pick a **Provider**: Ollama, LM Studio, llama.cpp, Claude, OpenAI, or Other for any OpenAI-compatible server. The server address is filled in for you.
+3. For Claude or OpenAI, paste your **API key**. A local server doesn't need one.
+4. Pick a **Model** from the list your server reports, then press **Test connection**.
+
+Test connection lists the models, asks the chosen one for a tiny answer and tells you whether it worked and how long it took. It also checks that the model has enough room (context) for the chat, and warns when it doesn't.
+
+![Settings › AI assistant: the switch that turns it on, the provider buttons, and the server address, model and API key fields.](Images/ai-setup.png)
+
+*Settings › AI assistant: the switch that turns it on, the provider buttons, and the server address, model and API key fields.*
+
+> [!TIP]
+> Load local models with at least 16k of context. In LM Studio that's the Context Length in the model's load settings; load the model again after you change it.
+
+## The basic settings
+
+- **Enable**: Turns the assistant on. While it is off, the AI buttons are hidden and nothing is sent anywhere.
+- **Provider**: Each provider remembers its own address, model and key, so you can switch back and forth. A key icon means a key is saved.
+- **Server address**: Change it if your server runs on another port or machine.
+- **API key**: Stored on the ComfyUI side and never shown again; Remove deletes it. A key is only sent to the address it was saved for.
+- **Model**: Picked from your server's list (refresh after downloading a new one), or typed in.
+- **Unload after**: For local servers: how long an idle model stays loaded, so ComfyUI gets the GPU memory back. From right after each answer up to 1 hour, or Custom.
+- **Thinking**: How much a thinking model reasons before it answers: As the model does, Off (faster), Low, Medium or High. The same picker sits in the chat header. For a small or medium local model, As the model does means Off, and a level you pick holds for the whole answer (switching between steps made LM Studio re-read the whole prompt).
+
+Each setting shows its **Recommended** value under it, and lists mark the recommended choice. **Reset to recommended** puts every AI setting back after showing what will change; your provider, keys, addresses and chosen models stay as they are.
+
+**Advanced settings.** - **Model size**: How much the assistant asks of the model. Small models (under 20B) get shorter instructions, smaller tool results and the extra help described on Troubleshooting. Automatic reads the size from the model's name; set it when the name doesn't say.
+- **Most context to use**: Tokens of context the assistant uses (16384 by default; presets 4k to 128k, or Custom). Ollama gets exactly this much, because its own default is far smaller and silently cuts the instructions off. Lower it if the model no longer fits on your GPU. A new chat also checks how much context the model really has and starts leaner when it is tight.
+- **Tool format**: How the chat calls its tools. Native tool calls are what most models are trained for; JSON steps work with any model. Automatic uses JSON steps for small and medium local models (a 9B on LM Studio did twice as well that way) and for any server that refuses or garbles native calls. A chat keeps the format it started with.
+- **Choose the tool first**: Off by default. A small or medium model names the tool it will call, then writes only that tool's arguments. Some models pick better this way; each step is a little slower.
+- **Embedding model**: Under Search. Turns on meaning search, so “warm colors” finds a wildcard of amber and crimson. Pick a small embedding model such as nomic-embed-text or embeddinggemma (Ollama) or text-embedding-3-small (OpenAI). Off by default; word search already covers most questions. Claude has no embeddings.
+- **Embedding server**: Leave empty to use the server above. A llama.cpp server only serves embeddings when started with --embeddings, so run a second one and put its address here.
+- **Library index**: How many items the chat's search index holds. It lives next to your library database (wildcard-pipeline.ai-index.db) and keeps itself up to date; Rebuild builds it again.
+
+Keys from the environment work too: `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` only go to Claude's or OpenAI's own address; `WP_AI_API_KEY` goes to the provider's usual address, or to the one in `WP_AI_API_KEY_HOST`. Change the server address and a saved key stays saved but isn't sent until you paste it again or change the address back.
+
+Test connection also shows how many tokens every new chat starts with (instructions, tool list and your library summary), and for small models it tries one tool step. If the server still says a request is too long, the chat tries once more with less and otherwise tells you how much context to load the model with.
+
+OpenAI is reached through its Responses API, which its newest models need for tool calls; their reasoning is carried between steps in encrypted form. Thinking levels: OpenAI, OpenRouter, LM Studio and Claude take the level; llama.cpp, vLLM and most Ollama models only have on and off (Ollama's gpt-oss takes the level). The newest Claude models always think a little, so Off leaves them at their default.
+
+## Which model
+
+**Settings › AI assistant › Suggested models** lists picks for the provider you chose. Only the ones marked **Tested** were tried with Wildcard Pipeline; the rest come from benchmarks and community reports.
+
+- **Claude or OpenAI** are good for organizing, rules and safe packs (GPT-6 Luna is plenty; GPT-6.1 Sol costs more and isn't needed). They don't allow explicit writing.
+- **OpenRouter** reaches many more models, most paid with credits, including unmoderated ones.
+- **Your own server**: the local suggestions below come in two groups. A model for NSFW packs must both not refuse and know the words. "Heretic" and "abliterated" builds are the original model with refusals removed; heretic ones keep more of the original. None is proven to know Danbooru tags, so check a draft before relying on it.
+
+**For the chat and packs.** Uncensored and good at following instructions and tool calls. Any of these can be your only model.
+
+- `hf.co/SC117/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-APEX-GGUF:APEX-I-Mini` (16 GB GPU): One model for chat, packs and writing. Fast mixture of experts: about 50 tok/s on a 16 GB RTX 5060 Ti with 32 GB RAM. Files: APEX-I-Mini (14.27 GB) or APEX-I-Compact (17.02 GB); in Ollama the tag after the colon must match the file. Hugging Face
+- `hf.co/filvyb/Qwen3.5-9B-heretic-v2-GGUF:Q4_K_M` (8 GB GPU): One uncensored model on 8 to 12 GB, or beside ComfyUI. Hugging Face
+- `hf.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF` (16-24 GB GPU): The smartest instruction follower. IQ3_M (12.58 GB) fits 16 GB, Q4_K_M (16.55 GB) is for 24 GB. On a 16 GB card it sits on the edge; the 35B-A3B is steadier. Hugging Face
+
+**For writing options.** Fine-tuned on explicit creative writing. They can't call tools, so keep them for drafting.
+
+- `HammerAI/cydonia-v4.3:24b-q4_K_M` (16 GB GPU): Explicit writing that follows instructions (Mistral Small 24B). No tools, so drafting only. Ollama · Hugging Face
+- `HammerAI/gemma-4-31b-heretic` (24 GB GPU): The most knowledgeable uncensored writer (Gemma 4 31B). Ollama · Hugging Face
+
+Install one in Ollama with `ollama pull` and the name above, or download it from Hugging Face for LM Studio or llama.cpp.
+
+> [!TIP]
+> With two models, keep a writer selected for drafting and switch to a builder when you organize, chat or build a whole pack.
+
+> [!WARNING]
+> In Ollama, a Qwen 3.5 / 3.6 model pulled straight from Hugging Face (`ollama pull hf.co/…`) misses Ollama's tool-call reader, so tool calls can come back as plain text. Fix: make a file named `Modelfile` holding `FROM hf.co/<repo>:<quant>`, `RENDERER qwen3.5` and `PARSER qwen3.5`, run `ollama create my-model -f Modelfile` and pick `my-model`. For Gemma 4 use `RENDERER gemma4-large` (or `gemma4-small` below 12B) and `PARSER gemma4`. Ollama's own `qwen3.5` and `gemma4` models already have it.
+
+---
+
+**AI assistant pages:** [AI assistant](AI-Assistant) · [Set up a model](AI-Setup) · [Draft with AI](AI-Drafts) · [Chat](AI-Chat) · [Pack builder](AI-Pack-Builder) · [Organize and import](AI-Organize-and-Import) · [Web search and tag lookup](AI-Web-Search) · [Privacy and safety](AI-Privacy) · [Troubleshooting](AI-Troubleshooting)
