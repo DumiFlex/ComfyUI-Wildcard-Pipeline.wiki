@@ -106,42 +106,51 @@ Your wildcard packs can be imported: see [Import wildcard packs](Modules#import-
 
 ## Import wildcard packs
 
-*Bring in A1111, Forge, Dynamic Prompts, PPP or Impact Pack wildcards.*
+*Bring in A1111, Forge, Dynamic Prompts, PPP, Impact Pack or Umi AI wildcards.*
 
 ### Import a pack
 
 1. Open **Import / Export → Wildcard packs**.
-2. Choose a folder, files or a `.zip`, or drop them on the page. It reads `.txt` lists and `.yaml`, `.yml` and `.json` files.
+2. Choose a folder, files or a `.zip`, or drop them on the page. It reads `.txt` lists and `.yaml`, `.yml` and `.json` files. Wildcard folders of extensions installed in ComfyUI (Impact Pack, Dynamic Prompts, Easy-Use, PPP, LoRA Manager) are listed below: click **Convert** to use one.
 3. Review the plan: what each list becomes and how well it carries over.
 4. Pick what to import (everything starts selected) and import.
 
 Importing the same pack again finds the wildcards you already have instead of adding copies.
 
-![A small fantasy pack in review: 49 files become 11 wildcards, 43 lists merged into 5 tagged wildcards. Open here is characters, 11 lists merged into one wildcard; each list shows the tags that pick it, and Keep these lists separate undoes the merge.](Images/wildcard-import.png)
+![Billions of Wildcards in review: 2,653 lists become 935 wildcards, 1,896 of them merged into 190 tagged wildcards. Open here is clothings/regular, 12 lists merged into one wildcard with a gender tag group (female, male, unisex) and a garment group; each list shows the tags that pick it, and Keep these lists separate undoes the merge.](Images/wildcard-import.png)
 
-*A small fantasy pack in review: 49 files become 11 wildcards, 43 lists merged into 5 tagged wildcards. Open here is characters, 11 lists merged into one wildcard; each list shows the tags that pick it, and Keep these lists separate undoes the merge.*
+*Billions of Wildcards in review: 2,653 lists become 935 wildcards, 1,896 of them merged into 190 tagged wildcards. Open here is clothings/regular, 12 lists merged into one wildcard with a gender tag group (female, male, unisex) and a garment group; each list shows the tags that pick it, and Keep these lists separate undoes the merge.*
 
 ### What you get
 
 - **Folders of small lists become one tagged wildcard.** hair/colors/red.txt and hair/colors/blonde.txt become one hair/colors wildcard whose options are tagged red and blonde. Untick **Merge related lists** to keep every list separate.
-- **Entry points go into bundles.** The wildcards that build a whole prompt go into one bundle per top folder, so dropping a bundle on a Context rolls the prompts the pack was written for.
+- **Logic becomes stacks.** A line that rolls variables, a template reference with arguments or an if-condition becomes a bundle of modules that run together: wildcards that roll each variable once, constraints that keep picks consistent, and a Combine that writes the prompt. Drop it on a Context.
+- **You see what it makes.** Each stack and entry point is rolled a few times on the real engine before you import, and the review shows those prompts.
 - **References keep working.** `__name__` becomes an `@{}` chip pointing at the imported wildcard, and `{a|b}` choices work as before.
 - **Everything gets the pack's tag** and a category per top folder, so the pack stays together in your library.
 
 > [!WARNING]
-> Rows marked **Needs a look** list what changed. PPP `if` conditions are removed (the choice stays), Dynamic Prompts variables like `${name}` stay as plain text (rebuild that part with a Combine), template arguments like `__name(var=value)__` are dropped, and a reference to a list the pack doesn't contain stays as text.
+> Rows marked **Needs a look** list what changed. An `if` on something the pack never rolls once is removed (the choice stays), an `if` inside a `{…}` choice keeps only its else branch, a variable read inside a `{…}` choice rolls its own value, and a reference to a list the pack doesn't contain stays as text.
 
 ### The details
 
 **How each part of a pack is converted.** - **Lists and their names**: Each list is named by its path the way __name__ finds it: animals/cats.txt is animals/cats, and a YAML key clothing: { tops: [...] } is clothing/tops. A list that isn't merged becomes its own wildcard, and its variable is the last part ($cats, $tops).
 - **Merging related lists**: With Merge related lists ticked (the default), a folder of small lists becomes one wildcard, like one you'd build by hand: hair/colors/red.txt, hair/colors/blonde.txt and hair/colors/dark.txt become one hair/colors wildcard whose options are tagged red, blonde and dark. Each folder level is a tag group, and lists with the same name in sibling folders share a tag: female/footwear and male/footwear give a gender group (female, male) and a footwear tag, like the axes of a hand-built wildcard. A folder merges when it holds at least two lists and up to 1,000 options over at most three levels; a bigger folder is split into its subfolders. Entry points stay separate, and so does a list that points at another list in the same folder, because a wildcard can't reference itself.
+- **Tables**: When the subfolders of a folder repeat the same list names (beings/elf/prompt.txt, beings/orc/prompt.txt, …) each list name becomes one table wildcard, tagged by the folders in between, so the folder becomes a tag group you can filter or steer. The row shows a table chip.
+- **Tag groups**: Open a merged row to see its tag groups. Each one is named after the folder level it came from; type a better name and the pack converts again with it.
 - **Keep separate**: Merged rows show a lists chip. Open one to see each list with its tag and the tag groups, and click Keep these lists separate to import that folder as one wildcard per list again; Merge again under the settings undoes it. Untick Merge related lists to keep every list separate.
-- **Roles**: The review sorts every wildcard by what it does in the pack. Entry points build a prompt from other wildcards and nothing else uses them: these are what you drop on a Context. Compositions build on other wildcards and are used by one. Vocabulary is a plain list. Groups are made for globs and folder references.
-- **Carries over**: Each wildcard is marked Exact, Close (same outputs, but a setting or label didn't carry over) or Needs a look (some text no longer renders as it did, like a dropped if-condition). Open a row to see why.
+- **Roles**: The review sorts every wildcard by what it does in the pack. Entry points build a prompt from other wildcards and nothing else uses them. Stacks are modules that run together as one bundle. Compositions build on other wildcards and are used by one. Vocabulary is a plain list. Groups are made for globs and folder references. Copies and stack parts are small wildcards the import built for template references and stacks.
+- **Carries over**: Each wildcard is marked Exact, Close (same outputs, but a setting or label didn't carry over) or Needs a look (some text no longer renders as it did). Open a row to see why.
+- **Sample rolls**: The import rolls each stack and entry point a few times on the real engine. Open a row to see what it makes. A warning from those rolls marks the row Needs a look.
 - **Domains**: The top folders (or YAML top keys) of the pack. Pick one to review it on its own. Each wildcard goes in a category named after its domain, unless you type one category for all.
 - **Library tag**: Every module gets the library tag, which starts as the pack's name, so the whole pack sits together on the Tags page.
-- **Bundles**: With Bundle the entry points ticked (the default) the entry points go into one bundle per domain, inside one pack bundle. Lists stay in the library, where the entry points reach them through references, so dropping a bundle rolls the prompts the pack was written to make, not every list. A pack of plain lists gets no bundles.
-- **References**: __other__ references become @{} chips that point at the imported wildcard. A reference to a list that was merged points at the merged wildcard, filtered by that list's tags (female and footwear), so it still draws from that list only. A glob like __animals/*__, or a parent key like __clothing__ in Impact packs, becomes a group wildcard that picks one of the matching wildcards, weighted by how many options each has. PPP filters such as __colors'warm'__ become a category filter on the chip.
+- **Bundles**: Stacks only (the default) makes one bundle per stack and nothing else. Stacks + entry points by folder also puts the entry points into one bundle per domain, inside one pack bundle. None makes no bundles. Lists always stay in the library, where references reach them.
+- **References**: __other__ references become @{} chips that point at the imported wildcard. A reference to a list that was merged points at the merged wildcard, filtered by that list's tags, so it still draws from that list only. A glob like __animals/*__, or a parent key like __clothing__ in Impact packs, becomes a group wildcard that picks one of the matching wildcards, weighted by how many options each has. PPP filters such as __colors'warm'__ become a category filter on the chip. A reference to a wildcard from an earlier import of the pack links to the one in your library.
+- **Variables**: A line that sets variables and then uses them (Dynamic Prompts ${season=!{winter|summer}}, PPP <ppp:set>) becomes a stack: a wildcard that rolls each variable once, then a Combine that writes the line into a variable. ${x=v} without ! rolls again at each use, as in Dynamic Prompts. Defaults like ${x:dry} become a derivation that fills the variable only when nothing set it. A variable nothing sets is left for you to fill upstream of the stack.
+- **Template arguments**: __outfit(season=winter)__ makes a copy of the outfit list with the variable filled in. When several entry points are copies of one template that differ by one value, Fold template copies (on by default) turns them into one wildcard plus a choice that picks the value, with constraints that keep each pair together. Pin the choice to get one of the originals back.
+- **If-conditions**: A PPP <ppp:if> that tests a variable the line rolls becomes a constraint: the options behind each branch only show when the condition holds. A test on the model (_is_sdxl, _is_pony, …) becomes a model check stack: put it after a WP Model Info node and it leaves out what the pack rules out for the loaded model. Conditions on anything else are removed, and the choice stays.
+- **Negatives and LoRAs**: PPP <ppp:stn>…</ppp:stn> and Umi **text** go to the option's negative, so the Assembler's negative output carries them. PPP <ppp:ext lora …> becomes <lora:name:weight> text.
+- **Umi AI packs**: In Umi YAML the key is the prompt and Tags: lists its tags. Tag queries like <[female][casual|--formal]> become a pick from the matching entries, weighted the same way. Yaml Tags.txt names the tag groups. {20%a|b} weights carry over.
 - **Choice syntax**: {a|b}, weights like {2::a|b} and multi-pick like {2$$a|b|c} keep working, and so does __2$$name__: it picks two different values of name. Open ranges like {-2$$a|b} get their missing end filled in, samplers like {~a|b} pick at random, and the default separator is a comma.
 - **Weights, labels and fallbacks**: Weighted lines (3::text), PPP labels ('summer, casual'::text) and PPP's else choice carry over as option weights, sub-categories and the wildcard's fallback. A line written twice becomes one option with twice the weight, so the odds stay the same.
 - **Comments and encoding**: Lines starting with # are skipped and kept as the module's description, as is the # text inside multi-line YAML prompts. Text after a # with a space before it is cut (so C# survives). Files saved as UTF-8 or Windows-1252 both read correctly.
