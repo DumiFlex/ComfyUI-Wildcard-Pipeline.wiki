@@ -68,7 +68,9 @@ You can fix that with a small `model.yaml` file. It adds the level as a setting 
 
 1. Make a folder `~/.lmstudio/hub/models/<you>/<name>/` (on Windows `C:\Users\<you>\.lmstudio\hub\models\...`).
 2. Put a `model.yaml` in it. `base` names the GGUF you already have: its Hugging Face `<user>/<repo>`, in lowercase for the key.
-3. Add a `customFields` entry: a `select` with low, medium and xhigh, whose effect sets the template variable `reasoning_effort`.
+3. Add two `customFields` entries. You need both:
+   - **Enable Thinking**: a `boolean` whose effect sets the template variable `enable_thinking`. Without it, LM Studio can't turn thinking off for this model.
+   - **Reasoning Effort**: a `select` with low, medium and xhigh, whose effect sets `reasoning_effort`.
 4. Copy your model's load settings into `config`. The new entry doesn't take the old one's settings, and without them the first answer can be slow enough to time out.
 
 ```yaml
@@ -124,6 +126,8 @@ customFields:
 ```
 
 LM Studio picks it up without a restart. It shows as a second model on top of the same file: nothing is copied and the chat template is the same. Pick the new one in Settings › AI assistant, and Thinking lists Off, Low, Medium and Extra high. Load only one of the two at a time, because each load takes its own GPU memory.
+
+A level only counts while thinking is on. In LM Studio's own chat, its Thinking switch must be on too, or the model doesn't think at any level.
 
 llama.cpp server hands the level straight to the template, so there the plain model works without any of this.
 
