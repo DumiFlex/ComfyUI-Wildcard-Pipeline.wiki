@@ -21,7 +21,7 @@ Test connection lists the models, asks the chosen one for a tiny answer and tell
 ## The basic settings
 
 - **Enable**: Turns the assistant on. While it is off, the AI buttons are hidden and nothing is sent anywhere.
-- **Provider**: Each provider remembers its own address, model and key, so you can switch back and forth. A key icon means a key is saved.
+- **Provider**: Each provider remembers its own address, model and key, so you can switch back and forth. A key icon means a key is saved. The settings that depend on the model are kept for each model too (see below).
 - **Server address**: Change it if your server runs on another port or machine.
 - **API key**: Stored on the ComfyUI side and never shown again; Remove deletes it. A key is only sent to the address it was saved for.
 - **Model**: Picked from your server's list (refresh after downloading a new one), or typed in.
@@ -29,6 +29,8 @@ Test connection lists the models, asks the chosen one for a tiny answer and tell
 - **Thinking**: How much a thinking model reasons before it answers. The list only shows what the chosen model takes (see [Thinking per model](#thinking-per-model)). The same picker sits in the chat header. For a small or medium local model, As the model does means Off, and a level you pick holds for the whole answer (switching between steps made LM Studio re-read the whole prompt).
 
 Each setting shows its **Recommended** value under it, and lists mark the recommended choice. **Reset to recommended** puts every AI setting back after showing what will change; your provider, keys, addresses and chosen models stay as they are. Context is the one exception: Reset raises a window under 16k to 32k and leaves a bigger one alone.
+
+**Kept for each model.** Thinking, Model size, Most context to use, Tool format, Sampling, Choose the tool first and Short tool list are saved for the provider and model you set them on, and Unload after for the provider. Switch from Claude at Medium thinking to a Qwen in LM Studio and you get the Qwen's own settings back, not Claude's. A model you haven't used yet keeps the provider's values but starts Thinking and Model size at automatic, since another model's level or size may not fit it. Permissions, web search and the chat display options are the same for every provider.
 
 **Advanced settings.** - **Model size**: How much the assistant asks of the model. Small models (under 20B) get shorter instructions, smaller tool results and the extra help described on Troubleshooting. Automatic reads the size from the model's name; set it when the name doesn't say.
 - **Most context to use**: Tokens of context the assistant uses (16384 by default; presets 4k to 128k, or Custom). 16k is the minimum and 32k is recommended for chats that take several steps. Ollama gets exactly this much, because its own default is far smaller and silently cuts the instructions off. Lower it if the model no longer fits on your GPU. A new chat also checks how much context the model really has and starts leaner when it is tight.
