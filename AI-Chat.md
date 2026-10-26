@@ -48,7 +48,7 @@ Every card is checked before you see it, and warns about things like a wildcard 
 - Create bundles in the right running order with per-use settings, and group a pack into sub-bundles.
 - Change descriptions, tags, categories and ratings, find duplicates, and tell you what reads a variable before you rename it.
 - Make or rename categories and rename library tags everywhere. Each is a card with Undo.
-- Hand a whole new pack to the [Pack builder](AI-Pack-Builder) with **Plan it**.
+- Hand a whole new pack to the [Pack builder](AI-Pack-Builder) with **Open in Pack builder**, along with the settings it recommends for it.
 
 It only changes items you named, have open, or that its last answer showed you. Asked for something new, it makes a new item instead of rewriting yours.
 

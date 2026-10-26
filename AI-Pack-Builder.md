@@ -9,7 +9,7 @@
 ## The five steps
 
 1. **Describe** what the pack makes and the rules between its parts ("elves never use guns, mages get robes"). Add up to 4 reference images if your model sees them, and refer to them by number ("the skirt in image 2").
-2. **Settings.** **Next: pack settings** shows the options below. They're kept in this browser, so next time **Plan it** is the only click.
+2. **Settings.** **Next: pack settings** shows the options below. They're kept in this browser, so next time **Plan it** is the only click. Above them, **Recommended for this pack** lists the settings your description points to (and any the chat suggested), each with its reason, and **Use recommended** takes them all.
 3. **Plan.** The assistant lists every item it will build, grouped by section, and asks what it can't guess. Answer, edit items, or ask for changes until the plan looks right.
 4. **Build & check.** Each item is built, then the pack runs 200 seeds on the real engine. Items with problems are rebuilt, up to twice.
 5. **Install** adds everything, tagged with the pack's name, and tells you how to wire it: the bundle in a WP Context, the template in a WP Prompt Assembler, an Injector row per input. **Undo** removes all of it.
@@ -30,6 +30,8 @@
 - **Model**: Any model, or Per model family: quality and negative tags per model (Pony score tags, Illustrious / NoobAI tags), chosen from $model_variant set by WP Model Info.
 
 These are preferences for any pack. What the pack is about (its subject, LoRAs, a story) comes from your description.
+
+**Recommended for this pack** reads your description: the image models it names set **Written as** (Pony, Illustrious, NoobAI, Animagine and SD 1.5 read tags; Flux, SD3, Chroma, Qwen-Image, HiDream, Z-Image, Wan and SDXL read phrases), **Model** (two or more models means Per model family) and **Negatives** (None when every named model ignores the negative prompt, as Flux does). "sfw" or an explicit word sets **Rating**, "my wildcards" sets **Your library** to Reuse, "a small pack" or "one bundle" sets **Structure**, and "8 options each" sets **Options per wildcard**. **Planner** and **Plan drafts** are recommended for the assistant's model. Nothing changes until you press **Use recommended**; when your settings already fit, it says so.
 
 ## Working on the plan
 
@@ -52,7 +54,7 @@ After the build, each problem on an item has **Fix with AI** (rebuild it with th
 - **Start from a prompt you like.** Paste a prompt and the planner splits it into parts, one wildcard each, to make more like it.
 - **Extend with AI** in a bundle's editor opens the Pack builder on that bundle: describe what to add ("a weather wildcard the outfits follow"). New items are installed where they belong, and Undo puts the bundle back.
 - **Make sub-bundles** in a bundle's editor groups its children by a name you type, pick or let **Suggest with AI** choose. The AI only groups children that sit next to each other, so the run order stays the same.
-- **Plan it** on a chat card hands a pack the chat suggested to the Pack builder.
+- **Open in Pack builder** on a chat card fills the Describe step with the pack the chat suggested, and any settings it suggested show as recommended. It doesn't start planning, so you can add reference images and check the settings first.
 
 The planner first reads your library's style (tags or sentences, your tags, variables and standing negatives) so the pack matches what you have.
 
