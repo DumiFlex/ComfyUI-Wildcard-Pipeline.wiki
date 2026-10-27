@@ -21,8 +21,8 @@ Ask for **tag groups** and it makes them too. "Outfits and the shoes they go wit
 
 The other tabs work on every option, or only on the ones you ticked in **Bulk edit**. You get a before/after list with a tick box per change; press **Apply** (or **Remove**) for the ones you keep.
 
-- **Remove**: Finds options matching what you describe ('drop anything modern') and says why. Options other modules point at stay; delete those by hand.
-- **Rewrite**: Changes the wording: tags to sentences, another style, shorter, typos fixed.
+- **Remove**: Finds options matching what you describe ('drop anything modern') and says why. A removal whose own reason says the option fits is left out, and an answer that removes every option is asked once more (and warns if it still does). Options other modules point at stay; delete those by hand.
+- **Rewrite**: Changes the wording: tags to sentences, another style, shorter, typos fixed. Ask for Danbooru tags with a tag list installed and each rewrite names the tags the list doesn't have.
 - **Retag**: Sets each option's tags ('tag each by the seasons it suits'). The new tags replace the old ones.
 - **Weights**: Makes options rarer or more common. 1 is normal, 0.5 half as likely, 2 twice, 0 never.
 
@@ -32,11 +32,11 @@ Up to 300 options go in one request; select some first for a longer list.
 
 The other editors have an **AI** button too. Describe what you want in your own words:
 
-- **Derivation**: For example: when $class is mage, set $title to Archmage and add robes to $outfit. It uses the real variable and option names from your library and warns about anything nothing sets. New rules go to the end.
+- **Derivation**: For example: when $class is mage, set $title to Archmage and add robes to $outfit. It uses the real variable and option names from your library and warns about anything nothing sets, or that nothing reads. New rules go to the end. To change a rule you have ('rogues should be called Shadowblade'), it edits that rule: the card says **Changes rule N**, marks the new lines, and keeps the rule's other branches and its ELSE.
 - **Constraint**: Pick the source and target wildcards first, then press AI on the Rule matrix. For example: mages never carry swords, warriors rarely get staves. Switch to Preview to see each option's chances with the ticked rules.
-- **Fixed values**: A style preset or quality tags, each with the negative words it should add.
-- **Combine**: Joins variables into one phrase. Set the output variable first.
-- **Template**: The Assembler prompt from your variables, plus a standing negative with $negatives.
+- **Fixed values**: A style preset or quality tags, each with the negative words it should add. Each value is its own row (variable, value, negative) marked New or Changed, with the old text struck through, and a tick box: only the ticked rows change.
+- **Combine**: Joins variables into one phrase. Set the output variable first. You see the template and its negative apart, the variables it reads (new ones dashed), and a few lines of what it prints with your own options.
+- **Template**: The Assembler prompt from your variables, plus a standing negative with $negatives. Name a model (Pony, Flux) and it writes in that model's style. The prompt and the negative each have a tick box, so you can take one and keep the other.
 
 You see the result first, with a warning for any variable nothing sets. **Add**, **Apply** or **Use** puts it in the editor.
 
@@ -65,7 +65,11 @@ With web search set up, the wildcard and text panels may suggest a search for fa
 
 **How it works.** - Changes land in the editor like your own edits, so you can still tweak or undo them.
 - Retag on every option that comes back empty is asked once more, unless the model says why nothing changes; that reason shows in the panel. A rewrite that would make two options the same is left out.
-- Derivation option names are fixed to the exact spelling, since the test is case-sensitive.
+- Derivation option names are fixed to the exact spelling, since the test is case-sensitive. Rules split into "when A", "when B", "otherwise" become one rule with IF / ELSE IF / ELSE, and an ELSE that would overwrite an earlier rule warns. "Add 'dry ground' to $season" adds instead of replacing, and an action on `$pose.neg` becomes an add-to-negative on $pose.
+- Fixed values: a value that repeats another word for word is left out, repeated negative words are cut, and a negative word the value itself prints is dropped. A value that only adds negatives is kept.
+- Combines and templates: `{name}` for a variable becomes `$name`; a combine never reads its own variable; loop and model variables ($iteration, $model_family…) are left out of the text unless you name them, since they are for rules. Words like *bad hands* move to the negative, brackets that don't close and repeated pieces go, a word after a variable whose options already end in it goes ("$hair_color hair"), and a "short" negative is kept short. A Pony template starts with the score tags; a Flux or "natural sentences" template that comes back as a tag list, or one that is only variables when you asked for words around them, is asked once more.
+- Text in another writing system than your library (a stray 曝光 in an English list) is left out.
+- A number in the request sets **How many** (*6 more, bolder* is 6; *one option each* is not a total). Extra options are cut evenly across the tags you asked for, and an answer that tags nothing when you asked for tags is asked once more.
 - Constraint rules between two tags go in the matrix, between two options become exceptions, and a tag paired with one option becomes an exception per option. A rule for a pair that already has one is marked “replaces”.
 - Fixed values with a name you already have are rewritten in place. Values can use `{a|b}` but not `$variables`. A template never gets `{a|b}`, because the Assembler has no seed and would print it as is.
 - A refine works on the same rows the first request saw, even if you edit the list meanwhile.
