@@ -51,8 +51,9 @@ Every editor's **Identity** card has a **Describe** button. The model reads what
 
 Type a follow-up in the request box ("darker", "shorter names", "keep the first three") and press **Refine**. The model gets the conversation so far, including what you unticked, and sends a revised answer.
 
-- **Try again** asks the same thing for another take.
-- The arrows next to **Answer 2 of 3** flip back to earlier answers.
+- **Try again** asks the same request afresh for another take. The new try goes on that request's own line as **try 2 of 2**, so tries never mix with refinements.
+- Your requests are listed above the answer, one line per step. A line's arrows flip between its tries, and between different refines of the same answer (**refine 1 of 2**). The lines under it follow the branch you flip to.
+- Click an earlier line to see its answer. Refine or Try again from there starts a new branch; nothing is overwritten.
 - **Start over** puts your first request back in the box.
 - Adding or applying ends the conversation; the next request starts fresh.
 
