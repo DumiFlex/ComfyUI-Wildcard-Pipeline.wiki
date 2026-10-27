@@ -339,7 +339,7 @@ Example: when `$weather` picks "stormy", boost "dramatic" and "moody" in `$mood`
 - **Boost**: Makes the target options more likely, by the factor you set.
 - **Reduce**: Makes them less likely, without removing them.
 - **Exclude**: Removes them from the pool for this source pick.
-- **Only**: An allow-list: when the source picks this, the target can only pick options with a rule of their own in this row. Everything else is shut out, including options you add to the target later.
+- **Only**: Makes the row a guest list. When the source picks this, the target can only pick options this row says something about: the ones set to Only, plus any you boosted or reduced (they keep those odds). Everything the row doesn't mention is off, including options you add later.
 
 ### Linking picks with Only
 
@@ -347,6 +347,7 @@ Only ties one wildcard's pick to another's. Add an exception maid → frilled ap
 
 - Several Only exceptions for the same source value make a short list: "maid" can pick "frilled apron" or "kimono" and nothing else.
 - In the matrix, Only works on tags: summer → open means a summer pick can only reach targets tagged open. The rest of that row shows a faint × so you can see what's shut out. A Neutral cell doesn't count as a rule.
+- Boost and Reduce in the same row stay on the guest list with their odds. Formal → Only heels, Boost loafers ×2: a formal outfit gets heels or loafers (loafers twice as often), never sneakers or boots.
 - Other source values are unaffected: a "biker" pick still rolls every outfit.
 
 ### Preview
