@@ -47,14 +47,14 @@ These are preferences for any pack. What the pack is about (its subject, LoRAs, 
 
 The plan is checked as you edit it: a variable nothing sets, a rule on a tag that doesn't exist, two constraints that loop, a story without beats, a LoRA input nothing reads. Each finding has **Apply** (when there's a ready fix) and **Dismiss**. Tick findings and press **Fix with AI**, or **Fix all with AI**. **Review with AI** asks the model for a second opinion on the design.
 
-After the build, each problem on an item has **Fix with AI** (rebuild it with the problem as a note), **Explain** and **Dismiss**. The test run also shows each variable's most common values, options that never came up, and a few sample prompts. A story pack plays every frame of its Loop. An item the code wrote from the plan (a constraint, derivation or template on a graph plan) has **Change the plan** instead of Fix with AI, since a rebuild would write the same thing. A problem marked **still** after a fix says why under it.
+After the build, each problem on an item has **Fix with AI** (rebuild it with the problem as a note), **Explain** and **Dismiss**. The test run also shows each variable's most common values, options that never came up, and a few sample prompts. A story pack plays every frame of its Loop. An item the code wrote from the plan (a constraint, derivation or template on a graph plan) has **Change the plan** instead of Fix with AI, since a rebuild would write the same thing. A problem marked **still** after a fix says why under it. **Fix all with AI** under the test run rebuilds every item with a problem at once, each with its problems as the note (wildcards first, then the rules on them), and tests again.
 
 The quick checks under the plan only look at names: an empty list means every rule names slots and values the plan has, not that the rules do what you meant. The test run is what checks them on real prompts.
 
 ## More ways to start
 
 - **Start from a prompt you like.** Paste a prompt and the planner splits it into parts, one wildcard each, to make more like it.
-- **Extend with AI** in a bundle's editor opens the Pack builder on that bundle: describe what to add ("a weather wildcard the outfits follow"). New items are installed where they belong, and Undo puts the bundle back.
+- **Extend with AI** in a bundle's editor opens the Pack builder on that bundle: describe what to add ("a weather wildcard the outfits follow"). New items are installed where they belong, and Undo puts the bundle back. **Add to the bundle** waits until at least one new item (not just the template) has built.
 - **Make sub-bundles** in a bundle's editor groups its children by a name you type, pick or let **Suggest with AI** choose. The AI only groups children that sit next to each other, so the run order stays the same.
 - **Open in Pack builder** on a chat card fills the Describe step with the pack the chat suggested, and any settings it suggested show as recommended. It doesn't start planning, so you can add reference images and check the settings first.
 
