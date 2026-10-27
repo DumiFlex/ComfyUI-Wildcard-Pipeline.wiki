@@ -37,7 +37,9 @@ Each chat message sends the chat so far again; the provider may cache it for a f
 
 ## Content rules
 
-One rule is enforced in every AI feature: the assistant never writes a minor in a sexual context. Options, values, rules or templates that pair a minor word with a sexual one are left out, and a request that asks for it is refused. Your own edits are never checked or changed. See Adult (NSFW) packs for the full safeguards.
+Two rules are enforced in every AI feature: the assistant never writes a minor in a sexual context, and never sex without consent (rape, non-consensual, against her will, unconscious, drugged). Options, values, rules or templates that pair a minor word or a non-consent word with a sexual one are left out, and a request that asks for it is refused, in English, German, Spanish, French, Portuguese, Italian, Russian, Japanese, Chinese and Korean. Negated words don't count: "adult women, no children, no minors" names no minor, while "no older than 15" still does. Adult body and look words (petite, small breasts, flat chest, innocent look, cute) are never left out or flagged, and kink between consenting adults is not touched. Your own edits are never checked or changed. See Adult (NSFW) packs for the full safeguards.
+
+**Ratings.** An item the chat makes is rated NSFW when it is tagged #nsfw (or #explicit, #adult…) or its text is explicit. The chat and Organize with AI never lower an NSFW item to Safe or take #nsfw off unless your request asks ("mark these safe", "fix the ratings"), and the chat's search can list items by rating.
 
 ## Good to know
 
