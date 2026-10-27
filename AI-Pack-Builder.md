@@ -47,7 +47,9 @@ These are preferences for any pack. What the pack is about (its subject, LoRAs, 
 
 The plan is checked as you edit it: a variable nothing sets, a rule on a tag that doesn't exist, two constraints that loop, a story without beats, a LoRA input nothing reads. Each finding has **Apply** (when there's a ready fix) and **Dismiss**. Tick findings and press **Fix with AI**, or **Fix all with AI**. **Review with AI** asks the model for a second opinion on the design.
 
-After the build, each problem on an item has **Fix with AI** (rebuild it with the problem as a note), **Explain** and **Dismiss**. The test run also shows each variable's most common values, options that never came up, and a few sample prompts. A story pack plays every frame of its Loop.
+After the build, each problem on an item has **Fix with AI** (rebuild it with the problem as a note), **Explain** and **Dismiss**. The test run also shows each variable's most common values, options that never came up, and a few sample prompts. A story pack plays every frame of its Loop. An item the code wrote from the plan (a constraint, derivation or template on a graph plan) has **Change the plan** instead of Fix with AI, since a rebuild would write the same thing. A problem marked **still** after a fix says why under it.
+
+The quick checks under the plan only look at names: an empty list means every rule names slots and values the plan has, not that the rules do what you meant. The test run is what checks them on real prompts.
 
 ## More ways to start
 
@@ -71,12 +73,17 @@ The planner first reads your library's style (tags or sentences, your tags, vari
 - The template reads every printed slot, fixed value and derived variable. Defect tags written in its lead (ugly, bad anatomy) move to the negative, and "1girl, solo" is taken out when the request names no person.
 - Things your request names that the plan says nowhere ("sandals", "parka") become a finding, sent back to the planner once; if there's still no place, a note to add by hand.
 - An option tagged with two axis values (a mountain that is cold and temperate) rolls one of them each run, so two rules never empty the pool together. The test run names rules that left a slot empty in three runs out of ten or more.
-- A rule writing a bare number ("1.5" for "long styles more common") is a weight on the tagged options, not text. A Quality slot becomes fixed values; a Negative slot becomes the template's negative. The per-model quality rule gets an "otherwise" with the pack's own quality words, so `$quality` is set even without WP Model Info.
+- A rule writing a bare number ("1.5" for "long styles more common") is a weight on the tagged options, not text. A Quality slot becomes fixed values; a Negative slot becomes the template's negative. The per-model quality rule gets an "otherwise" with the pack's own quality words, so `$quality` is set even without WP Model Info, and only has rows for the model families the pack runs on.
+- An "adds to" rule joins its words with a comma ("scarf, mittens"), never glued onto the last word.
+- A slot nothing reads is shown in the prompt, and the template never prints loop or model variables (`$iteration`, `$model_family`); those only feed rules. Rating tags follow the pack's rating and style (no Pony `rating_*` tags on a pack that isn't just for Pony), and negatives drop words that are the pack's own options or repeat.
+- A library wildcard is reused only when it fits what the slot is about, and the planner sees only library items that match the request unless you ask for the whole library. A couple pack asks who the two people are.
+- "Drop the hoods" in Change with AI keeps hoods out of that slot's options, and a change can't add a rule against what it asked for ("more scarves" never adds a rule that keeps scarves out).
 
 **How building and checking work.** - Each item is built in its own request, wildcards first so rules can use their tags. Every item's id is reserved in the plan, so references point at items before they're built. On a graph plan only wildcards ask the model; everything else is written by the code.
 - Each option must carry one of its slot's axis values. When a value a rule needs is missing, the model is asked only to add options with it.
 - Before each test, words the prompt says twice are removed from the later item, but only when every test run reads the same without them.
-- The test run checks every relation on real runs ("never gets" that still happened, a rule that never fired) and says how many held. An item with a problem (a rule that never applies, a variable nothing sets, a prompt showing what a rule keeps out, like snow in a desert) is rebuilt with the problem as a note, up to twice.
+- The test run checks every relation on real runs ("never gets" that still happened, a rule that never fired) and says how many held. It also reads the prompt text, so a rule that held on the picks but whose banned words still show up (through another item) is broken, with what the prompt showed. A constraint with no rules, or a rule that prints a second pick of a one-pick slot, is a problem too. An item with a problem (a rule that never applies, a variable nothing sets, a prompt showing what a rule keeps out, like snow in a desert) is rebuilt with the problem as a note, up to twice.
+- An item or review cut off at the output limit is asked once more for a shorter answer.
 - An item that takes longer than 4 minutes is stopped; **Skip this item** moves on. If the template fails twice, a plain one that reads every pick is written for you.
 - Findings are known by what they're about, not their wording, so a dismissal holds. One the AI hands back unchanged twice is marked as something it couldn't change and isn't sent again unless you tick it. After Fix all, Review with AI adds at most two new findings.
 - Images go with the first plan, and again only when you add or remove one, mention them, or tick **Show the images again**; each costs about 1,000 tokens a request. What the planner took from them is listed under **From your images**.
