@@ -95,7 +95,7 @@ A thanks or a 👍 gets an emoji reaction straight away, without asking the mode
 
 ## Good to know
 
-**How it works.** **Replies.** Replies use Markdown: headings, lists, tables, quotes and code blocks with a copy button. Prompt syntax is coloured like in the editors, every item it mentions is a chip you can click, and lines starting "Tip:" or "Warning:" (or a GitHub-style `[!NOTE]` alert) stand out. Links show as text and are never opened. Code blocks over 20 lines are folded.
+**How it works.** **Replies.** Replies use Markdown: headings, lists, tables, quotes and code blocks with a copy button. Prompt syntax is coloured like in the editors: a variable in its own colour with `.0` / `.SHOES` in amber and `.neg` in red, and a variable the run sets (`$iteration`, `$model_family` and the other WP Model Info ones) underlined dotted, since rules can read it but nothing writes it. Every item it mentions is a chip you can click, also when the model wrote the name in backticks, and a list of three or more items shows as an item list with each item's category. Lines starting "Tip:" or "Warning:" (or a GitHub-style `[!NOTE]` alert) stand out. Links show as text and are never opened. Code blocks over 20 lines are folded.
 
 **Finding the right item.** Before the model answers, the chat searches your library for what your message is about and hands it the clear matches, so "make the outfit wildcard warmer" starts from the right item. The search reads option texts, values and rules, not only names, and broad subjects widen ("characters" also finds hair and eye wildcards). It runs on a full-text index, so it stays quick with thousands of items. A how-to question also gets pointers to the matching docs sections.
 
