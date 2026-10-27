@@ -35,6 +35,8 @@ The assistant only ever proposes. Every change is a card, and nothing happens un
 - **Apply all**: On a card that needs others first (a constraint between two new wildcards): applies them in order.
 - **Magnifier**: Opens the whole card in a larger window.
 
+A card draws the change the way its editor shows the item. A wildcard change lists the options it touches: **+** for a new one, struck through for a removed one, and old → new for a changed text, share of the draw, tag, negative or fallback. The options it leaves alone fold into "N unchanged"; the magnifier lists them too. A change to an item's description, tags, category or rating shows each as old → new, with the category's own chip. Category, tag and bulk cards show the chips you see in the library.
+
 Three or more cards of one kind come as one **group card** with a row per item. Untick the rows you don't want and press **Apply**. **Undo all** takes them all back.
 
 Every card is checked before you see it, and warns about things like a wildcard that mixes two subjects, repeated options, or a constraint that can leave a wildcard empty. A warning with **Fix it** (for example **Merge the repeats** or **Even out the weights**) fixes the card in place; **Fix all** runs every one. **Ask to fix** asks the assistant for a corrected card.
