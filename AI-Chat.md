@@ -115,6 +115,8 @@ A thanks or a 👍 gets an emoji reaction straight away, without asking the mode
 
 **Memory.** The chat keeps every search, read, test run and card, and is told what you did with each card and what changed in your library, so "use the second one" or "undo that" works. Each request starts with exactly what the last one sent, so the server can reuse what it already read: follow-ups are faster and, on a paid provider, cheaper. In a long chat, old tool results shrink and the oldest turns may be left out. The summary is written by your own model and kept with the chat. "~" on the context bar means an estimate, and "about" means a cloud model's usual size.
 
+**Other languages.** Write in any language your model knows. The chat's own checks (question or change, how many options, did the cards get the negatives, fallback or rules you asked for) read English, so a message that isn't English is first read into English by one short call to your model, for those checks only. The model still answers your own words, and an English message costs no extra call. **Settings › AI assistant › Chat › Language you write in** is **Automatic** by default; **English** never makes the call, **Another language** always does.
+
 **Questions.** Number keys pick in the focused question, and some questions take several answers. It asks at most twice per message, then decides and says what it assumed.
 
 ---
