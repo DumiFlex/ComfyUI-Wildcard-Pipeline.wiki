@@ -512,6 +512,20 @@ In **Detail**, the side panel edits the frame's positive and negative prompt and
 
 *Detail on frame 3: Pick, Compare and Pick frame at the top, then the Prompt tab with each value marked in its own colour (hovering one says which variable set it) and the negative. The strip below groups the images by frame.*
 
+### Paint a mask
+
+**M** or **Paint** on the Mask tab opens the painter over the image. A mask is not just on or off: each pixel can be part-way masked, and inpainting changes those parts less, so soft edges blend in without a seam.
+
+- **Brush** paints where you drag. **Lasso**: drag around an area and let go to fill it. **Fill**: click to fill the area under the pointer, up to the lines you painted (paint an outline, then fill its inside), or click a painted area to take all of it.
+- **Paint** adds to the mask and **Erase** takes it away, with any tool (**X** swaps).
+- **Size** is the brush (**[** and **]** change it). **Hardness** softens the edge of the brush, lasso and fill; at 0% the edge fades over half the brush size. **Strength** masks part-way: one stroke at 50% stays 50% where it crosses itself, and a second stroke adds on top.
+- A ring under the mouse is the brush at its real size (dashed when erasing, with a dotted inner ring where a soft edge starts).
+- **Undo** and **Redo** (Ctrl+Z, Ctrl+Shift+Z) step through strokes, Invert and Clear while the painter is open.
+
+![The painter: a soft brush stroke at the top, an outline filled with Fill, and a soft-edged Lasso on the right. The side panel has the tools, Paint / Erase, Size, Hardness and Strength, then Undo, Redo, Invert and Clear.](Images/wp-image-filter-mask.png)
+
+*The painter: a soft brush stroke at the top, an outline filled with Fill, and a soft-edged Lasso on the right. The side panel has the tools, Paint / Erase, Size, Hardness and Strength, then Undo, Redo, Invert and Clear.*
+
 ### Settings on the node
 
 ![WP Image Filter after a run, next to a Preview Image of the three images it kept.](Images/wp-image-filter.png)
