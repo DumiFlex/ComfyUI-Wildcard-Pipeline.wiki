@@ -14,6 +14,7 @@ Every WP node, in the order you would usually wire them. The same text is in the
 - [WP Var → Int](#wp-var--int)
 - [WP Var → Float](#wp-var--float)
 - [WP Var → Bool](#wp-var--bool)
+- [WP Var → Choice](#wp-var--choice)
 
 ---
 
@@ -701,3 +702,49 @@ So `true maybe false` has two: index 0 is `true`, index 1 is `false`.
 
 > [!TIP]
 > A wildcard with options `on` and `off` through WP Var → Bool switches any true/false input at random. Weights set how often.
+
+---
+
+## WP Var → Choice
+
+*Send a $variable into a dropdown input, such as the checkpoint or the sampler, so a wildcard can pick the model.*
+
+### What it's for
+
+**WP Var → Choice** sends a pick into any dropdown: the checkpoint, the sampler, the scheduler, the VAE or a LoRA name. It reads the real list of the dropdown it's wired into and finds the option your text names, so `wai nsfw v14` finds `illustrious/waiNSFW_v14.safetensors`. A wildcard of model names can then pick the model per image, or per frame in a Context Loop.
+
+![WP Var → Choice reads $checkpoint and sends the matching file to Load Checkpoint.](Images/wp-var-to-choice.png)
+
+*WP Var → Choice reads $checkpoint and sends the matching file to Load Checkpoint.*
+
+### When to use it
+
+**Good for:** A pick that chooses the checkpoint, sampler, scheduler, VAE or LoRA. Trying several models in one loop: a wildcard of model names, one per frame.
+
+**Better with something else:** Text that should stay in the prompt. A number (steps, size): use WP Var → Int or Float.
+
+> [!TIP]
+> Hide the variable it reads (the globe on its row), so the model name doesn't print in the prompt. Add **WP Model Info** after the loader and your rules can see which model was picked.
+
+### Controls
+
+- **context (in)**: The Context that holds the $variable.
+- **var_name**: The $variable to read. The list shows every variable the wired Context has.
+- **match**: How close the text must be to an option: exact, loose (the default) or closest. See below.
+- **fallback**: A dropdown of the options of the input it's wired into, filled when you connect it. Used when nothing matches or the variable is empty. **(first option)** means the first option in the list.
+- **if_no_match**: use fallback carries on with the fallback and warns you. stop the run stops here and lists some of the options.
+- **choice (out)**: Wire it into a dropdown input: ckpt_name, sampler_name, scheduler, vae_name, lora_name and so on. The line under the picker names what it feeds and how many options that has.
+
+### How it matches
+
+- **exact**: the text must be an option, letter for letter.
+- **loose**: capitals, folders, the file extension, spaces, `_`, `-` and `.` don't matter, so `Euler A` finds `euler_ancestral`. If that finds nothing, it takes the shortest option that starts with your text, then one that contains it, so `dpmpp 2m` finds `dpmpp_2m` and not `dpmpp_2m_sde`.
+- **closest**: loose, and then the most similar option, so a typo like `dreamshapr` still lands.
+
+After a run the picker shows what it sent and how it found it. When it used the fallback, the line turns amber and a warning pops up.
+
+> [!WARNING]
+> Without this node ComfyUI doesn't check text that comes in through a wire: a name that isn't in the list only fails inside the loader. WP Var → Choice checks it first.
+
+> [!TIP]
+> Wired into a switch or another node without a list, the text passes through unchecked and the picker says so.
