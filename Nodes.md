@@ -463,7 +463,7 @@ The picker has three modes, switched at the top or with **G**, **D** and **Z**. 
 
 - **Grid (G)**: Pick fast. Click an image or press Space over it; Ctrl+A picks everything and a frame's all button picks the frame. Tile size S, M, L or Fit (F, as big as the picker allows). Double-click an image or click its frame to open it in Detail.
 - **Detail (D)**: One image next to its size, seed, values, prompt, negative and mask. Only what is wired shows. Pick / Picked (P) picks it, ←/→ step, the strip under it jumps to any image. C compares two images with a slider, M paints a mask.
-- **Zoom (Z)**: Only the picture, at Fit, 100%, 200% or any level between (− / +, keys 0 1 2). Scroll zooms toward the mouse, drag moves, double-click goes to 100% at that spot. ←/→ keep the zoom and the spot on the next image.
+- **Zoom (Z)**: Only the picture, at Fit, 100%, 200% or any level between (− / +, keys 0 1 2). Scroll zooms toward the mouse, drag moves, double-click goes to 100% at that spot. **F** (or the fullscreen button) fills the screen with the picture. ←/→ keep the zoom and the spot on the next image.
 
 ![Zoom on the hand in frame #5 at 164%. Step with the arrow keys and the next image opens on the same spot.](Images/wp-image-filter-zoom.png)
 
