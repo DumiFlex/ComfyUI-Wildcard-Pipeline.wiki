@@ -461,13 +461,13 @@ The picker has three modes, switched at the top or with **G**, **D** and **Z**. 
 
 *Grid: six loop frames of two images each, at tile size M. Three images are picked.*
 
-- **Grid (G)**: Pick fast. Click an image or press Space over it; Ctrl+A picks everything and a frame's all button picks the frame. Tile size S, M, L or Fit (F, as big as the picker allows). Double-click an image or click its frame to open it in Detail.
-- **Detail (D)**: One image next to its size, seed, values, prompt, negative and mask. Only what is wired shows. Pick / Picked (P) picks it, ←/→ step, the strip under it jumps to any image. C compares two images with a slider, M paints a mask.
-- **Zoom (Z)**: Only the picture, at Fit, 100%, 200% or any level between (− / +, keys 0 1 2). Scroll zooms toward the mouse, drag moves, double-click goes to 100% at that spot. **F** (or the fullscreen button) fills the screen with the picture. ←/→ keep the zoom and the spot on the next image.
+- **Grid (G)**: Pick fast. Click an image or press Space over it; Ctrl+A picks everything; a frame says how many of its images are picked, and its Pick frame button picks them all. Tile size S, M, L or Fit (F, as big as the picker allows). Double-click an image or click its frame to open it in Detail.
+- **Detail (D)**: One image next to its size and seed, with Pick / Picked (P), Compare (C) and Pick frame at the top of the side panel and three tabs under them: Values, Prompt and Mask. Each value is marked in the prompt in its own colour (the same colour in Values); hover a mark to see which variable set it. Prompt and negative have copy buttons. Only what is wired shows. ←/→ step; the strip under the picture groups a loop's images by frame and jumps to any image. C compares two images with a slider, M paints a mask.
+- **Zoom (Z)**: Only the picture, at Fit, 100%, 200% or any level between (− / +, keys 0 1 2). Scroll zooms toward the mouse, drag moves, double-click goes to 100% at that spot. Zoomed in, a mini-map shows where you are (click or drag it to move); the bar fades while the mouse is still. **F** (or the fullscreen button) fills the screen with the picture, with the frame's images and **Keep picked** along the bottom. ←/→ keep the zoom and the spot on the next image. The label says Picked once picked. **C** pins the image and the next one shows beside it, locked to the same zoom and spot.
 
-![Zoom on the hand in frame #5 at 164%. Step with the arrow keys and the next image opens on the same spot.](Images/wp-image-filter-zoom.png)
+![Zoom on the hand in frame #5 at 200%. The mini-map shows where you are and the label says the image is picked. Step with the arrow keys and the next image opens on the same spot.](Images/wp-image-filter-zoom.png)
 
-*Zoom on the hand in frame #5 at 164%. Step with the arrow keys and the next image opens on the same spot.*
+*Zoom on the hand in frame #5 at 200%. The mini-map shows where you are and the label says the image is picked. Step with the arrow keys and the next image opens on the same spot.*
 
 - **Enter**: Keep the picks and let the run go on.
 - **Escape**: Step back a mode: Zoom to Detail, Detail to Grid. From Grid it tucks the picker away; a waiting pill at the bottom of the screen opens it again, picks intact.
@@ -491,13 +491,13 @@ With a **Context Loop**, each frame is labelled with its number and the options 
 
 In **Detail**, the side panel edits the frame's positive and negative prompt and paints a mask for the upscaler. Edits travel with the picks; tiles show ✎ for an edited prompt and ◐ for a painted mask.
 
-- An edited prompt replaces the text output. Wire a **CLIP** into the filter's `clip` input and the conditioning is re-encoded to match; without one the conditioning stays as it was, and the panel says so.
+- An edited prompt replaces the text output. Wire a **CLIP** into the filter's `clip` input and the conditioning is re-encoded to match; without one the conditioning stays as it was, and a **text only** tag on the Prompt says so.
 - With **Same shape** a frame's picks go on together, so a prompt edit covers the whole frame. With **One per image** it covers just that image.
 - A painted mask goes to the `masks` output, resized to the image. Images you don't paint keep the incoming mask, or an empty one when nothing is wired in.
 
-![Detail on frame 3: its size, seed and values, the prompt with each value marked, the negative, and Paint for a mask. The strip below jumps to any image.](Images/wp-image-filter-refine.png)
+![Detail on frame 3: Pick, Compare and Pick frame at the top, then the Prompt tab with each value marked in its own colour (hovering one says which variable set it) and the negative. The strip below groups the images by frame.](Images/wp-image-filter-refine.png)
 
-*Detail on frame 3: its size, seed and values, the prompt with each value marked, the negative, and Paint for a mask. The strip below jumps to any image.*
+*Detail on frame 3: Pick, Compare and Pick frame at the top, then the Prompt tab with each value marked in its own colour (hovering one says which variable set it) and the negative. The strip below groups the images by frame.*
 
 ### Settings on the node
 
