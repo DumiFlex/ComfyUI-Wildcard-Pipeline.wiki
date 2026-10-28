@@ -455,19 +455,22 @@ Every input has a matching output. Connect only what you need.
 
 ### The picker
 
-![The picker for a 12-frame sweep with Fit on: each frame is labelled with its number and the options it pinned. Three images are picked.](Images/wp-image-filter-picker.png)
+The picker has three modes, switched at the top or with **G**, **D** and **Z**. The window keeps its size in every mode, the pick count and the Keep buttons stay in the footer, and the picker opens in the mode you left it in.
 
-*The picker for a 12-frame sweep with Fit on: each frame is labelled with its number and the options it pinned. Three images are picked.*
+![Grid: six loop frames of two images each, at tile size M. Three images are picked.](Images/wp-image-filter-picker.png)
 
-- **Click**: Pick or unpick an image. A frame's all button picks the whole frame; Ctrl+A picks everything.
-- **Frame**: Click the frame around an image (its border or label) to zoom in, where you can compare, edit the prompt and paint a mask. The Zoom & refine button in the header does the same.
-- **Space**: Zoom the image under the mouse, or leave the zoom (same as Zoom & refine). In the zoom, ←/→ move and ↑ picks. The picker remembers: leave it zoomed and the next one opens zoomed.
-- **F**: Fit: make the images as big as the picker allows, so a few images fill the screen. Same as the Fit button; remembered for next time.
-- **I**: In the zoom: Details. Lists the frame's variable values (Copy copies them) and seed, shows the frame's other images with Pick whole frame, and marks each value in the positive prompt (click it to edit). Remembered for next time.
-- **C**: In the zoom: pin this image, then step to another to compare the two with a slider. C again stops.
-- **M**: In the zoom: paint a mask on this image (brush, eraser, size, invert, clear).
+*Grid: six loop frames of two images each, at tile size M. Three images are picked.*
+
+- **Grid (G)**: Pick fast. Click an image or press Space over it; Ctrl+A picks everything and a frame's all button picks the frame. Tile size S, M, L or Fit (F, as big as the picker allows). Double-click an image or click its frame to open it in Detail.
+- **Detail (D)**: One image next to its size, seed, values, prompt, negative and mask. Only what is wired shows. Pick / Picked (P) picks it, ←/→ step, the strip under it jumps to any image. C compares two images with a slider, M paints a mask.
+- **Zoom (Z)**: Only the picture, at Fit, 100%, 200% or any level between (− / +, keys 0 1 2). Scroll zooms toward the mouse, drag moves, double-click goes to 100% at that spot. ←/→ keep the zoom and the spot on the next image.
+
+![Zoom on the hand in frame #5 at 164%. Step with the arrow keys and the next image opens on the same spot.](Images/wp-image-filter-zoom.png)
+
+*Zoom on the hand in frame #5 at 164%. Step with the arrow keys and the next image opens on the same spot.*
+
 - **Enter**: Keep the picks and let the run go on.
-- **Escape**: Tuck the picker away. A waiting pill at the bottom of the screen opens it again, picks intact.
+- **Escape**: Step back a mode: Zoom to Detail, Detail to Grid. From Grid it tucks the picker away; a waiting pill at the bottom of the screen opens it again, picks intact.
 
 **Keep all** sends everything on. **Stop branch** stops the nodes after this one; the rest of the run finishes normally. Cancelling the run closes the picker.
 
@@ -476,25 +479,25 @@ Every input has a matching output. Connect only what you need.
 
 ### Labels, sweep grid and Send to Loop
 
-With a **Context Loop**, each frame is labelled with its number and the options its sweep pinned (for example `#3 · red · pencil`). Hover a label to see the frame's seed and prompt. A sweep of two or more wildcards opens as a **grid**. The bar above it picks which wildcard goes on **Rows** and which on **Columns** (⇄ swaps them); any others **Split by**, one small grid per value. Click a row, column or group name to pick all of it. **Frames** in the header switches back to the list.
+With a **Context Loop**, each frame is labelled with its number and the options its sweep pinned (for example `#3 · red · pencil`). Hover a label to see the frame's seed and prompt. A sweep of two or more wildcards opens in Grid as a **table**. The bar above it picks which wildcard goes on **Rows** and which on **Columns** (⇄ swaps them); any others **Split by**, one small grid per value. Click a row, column or group name to pick all of it. **Layout › Frames** switches back to the list.
 
-![A sweep of $time × $medium × $mood as a grid: rows and columns, split by $mood.](Images/wp-image-filter-grid.png)
+![A sweep of $time × $medium × $mood as a table: rows and columns, split by $mood.](Images/wp-image-filter-grid.png)
 
-*A sweep of $time × $medium × $mood as a grid: rows and columns, split by $mood.*
+*A sweep of $time × $medium × $mood as a table: rows and columns, split by $mood.*
 
 **Send to Loop** writes your picks back to the loop: the picked frames' seeds are locked (when the loop overrides seeds) and every other frame is bypassed, so the next run repeats only what you kept.
 
 ### Refine before it goes on
 
-In the zoom, the **Refine** panel edits the frame's positive and negative prompt and paints a mask for the upscaler. Edits travel with the picks; tiles show ✎ for an edited prompt and ◐ for a painted mask.
+In **Detail**, the side panel edits the frame's positive and negative prompt and paints a mask for the upscaler. Edits travel with the picks; tiles show ✎ for an edited prompt and ◐ for a painted mask.
 
 - An edited prompt replaces the text output. Wire a **CLIP** into the filter's `clip` input and the conditioning is re-encoded to match; without one the conditioning stays as it was, and the panel says so.
 - With **Same shape** a frame's picks go on together, so a prompt edit covers the whole frame. With **One per image** it covers just that image.
 - A painted mask goes to the `masks` output, resized to the image. Images you don't paint keep the incoming mask, or an empty one when nothing is wired in.
 
-![Zoom & refine on frame 5 with Details open: the frame's values, its prompt with each value marked, the negative, and Paint for a mask.](Images/wp-image-filter-refine.png)
+![Detail on frame 3: its size, seed and values, the prompt with each value marked, the negative, and Paint for a mask. The strip below jumps to any image.](Images/wp-image-filter-refine.png)
 
-*Zoom & refine on frame 5 with Details open: the frame's values, its prompt with each value marked, the negative, and Paint for a mask.*
+*Detail on frame 3: its size, seed and values, the prompt with each value marked, the negative, and Paint for a mask. The strip below jumps to any image.*
 
 ### Settings on the node
 
