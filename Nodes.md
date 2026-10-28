@@ -452,6 +452,7 @@ Every input has a matching output. Connect only what you need.
 - **clip (in)**: Optional. Re-encodes a prompt you edit in the picker, so the positive/negative conditioning follows the edit. Without it, an edit changes only the text outputs.
 - **extra_1, extra_2**: Any type. The output takes the type of what you connect. Batched values are sliced, anything else follows its frame.
 - **picks (out)**: What was kept, as frame:image (1-based), for example 1:2, 3:1.
+- **labels (out)**: One label per item, in step with images: `#3 · red · 2` by default, or the name you gave the image in the picker. An item with several images has one line per image. It is the last output, so workflows saved before it keep their links.
 
 ### The picker
 
@@ -461,8 +462,8 @@ The picker has three modes, switched at the top or with **G**, **D** and **Z**. 
 
 *Grid: six loop frames of two images each, at tile size M. Three images are picked.*
 
-- **Grid (G)**: Pick fast. Click an image or press Space over it; Ctrl+A picks everything; a frame says how many of its images are picked, and its Pick frame button picks them all. Tile size S, M, L or Fit (F, as big as the picker allows). Double-click an image or click its frame to open it in Detail.
-- **Detail (D)**: One image next to its size and seed, with Pick / Picked (P), Compare (C) and Pick frame at the top of the side panel and three tabs under them: Values, Prompt and Mask. Each value is marked in the prompt in its own colour (the same colour in Values); hover a mark to see which variable set it. Prompt and negative have copy buttons. Only what is wired shows. ←/→ step; the strip under the picture groups a loop's images by frame and jumps to any image. C compares two images with a slider, M paints a mask.
+- **Grid (G)**: Pick fast. Click an image or press Space over it; Ctrl+A picks everything; a frame says how many of its images are picked, and its Pick frame button picks them all. Tile size S, M, L or Fit (F, as big as the picker allows). Double-click an image or click its frame to open it in Detail. Each image's label sits under it; click it to rename.
+- **Detail (D)**: One image next to its size, seed and label (click to rename), with Pick / Picked (P), Compare (C) and Pick frame at the top of the side panel and three tabs under them: Values, Prompt and Mask. Each value is marked in the prompt in its own colour (the same colour in Values); hover a mark to see which variable set it. Prompt and negative have copy buttons. Only what is wired shows. ←/→ step; the strip under the picture groups a loop's images by frame and jumps to any image. C compares two images with a slider, M paints a mask.
 - **Zoom (Z)**: Only the picture, at Fit, 100%, 200% or any level between (− / +, keys 0 1 2). Scroll zooms toward the mouse, drag moves, double-click goes to 100% at that spot. Zoomed in, a mini-map shows where you are (click or drag it to move); the bar fades while the mouse is still. **F** (or the fullscreen button) fills the screen with the picture, with the frame's images and **Keep picked** along the bottom. ←/→ keep the zoom and the spot on the next image. The label says Picked once picked. **C** pins the image and the next one shows beside it, locked to the same zoom and spot.
 
 ![Zoom on the hand in frame #5 at 200%. The mini-map shows where you are and the label says the image is picked. Step with the arrow keys and the next image opens on the same spot.](Images/wp-image-filter-zoom.png)
@@ -487,13 +488,25 @@ With a **Context Loop**, each frame is labelled with its number and the options 
 
 **Send to Loop** writes your picks back to the loop: the picked frames' seeds are locked (when the loop overrides seeds) and every other frame is bypassed, so the next run repeats only what you kept.
 
+### Label each image
+
+Every image has a label, and the `labels` output sends them in step with `images`, one per item. By default a label is the frame number (the loop's number with a Context Loop), the options its sweep pinned, then the image number when the frame has several: `#3 · red · pencil · 2`.
+
+- Rename an image under its tile in **Grid**, or under its title in **Detail**. Clear the name to get the default back.
+- With **Same shape** an item holds a frame's picks together, so its label has one line per image.
+- **Pass all** labels images `#3 · 2` (no picker, so no option names), and **Reuse last picks** keeps the names from the last pause.
+
+![Grid with a label under every image: the frame number, the swept option and the image number, and one image renamed.](Images/wp-image-filter-labels.png)
+
+*Grid with a label under every image: the frame number, the swept option and the image number, and one image renamed.*
+
 ### Refine before it goes on
 
 In **Detail**, the side panel edits the frame's positive and negative prompt and paints a mask for the upscaler. Edits travel with the picks; tiles show ✎ for an edited prompt and ◐ for a painted mask.
 
 - An edited prompt replaces the text output. Wire a **CLIP** into the filter's `clip` input and the conditioning is re-encoded to match; without one the conditioning stays as it was, and a **text only** tag on the Prompt says so.
 - With **Same shape** a frame's picks go on together, so a prompt edit covers the whole frame. With **One per image** it covers just that image.
-- A painted mask goes to the `masks` output, resized to the image. Images you don't paint keep the incoming mask, or an empty one when nothing is wired in.
+- A painted mask goes to the `masks` output, resized to the image. Images you don't paint keep the incoming mask, or an empty one when nothing is wired in. Once painted, the Mask tab previews it: **Over image** tints the masked part, **Mask only** shows it white on black, as the output sends it.
 
 ![Detail on frame 3: Pick, Compare and Pick frame at the top, then the Prompt tab with each value marked in its own colour (hovering one says which variable set it) and the negative. The strip below groups the images by frame.](Images/wp-image-filter-refine.png)
 
