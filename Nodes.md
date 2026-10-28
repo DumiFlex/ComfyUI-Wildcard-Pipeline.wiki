@@ -10,6 +10,7 @@ Every WP node, in the order you would usually wire them. The same text is in the
 - [WP Prompt Assembler](#wp-prompt-assembler)
 - [WP Prompt Cleaner](#wp-prompt-cleaner)
 - [WP Image Filter](#wp-image-filter)
+- [WP Label & Grid](#wp-label--grid)
 - [WP Debug](#wp-debug)
 - [WP Var → Int](#wp-var--int)
 - [WP Var → Float](#wp-var--float)
@@ -538,6 +539,69 @@ In **Detail**, the side panel edits the frame's positive and negative prompt and
 - **Timeout**: Seconds to wait; 0 waits until you answer. After a timeout it keeps all, keeps the first image, or stops the branch.
 
 The **Last run** strip under the settings shows what the last run kept.
+
+---
+
+## WP Label & Grid
+
+Puts labels on images and lays them out in one labelled grid, from a single image up to a whole sweep.
+
+### What it's for
+
+Comparing runs side by side is easier when every image says what it is. **WP Label & Grid** writes a label on each image and, if you like, lays them all out in one grid with a title and row and column headers. It takes one image, a batch, a list, or a Context Loop's frames of batches. Labels are optional.
+
+![A 3 × 3 sweep with the XY plot preset: rows from label part 2, columns from label part 3, the cells keep their #N on a see-through band.](Images/wp-label-grid.png)
+
+*A 3 × 3 sweep with the XY plot preset: rows from label part 2, columns from label part 3, the cells keep their #N on a see-through band.*
+
+### Use it
+
+1. Wire your images into **images**. Labels are optional.
+2. Pick where the label goes in the node's panel.
+3. Run once. The panel says what came in (for example `3 frames × 4 images`) and marks the grid preset that fits it; click **Use it**, or pick another preset.
+
+### Inputs & outputs
+
+- **images**: one image, a batch, a list, or a list of batches. Required.
+- **labels**: optional text, one entry per item and one line per image of its batch; one line covers the whole batch. The Image Filter's **labels** output fits straight in. One typed text with a line per image works too.
+- **images (out)**: the labelled images, in the shape they came in. A batch stays a batch.
+- **grid (out)**: every image in one grid. The node also shows the grid on the canvas, so it can end a branch.
+
+### Label
+
+- **Text**: what each image shows. `{label}` is the incoming label (the default), `{frame}` and `{image}` count from 1 per input item, `{index}` counts across all images, `{count}` is how many there are. `\n` breaks a line. Without a labels input, `#{index}` numbers every image.
+- **Place**: above, below, left or right adds a strip beside the image. **Over image** draws a see-through band over the top or bottom and keeps the size. The last button draws no label.
+- **Font and size**: your system fonts plus any you drop into the extension's `fonts` folder; type to search. An empty size is automatic, a share of the image width, so labels read the same at 512 px and at 4K. A font the machine doesn't have falls back to the default.
+- **Colours**: click a swatch for the colour square and a hex box. The strip or band also has an opacity, and **None** drops it.
+
+### Grid presets
+
+Images can come as one batch, a list, or a list of batches, and each wants a different grid. A preset sets the layout and headers in one click; change anything after.
+
+- **Fit the run**: the default. One batch fills a near-square sheet, up to six single images sit in one row, more fill a sheet, a list of batches gets one row per frame.
+- **Sheet**: every image in turn, filled into a near-square sheet, or the columns you set.
+- **Side by side**: every image in one row, for comparing a few runs.
+- **Frame rows / Frame columns**: one row (or column) per frame of a loop, its batch across. With the Image Filter's labels they are headed #1, #2, ….
+- **XY plot**: rows and columns from the two label parts that vary, each part's values as headers.
+- **No grid**: only label the images.
+
+### The grid
+
+- **Layout**: fit the run, one row or column per frame, fill rows (with a column count, empty = near square), all in one row, all in one column. Label-part headers set the layout themselves.
+- **Rows, Columns**: no headers, typed (one header per line in the box that opens), or a label part. The list shows what each part held on the last run.
+- **Title, Spacing**: the line above the grid; the gap between cells, the edge around the grid, and the cell width (empty keeps image sizes, a number scales every cell to it).
+- **Colours**: the grid's background and the colour of headers and title. **Reset** puts spacing and these back.
+
+### XY plots from labels
+
+A label can hold parts joined by ` · `. The Image Filter writes `#3 · red · pencil`: the frame, then the sweep options in the loop's order, then the image number when a frame has more than one. With **Rows from label part 2** and **Columns from label part 3** (what the XY plot preset picks here), every image lands under its options whatever order it came in, the options become the headers, and the cells keep just `#3`. Two images with the same options (another seed) repeat the row.
+
+### Good to know
+
+- Long labels wrap to the image width; past three lines they end with "…".
+- Images of different sizes are centred in the largest cell.
+- Grids are capped at 16384 px on the longest side. Use the cell width to keep them small.
+- Wire **grid** into a Save Image node to keep it.
 
 ---
 
