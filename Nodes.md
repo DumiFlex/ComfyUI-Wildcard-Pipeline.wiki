@@ -20,6 +20,7 @@ Every WP node, in the order you would usually wire them. The same text is in the
 - [WP Var → Bool](#wp-var--bool)
 - [WP Var → Choice](#wp-var--choice)
 - [WP Note](#wp-note)
+- [WP Bookmark](#wp-bookmark)
 
 ---
 
@@ -976,15 +977,15 @@ Unpin a note to drag it like any node. A Card or Sticky resizes from its corner:
 
 ### The formatting bar
 
-![The WP Note editor with the link panel open: WP Label & Grid found by typing, its section The grid, and a button with the Th Large icon.](Images/wp-note-editor.png)
+![The WP Note editor with the link panel open: WP Label & Grid and its section Set it up, a button with the Th Large icon in green, next to a card with a link in the note's colour and a green one.](Images/wp-note-editor.png)
 
 | Button | Writes |
 |---|---|
 | **B** / *I* / ~~S~~ | `**bold**`, `*italic*`, `~~strikethrough~~` (Ctrl+B, Ctrl+I) |
 | Code | `` `code` ``, for a `$variable` |
 | Lists, quote | `- `, `1. ` or `> ` before each selected line |
-| Link (Ctrl+K) | A **Docs page** (type to find any page, then a section or the whole page) or a **Web address**, as a **Button** with an icon or a **Text link** |
-| Icon | Any PrimeIcons icon, in a colour or the text's own |
+| Link (Ctrl+K) | A **Docs page** (type to find any page, then a section or the whole page) or a **Web address**, as a **Button** with an icon or a **Text link**, in its own **Colour** or the note's. It goes where the cursor is when you press **Insert link**, so you can click in the text after opening the panel |
+| Icon | Any PrimeIcons icon, in a colour or the text's own, inserted where the cursor is |
 | Eye | Preview the note as it will read |
 
 ### Links and icons in the text
@@ -997,6 +998,72 @@ The bar writes these for you; you can also type them. A note can hold any number
 | `[Seeds](docs:seeds-and-loops)` | A link to that docs page |
 | `[The grid](docs:wp-label-grid#s-the-grid)` | A link to one section of it |
 | `[Start here](docs:quick-start){button pi-play}` | The link as a button with an icon (`{button}` for none) |
+| `{button pi-play #22c55e}` / `[Read more](https://example.com){#22c55e}` | A button or a text link in its own colour; without one it takes the note's |
 | `:pi-heart:` / `:pi-heart:{#ef4444}` | An icon, optionally coloured |
 
 Any other kind of link shows as plain text.
+
+### A note that is also a bookmark
+
+Turn on **Also a bookmark** at the bottom of the editor and the note joins the **Bookmarks** dock: pick where it lands on screen, its zoom and a shortcut, the same settings and clash check as a [WP Bookmark](#wp-bookmark). A new one gets the next free shortcut. The dock shows it in the note's colour and icon, and a small bookmark mark on the note (its tooltip names the key) says it is one. A note can't be hidden on the canvas, and muting it turns its shortcut off without fading it.
+
+![A note open in its editor with Also a bookmark on, a note card with its bookmark mark, and the Bookmarks dock listing both next to a WP Bookmark.](Images/wp-note-bookmark.png)
+
+---
+
+## WP Bookmark
+
+Marks a spot on the canvas so you can jump back to it with a shortcut or from the **Bookmarks** dock. It never runs and is left out of the prompt; its settings are saved with the workflow.
+
+![Two WP Bookmarks by a small text-to-image graph: Sampler in its one-line read view, and Prompts open in its editor with an amber warning that Ctrl+S is also Save Workflow.](Images/wp-bookmark.png)
+
+### What it does
+
+It does more than rgthree's bookmark: you pick where on screen it lands (any corner, edge or the centre), jump to a set zoom or keep yours, and record a shortcut that is checked against everything else holding keys. The jump glides there (instantly with reduced motion), opens the subgraph a bookmark sits in, and lands beside the dock rather than under it. **Back** returns to where you were.
+
+### Adding one
+
+- From the node search (`WP Bookmark`), or right-click the empty canvas › **Add WP Bookmark here**.
+- **Bookmark this view** (the dock's edit mode, or a command) adds one at the top-left of the screen with the zoom you're at, so jumping to it brings back this exact view.
+- A new bookmark gets the first free shortcut (Alt+1, Alt+2…) and opens in its editor.
+- A [WP Note](#wp-note) can be a bookmark too: turn on **Also a bookmark** in its editor.
+
+### Read view and editor
+
+A saved bookmark shows one line: its icon, where it lands and its zoom, its shortcut (with a warning mark when something else uses it), **Go** and a pencil. The pencil, or a double-click on the node, opens the editor; **Done** closes it.
+
+| Setting | Notes |
+|---|---|
+| Icon, colour, name | Shown in the dock. The colour also tints the node's title bar. |
+| Go | Jumps now. |
+| Lands at | A 3×3 grid: the corner, edge or centre of the screen the bookmark goes to, 24 px in from the edge (beside the dock while it's open). Top left matches rgthree's bookmark. |
+| Zoom | **Set** jumps to that zoom (0.1–10×; the magnifier takes the zoom you're at). **Keep current** leaves the zoom alone. |
+| Shortcut | Click **Record**, then press the keys. Esc cancels, Backspace clears. The bolt picks a free one. |
+| Show on canvas | Off hides the node: it isn't drawn and can't be clicked or selected. Show it again from the dock's eye. |
+
+Muting or bypassing a bookmark turns it off: its shortcut does nothing and the dock greys it.
+
+### Shortcut clashes
+
+While you set a shortcut the node lists who else uses it:
+
+- **Refused**: keys the browser keeps (Ctrl+T, Ctrl+W, Ctrl+1–9, F5…).
+- **Warning**: a ComfyUI shortcut (including ones you changed in Settings › Keybinding), another extension's shortcut, another bookmark, or an rgthree bookmark in the same workflow.
+- **Note**: a key with no Ctrl or Alt fires whenever the canvas has focus (never while you type).
+
+Extensions that read keys themselves can't be seen in advance. If one of them takes the key first, the bookmark doesn't jump and a toast names the combo once, so you can pick another.
+
+### The Bookmarks dock
+
+![The Bookmarks dock in view mode beside the canvas: Prompts, Sampler (just jumped to), Upscale hidden on the canvas, and Save and share marked OFF because it is muted.](Images/wp-bookmark-dock.png)
+
+The bookmark button in the top bar shows or hides it; it also opens by itself in a workflow with bookmarks (unless you closed it).
+
+- **View**: each row shows its number, icon, name and shortcut (a mark for one hidden on the canvas or in a subgraph, OFF for a muted one). **Click** a row to jump. **Back** returns to where you were before the last jump; **↑ / ↓** step through the bookmarks in dock order.
+- **Edit** (the pencil): drag the grips to reorder, the **eye** shows or hides a bookmark on the canvas, the arrow moves the dock to the other side, and **Bookmark this view** adds one. **Done** goes back to view.
+
+The caret folds the dock. Bookmarks inside a subgraph are listed too; jumping opens the subgraph.
+
+### Commands
+
+**Next bookmark**, **Previous bookmark**, **Back**, **Bookmark this view** and **Show or hide the dock** are in Extensions › Wildcard Pipeline › Bookmarks. They have no keys by default: bind them in Settings › Keybinding.
