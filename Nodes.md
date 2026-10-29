@@ -563,13 +563,16 @@ Comparing runs side by side is easier when every image says what it is. **WP Lab
 ### Inputs & outputs
 
 - **images**: one image, a batch, a list, or a list of batches. Required.
-- **labels**: optional text, one entry per item and one line per image of its batch; one line covers the whole batch. The Image Filter's **labels** output fits straight in. One typed text with a line per image works too.
+- **labels**: optional text, one entry per item and one line per image of its batch; one line covers the whole batch, and a single one-line label covers every image of every item. The Image Filter's **labels** output fits straight in. One typed text with a line per image works too.
+- **label_text**: optional text from another node for what each image shows; the tokens still work. A list gives one text per item, the last one covering any item past it.
+- **title**: optional text from another node for the grid title. Once wired, the panel's Title shows that it comes from the wire.
+- **row_headers, column_headers**: optional text from another node, one header per line (a list gives one per entry). Wiring one sets that side to typed headers and replaces its dropdown on the panel.
 - **images (out)**: the labelled images, in the shape they came in. A batch stays a batch.
 - **grid (out)**: every image in one grid. The node also shows the grid on the canvas, so it can end a branch.
 
 ### Label
 
-- **Text**: what each image shows. `{label}` is the incoming label (the default), `{frame}` and `{image}` count from 1 per input item, `{index}` counts across all images, `{count}` is how many there are. `\n` breaks a line. Without a labels input, `#{index}` numbers every image.
+- **Text**: what each image shows. `{label}` is the incoming label (the default), `{frame}` and `{image}` count from 1 per input item, `{index}` counts across all images, `{count}` is how many there are. `\n` breaks a line. Hover a token above the box for what it gives. Without a labels input, `#{index}` numbers every image.
 - **Place**: above, below, left or right adds a strip beside the image. **Over image** draws a see-through band over the top or bottom and keeps the size. The last button draws no label.
 - **Font and size**: your system fonts plus any you drop into the extension's `fonts` folder; type to search. An empty size is automatic, a share of the image width, so labels read the same at 512 px and at 4K. A font the machine doesn't have falls back to the default.
 - **Colours**: click a swatch for the colour square and a hex box. The strip or band also has an opacity, and **None** drops it.
