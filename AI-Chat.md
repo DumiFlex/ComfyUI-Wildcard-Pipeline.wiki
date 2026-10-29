@@ -115,6 +115,14 @@ A thanks or a 👍 gets an emoji reaction straight away, without asking the mode
 
 **Memory.** The chat keeps every search, read, test run and card, and is told what you did with each card and what changed in your library, so "use the second one" or "undo that" works. Each request starts with exactly what the last one sent, so the server can reuse what it already read: follow-ups are faster and, on a paid provider, cheaper. In a long chat, old tool results shrink and the oldest turns may be left out. The summary is written by your own model and kept with the chat. "~" on the context bar means an estimate, and "about" means a cloud model's usual size.
 
+## About my library
+
+![Settings › AI assistant › About my library: a three-line note drafted by Suggest, with its character count and the Suggest, Put back and Save buttons.](Images/ai-library-note.png)
+
+**Settings › AI assistant › About my library** holds a short note, up to 600 characters, that the assistant reads before every request: the chat, every Draft with AI panel and the Pack builder. Use it for what it can't guess from one request, such as "My wildcards use booru tags, all lowercase", "Variables are snake_case, like $hair_colour" or "I write for Illustrious. Never add artist names." Short, concrete lines work best, above all on small local models. The app's own rules come first, so a note can't turn off a safety check or a permission, and a note that asks for a minor or non-consent in a sexual context isn't saved.
+
+**Suggest** asks your model for a first draft from your library summary (names, variables, tags, how you write options) and puts it in the box. Nothing is saved until you press **Save**, so edit it first; **Put back** returns to the saved note. A chat keeps the note it started with, so its prompt never changes under it (and a local server keeps reusing what it already read); start a new chat to use a new note.
+
 **Other languages.** Write in any language your model knows. The chat's own checks (question or change, how many options, did the cards get the negatives, fallback or rules you asked for) read English, so a message that isn't English is first read into English by one short call to your model, for those checks only. The model still answers your own words, and an English message costs no extra call. **Settings › AI assistant › Chat › Language you write in** is **Automatic** by default; **English** never makes the call, **Another language** always does.
 
 **Questions.** Number keys pick in the focused question, and some questions take several answers. It asks at most twice per message, then decides and says what it assumed.
