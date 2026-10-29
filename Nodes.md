@@ -101,7 +101,7 @@ Set the **count** to 8, press Generate once, and you get eight prompts (and eigh
 
 - **seed**: The loop's own seed. Only used when Override Context seed is on.
 - **count**: How many frames one Generate makes (1–999). 1 switches looping off without unwiring the node.
-- **values (in)**: Optional text from another node: one frame per line (or per list entry), each writing its line to `$iteration_value`. The values set the frame count and count follows the last run; with a sweep on, every value runs every combination.
+- **values (in)**: Optional text from another node: one frame per line (or per list entry), each writing its line to `$iteration_value`. The values set the frame count and count follows the last run; with a sweep on, every value runs every combination. Its dot sits beside the iteration variable (beside the values note once wired) and shows when you hover it.
 - **Strategy**: hash, sequential or stride: how the frame seeds are worked out when Override Context seed is on. See Seeds & loops.
 - **Per-iteration seeds**: The seed each frame will use. Lock single frames, Lock all, Copy / Paste, or Prev to keep the seed a frame used last run. Locks need Override Context seed on.
 - **Sweep combinations**: Run every combination of the options you pick instead of random rolls. See below.
@@ -277,7 +277,7 @@ Check once what the node reads for your checkpoint, then pin the variant or add 
 
 - **upstream (in)**: An existing Context to extend. Only nodes after Model Info see its variables, so it usually goes first.
 - **model (in)**: The MODEL from your checkpoint loader. Gives the family, and the node follows the wire back to the loader for the file name, stepping over LoRA loaders and other model patches.
-- **family, variant, name (in)**: Optional text from another node, such as a switch that names the model you're testing. A wired value beats the pin and detection (an empty one is ignored); a wired name goes through the variant rules like the loader's. The row shows wired, and its value after a run.
+- **family, variant, name (in)**: Optional text from another node, such as a switch that names the model you're testing. A wired value beats the pin and detection (an empty one is ignored); a wired name goes through the variant rules like the loader's. The row shows wired, and its value after a run. Each input's dot sits beside its row, like a built-in widget's, and shows when you hover the row or wire it.
 - **Detected**: The three values and where each comes from. Variant and name update as soon as you change the loader's checkpoint; the family shows after the first run.
 - **Globe**: Whether the variable can print. All three start hidden: rules and constraints read them, but the Assembler leaves them out. Click the globe to print one.
 - **Pin**: Use your own value for a row instead of the detected one: a file name when no model is wired, or a variant to try your Pony rules without switching checkpoint. Click it again to go back to detection.
@@ -382,7 +382,7 @@ Wire a prompt, usually from a **WP Prompt Assembler**, into the Cleaner. It tidi
 - **prompt (in)**: The text to clean, usually from a WP Prompt Assembler. Any text works.
 - **cleaner widget**: Pick a mode and a preset, switch single rules on or off, and edit the blocklist. After a run it shows how many fixes each rule made.
 - **negative (in)**: Optional. A negative to clean too: type it or wire in the Assembler's negative. Left empty, the negative output is empty.
-- **blocklist (in)**: Optional text from another node, such as one shared word list feeding several cleaners. Its entries join the panel's blocklist (comma- or newline-separated in list mode, one per line in regex mode) and turn the blocklist on; the Blocklist button reads + input.
+- **blocklist (in)**: Optional text from another node, such as one shared word list feeding several cleaners. Its entries join the panel's blocklist (comma- or newline-separated in list mode, one per line in regex mode) and turn the blocklist on; the Blocklist button reads + input. Its dot sits beside that button and shows when you hover it or wire it.
 - **prompt (out)**: The cleaned prompt, for CLIP Text Encode.
 - **negative (out)**: The cleaned negative, using the negative column's rules. Wire it into your negative CLIP Text Encode.
 
@@ -569,7 +569,7 @@ Comparing runs side by side is easier when every image says what it is. **WP Lab
 - **labels**: optional text, one entry per item and one line per image of its batch; one line covers the whole batch, and a single one-line label covers every image of every item. The Image Filter's **labels** output fits straight in. One typed text with a line per image works too.
 - **label_text**: optional text from another node for what each image shows; the tokens still work. A list gives one text per item, the last one covering any item past it.
 - **title**: optional text from another node for the grid title. Once wired, the panel's Title shows that it comes from the wire.
-- **row_headers, column_headers**: optional text from another node, one header per line (a list gives one per entry). Wiring one sets that side to typed headers and replaces its dropdown on the panel.
+- **row_headers, column_headers**: optional text from another node, one header per line (a list gives one per entry). Wiring one sets that side to typed headers and replaces its dropdown on the panel. Like a built-in widget's, each text input's dot sits beside the field it feeds (Text, Rows, Columns, Title) and shows when you hover that field or wire it.
 - **images (out)**: the labelled images, in the shape they came in. A batch stays a batch.
 - **grid (out)**: every image in one grid. The node also shows the grid on the canvas, so it can end a branch.
 
