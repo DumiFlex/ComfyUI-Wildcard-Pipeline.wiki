@@ -101,6 +101,7 @@ Set the **count** to 8, press Generate once, and you get eight prompts (and eigh
 
 - **seed**: The loop's own seed. Only used when Override Context seed is on.
 - **count**: How many frames one Generate makes (1–999). 1 switches looping off without unwiring the node.
+- **values (in)**: Optional text from another node: one frame per line (or per list entry), each writing its line to `$iteration_value`. The values set the frame count and count follows the last run; with a sweep on, every value runs every combination.
 - **Strategy**: hash, sequential or stride: how the frame seeds are worked out when Override Context seed is on. See Seeds & loops.
 - **Per-iteration seeds**: The seed each frame will use. Lock single frames, Lock all, Copy / Paste, or Prev to keep the seed a frame used last run. Locks need Override Context seed on.
 - **Sweep combinations**: Run every combination of the options you pick instead of random rolls. See below.
@@ -276,6 +277,7 @@ Check once what the node reads for your checkpoint, then pin the variant or add 
 
 - **upstream (in)**: An existing Context to extend. Only nodes after Model Info see its variables, so it usually goes first.
 - **model (in)**: The MODEL from your checkpoint loader. Gives the family, and the node follows the wire back to the loader for the file name, stepping over LoRA loaders and other model patches.
+- **family, variant, name (in)**: Optional text from another node, such as a switch that names the model you're testing. A wired value beats the pin and detection (an empty one is ignored); a wired name goes through the variant rules like the loader's. The row shows wired, and its value after a run.
 - **Detected**: The three values and where each comes from. Variant and name update as soon as you change the loader's checkpoint; the family shows after the first run.
 - **Globe**: Whether the variable can print. All three start hidden: rules and constraints read them, but the Assembler leaves them out. Click the globe to print one.
 - **Pin**: Use your own value for a row instead of the detected one: a file name when no model is wired, or a variant to try your Pony rules without switching checkpoint. Click it again to go back to detection.
@@ -380,6 +382,7 @@ Wire a prompt, usually from a **WP Prompt Assembler**, into the Cleaner. It tidi
 - **prompt (in)**: The text to clean, usually from a WP Prompt Assembler. Any text works.
 - **cleaner widget**: Pick a mode and a preset, switch single rules on or off, and edit the blocklist. After a run it shows how many fixes each rule made.
 - **negative (in)**: Optional. A negative to clean too: type it or wire in the Assembler's negative. Left empty, the negative output is empty.
+- **blocklist (in)**: Optional text from another node, such as one shared word list feeding several cleaners. Its entries join the panel's blocklist (comma- or newline-separated in list mode, one per line in regex mode) and turn the blocklist on; the Blocklist button reads + input.
 - **prompt (out)**: The cleaned prompt, for CLIP Text Encode.
 - **negative (out)**: The cleaned negative, using the negative column's rules. Wire it into your negative CLIP Text Encode.
 
