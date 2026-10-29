@@ -31,6 +31,7 @@ on the Context's output. Its Variables tab shows every value and who set it, and
 - **A row says drift (library updated on a bundle)**: You changed the library entry after adding it. Right-click → Refresh from library (Reset to library snapshot on a bundle) to take the change.
 - **A pack won't install and asks for an update**: It uses a feature from a newer version. Update Wildcard Pipeline and try again.
 - **A constraint shows a missing wildcard**: Open it and use Reattach to point it at a wildcard you have, or Download from community.
+- **Undo a change to the library**: Settings › Library & data › Backups lists every backup; Restore puts one back the next time ComfyUI starts, after backing up the current library. Backups to keep keeps the newest ones, the ones you make yourself too. Pin a backup (the bookmark button) to keep it for good: pinned ones are never deleted for you and don't count toward the limit. A row marked Removed at next backup goes the next time a backup is made. Type a short note next to Back up now to tell your own backups apart.
 
 ### Still stuck?
 
