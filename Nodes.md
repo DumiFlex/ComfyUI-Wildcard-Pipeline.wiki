@@ -7,6 +7,7 @@ Every WP node, in the order you would usually wire them. The same text is in the
 - [WP Seed List](#wp-seed-list)
 - [WP Context Injector](#wp-context-injector)
 - [WP Model Info](#wp-model-info)
+- [WP Toggles](#wp-toggles)
 - [WP Prompt Assembler](#wp-prompt-assembler)
 - [WP Prompt Cleaner](#wp-prompt-cleaner)
 - [WP Image Filter](#wp-image-filter)
@@ -302,6 +303,52 @@ Constraints react to a wildcard's pick, not to a variable, so the model reaches 
 
 > [!TIP]
 > Model Info lives in the workflow, not your library, so packs that branch on `$model_variant` work on any version that has the node.
+
+---
+
+## WP Toggles
+
+*Several on/off switches in one node. Each writes a true/false $variable for rules and can have a BOOLEAN output.*
+
+### What it's for
+
+**WP Toggles** replaces a stack of Boolean nodes. Each toggle writes `$its_variable` as `true` or `false`, so a derivation can branch on it without a Context Injector, and can show a BOOLEAN output at the right of its row for a switch node.
+
+![Three toggles and a Scene label. Use its own clothes needs LoRA character; Anime look has no output, only its variable.](Images/wp-toggles.png)
+
+*Three toggles and a Scene label. Use its own clothes needs LoRA character; Anime look has no output, only its variable.*
+
+### When to use it
+
+**Good for:** Switches you flip by hand: use a LoRA, add a detailer, day or night. Paths a rule picks between: `$use_lora_character` in a derivation.
+
+**Better with something else:** A switch a random pick should flip: a wildcard and WP Var → Bool.
+
+### Controls
+
+- **upstream (in)**: Optional Context to extend. Only nodes after this one see the toggle variables.
+- **Any on / Pick one**: Any on: every toggle is on or off by itself. Pick one: exactly one is on, like radio buttons.
+- **writes (Pick one)**: Optional variable that also gets the picked toggle's name, so one rule can branch on it.
+- **Pencil**: Opens the toggle's edit panel: name, variable, style, needs, group and its output.
+- **Add toggle / Add label**: A new toggle, or a label that groups the toggles under it. Click a label's arrow to fold it.
+- **context (out)**: The Context with every toggle variable added, all internal.
+- **toggle outputs**: One BOOLEAN per toggle that has an output, at the right of its row. Up to 16.
+
+### Editing a toggle
+
+- **Name**: Shown on the row and on its output.
+- **Variable**: Gets true or false. It follows the name until you change it. Always internal, so it never prints in the prompt.
+- **Style**: Switch, Check, Buttons (two words of your own, like Day / Night) or Chip (a small chip with the name).
+- **Needs**: Another toggle this one needs. While that one is off, this one is off too; it keeps your choice for when it comes back on.
+- **Group**: Which label it sits under.
+- **BOOLEAN output**: Show an output for switch nodes. Off for a toggle only rules read.
+
+> [!TIP]
+> Drag the grip to reorder. A label moves with its toggles. Moving a row never re-points a wire: each output stays with its toggle.
+
+### Merge the Boolean nodes you have
+
+Select Boolean nodes, right-click one and pick **Merge into WP Toggles**. Each becomes a toggle named after its title, keeps its value, and its wires move to the matching output. A node can merge when its only output is BOOLEAN, nothing is wired into it and it has one on/off value, so ComfyUI's Boolean and most pack toggles work. Ctrl+Z undoes the merge.
 
 ---
 
