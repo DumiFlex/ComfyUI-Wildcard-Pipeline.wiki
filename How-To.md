@@ -2,10 +2,36 @@
 
 Short recipes for the things people ask most.
 
+- [Start from an example](#start-from-an-example)
 - [Make variations in one click](#make-variations-in-one-click)
 - [Make two picks agree](#make-two-picks-agree)
 - [Keep something the same](#keep-something-the-same)
 - [Share a pack or workflow](#share-a-pack-or-workflow)
+
+---
+
+## Start from an example
+
+*Three ready-made workflows that run on an empty library, with notes that walk you through each step.*
+
+### Open one
+
+In ComfyUI, open **Workflow › Browse Templates** and pick **Wildcard Pipeline** in the list of node packs. Each example is a complete workflow: choose your checkpoint in **Load Checkpoint** and press **Run**.
+
+- **1 - One image**: the core chain (two WP Contexts, the Assembler and the Cleaner) with WP Debug. WP Toggles is the switchboard: a LoRA switch bypasses its loader and swaps the trigger words from the Context Injector into the prompt, and another switches the group that reads the image size, sampler and CFG from the loaded model (a Mode Relay passes it on to a Node Group).
+- **2 - Batches and grids**: a WP Context Loop sweeps every outfit against every time of day, a second Assembler writes the labels and WP Label & Grid lays the images out as an XY plot. WP Toggles in Pick one mode chooses Quick or Full: its value sets the steps through WP Var → Int, and WP Var → Bool picks a smaller image for Quick.
+- **3 - Pick and refine**: four drafts, a pause at WP Image Filter to pick the keepers, then an upscale and a second pass on the picks only.
+
+A **Start here** note lists the steps and links to the docs, the Discord and the Community. Notes on the canvas explain each step, with links to the docs and to outside guides and checkpoints. The notes that open a step are also bookmarks that frame their whole group: the **Bookmarks** dock lists them, and Alt+1, Alt+2… jump between them.
+
+### The lists come with the workflow
+
+Every list, rule and bundle in an example is stored on its WP Context, so nothing has to be in your library. Bundle headers show a grey **EXAMPLE** chip instead of the red **MISSING** badge: nothing is wrong, the bundle just lives only in this workflow.
+
+To keep one, right-click its header and choose **Push to library…** with **Restore missing references** ticked. It saves the bundle, its sub-bundles and every row in one step, and the chip goes away. See [Modules › Bundles](Modules#bundles).
+
+> [!TIP]
+> The **Shared lists** sub-bundle is switched off on purpose. Other lists read its colours through `@{…}` references, so it never adds words of its own.
 
 ---
 

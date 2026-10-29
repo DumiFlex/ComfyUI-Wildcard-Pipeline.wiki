@@ -404,6 +404,10 @@ Inserting a bundle twice gives two independent sets of rows, still linked to the
 
 **Extract to library** in the bundle editor makes the modules into new stand-alone library modules (a copy you can change freely), points the references between them at the new copies, and leaves the per-use settings behind.
 
+### Bundles from an example workflow
+
+The example workflows (**Workflow › Browse Templates › Wildcard Pipeline**) keep their bundles on the canvas, so they run on an empty library. Their headers show a grey **EXAMPLE** chip instead of **MISSING**; sub-bundles and rows inside show nothing. Right-click the header and choose **Push to library…** with **Restore missing references** to keep the bundle, its sub-bundles and its rows; the chip goes away. Delete it from the library later and it reads as MISSING like any other. See [How to › Start from an example](How-To#start-from-an-example).
+
 ### Switch a bundle off
 
 Each bundle has an enable toggle. Turning it off silences all its modules without touching their own settings; turn it back on and everything is as it was. Handy for testing.
