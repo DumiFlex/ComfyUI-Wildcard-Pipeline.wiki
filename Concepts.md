@@ -13,6 +13,7 @@ How the pieces connect: the syntax, seeds and loops, constraints, negatives and 
 - [Conflicts & warnings](#conflicts--warnings)
 - [Warning & conflict types](#warning--conflict-types)
 - [Test Runner](#test-runner)
+- [Library health](#library-health)
 - [Glossary](#glossary)
 
 ---
@@ -586,6 +587,68 @@ On the **Compare** tab of a saved scenario, **Save as baseline** keeps this run'
 
 > [!TIP]
 > Compare needs the same seeds on both sides. A Range scenario always has them; for a Random one, **Run the baseline's seeds** reruns exactly the seeds the baseline used.
+
+---
+
+## Library health
+
+*One page that checks your whole library: what is broken, what looks like a mistake, and what is clutter.*
+
+### What it's for
+
+After a few months of imports, AI packs and deletes, a library collects references to wildcards that are gone, constraint rules for options that were renamed, near-duplicates and items nothing uses. The canvas warnings only look at one chain. **Library health**, in the manager sidebar under Library, looks at everything at once. The sidebar entry shows a red count when there are problems and an amber one when there are only warnings, and the Dashboard shows the same counts with the first problem. The page checks again on its own a moment after you change the library; **Check again** runs it now.
+
+![Library health: the three counts at the top, the filter and search, and one fold-out list per check, each row with Open and Ignore.](Images/library-health.png)
+
+*Library health: the three counts at the top, the filter and search, and one fold-out list per check, each row with Open and Ignore.*
+
+### Problems: print wrong or nothing
+
+- **Points at a wildcard that's gone**: A `@{reference}` in an option, combine, fixed value, derivation, saved template or bundle copy names a wildcard no longer in the library. It prints nothing where it sits.
+- **Constraint lost its wildcard**: Its source or target wildcard was deleted, so it never applies.
+- **Constraint rule for an option or tag that's gone**: A matrix tag or an exception value the wildcard no longer has. That rule never matches.
+- **Bundle holds a bundle that's gone**: A nested bundle was deleted, so inserting the outer one skips it.
+- **Empty bundle**: Inserting it adds nothing.
+- **Wildcard can't pick anything**: No options, only the empty option, or every option at weight 0 with no fallback.
+- **Reads a variable nothing sets**: A `$variable` no library item, WP Model Info, WP Context Loop or the open canvas sets. Unless a WP Context Injector sets it, it prints as empty.
+
+### Warnings: probably a mistake
+
+- **No name**: Hard to find in pickers and references.
+- **Same name twice**: Two items of one kind with one name. The row links to both.
+- **Wildcards with the same options**: Often a pack imported twice.
+- **Same option listed twice**: It rolls twice as often. Raise one option's weight instead.
+- **Options that never roll**: Weight 0 and not the fallback.
+- **Two wildcards write the same variable**: On one chain the later one wins, which is fine when they are alternatives.
+- **Bundle copies of deleted items**: The bundle still runs its copies, but they no longer follow the library. Open the bundle to relink them.
+
+### Tidy up: clutter
+
+- **Not used by any bundle, template or reference**: Nothing in the library uses it, and it is not on the open canvas. **Delete all** removes every one shown, after one confirm.
+- **Sets a variable nothing in the library reads**: A combine, derivation or fixed value whose variable no saved template, combine, derivation or open Assembler prints.
+- **Bundle holds an older copy**: The library item changed since the bundle was saved.
+- **Tag used only once**: With a hint when it looks like a typo of another tag (outfit / outfits).
+- **Empty category**: Nothing is filed under it. Delete removes the category only.
+- **Newer version on Community**: The author published a newer version of a pack you installed. **Update** opens the same dialog as the list pages.
+- **Installed from a newer format**: It came from a newer Wildcard Pipeline, so settings this version doesn't know were left out. Update the extension and reinstall it.
+
+### Open your canvas first
+
+A WP Context keeps its own copy of what you insert, so the library can't tell what sits on a canvas. When a ComfyUI tab is open, the page asks it which library items it holds, which variables its Injectors, Loops and Model Info set, and which `$variables` its Assemblers read, and counts those as used. Ids and names only, never values.
+
+> [!TIP]
+> With no canvas open, the page says so: items you only use on a canvas show under **Not used**. Open your workflow in another tab and press **Check again**, or Ignore them.
+
+### Fix, ignore, filter
+
+- **Open**: Opens the item's editor (a tag opens the items carrying it). Rows about two items, like duplicates, link to each one.
+- **Delete**: Only on rows where it is safe: unused items and empty categories. Copies on a canvas keep working, and a backup from Settings › Library & data can bring an item back.
+- **Ignore**: Hides the row for good and leaves it out of the counts. **Show ignored** brings ignored rows back so you can Unignore them. If the same item turns up for a different reason, it shows again.
+- **Filter and search**: All, Problems, Warnings or Tidy up, and a search over item names, details and values.
+
+### Variety check
+
+Under the findings, every bundle has **Check variety**. It runs the bundle 200 times with random seeds through the real engine and shows how many of the results were different, which variables never changed although their wildcard has more options, which options never came up, and the run's warnings. **Open in Test Runner** takes the same bundle to the [Test Runner](#test-runner) for a closer look.
 
 ---
 
