@@ -19,6 +19,7 @@ Every WP node, in the order you would usually wire them. The same text is in the
 - [WP Var → Float](#wp-var--float)
 - [WP Var → Bool](#wp-var--bool)
 - [WP Var → Choice](#wp-var--choice)
+- [WP Note](#wp-note)
 
 ---
 
@@ -939,3 +940,63 @@ After a run the picker shows what it sent and how it found it. When it used the 
 
 > [!TIP]
 > Wired into a switch or another node without a list, the text passes through unchecked and the picker says so.
+
+---
+
+## WP Note
+
+A note that explains a workflow on the canvas: a numbered step, a warning or tip with an icon, or a small label, with links into the built-in docs. It never runs and is left out of the prompt; its text is saved with the workflow.
+
+![Four WP Notes: a Step 1 card with two docs buttons, an amber warning card with a triangle icon, a green tip sticky, and a purple label pill with its hover card open.](Images/wp-note.png)
+
+### What it does
+
+It looks like a panel, not a node: no title bar, no frame and no sockets, in the classic renderer and in Nodes 2.0, and its selection outline hugs the panel. Add it from the node search (`WP Note`); a new note opens in its editor and starts pinned.
+
+### Looks
+
+| Look | Shows |
+|---|---|
+| **Card** | A panel with a coloured edge on the left: the title and the text. |
+| **Sticky** | The same panel, tinted with the colour. |
+| **Label** | A small pill with the title only, sized to it. Hover it to see its text and links in a card; move onto the card to click them. Marks on the pill show that it has text (lines) or a link (chain). |
+
+### Moving, sizing and editing
+
+Unpin a note to drag it like any node. A Card or Sticky resizes from its corner: the width is yours and the height follows the text. A Label sizes itself to its title. Double-click a note, press its pencil, or press **Edit** on a label's hover card to open the editor; **Done** goes back to reading. Keys you type in the editor stay there: Delete, Ctrl+Z and ComfyUI's other shortcuts don't reach the canvas.
+
+| Setting | Notes |
+|---|---|
+| Tone | **Step** (a numbered circle), **Icon** (pick any icon) or **Plain** (no badge). |
+| Colour | Presets that follow the theme (Accent, Tip, Info, Warning, Danger, Teal, Violet, Neutral), or any colour from the picker. |
+| Look | Card, Sticky or Label. |
+| Pinned | ComfyUI's own pin: a pinned note can't be moved or resized by accident. |
+| Title | Bold at the top, or on a Label's pill. |
+| Text | Markdown, with a formatting bar over it. |
+
+### The formatting bar
+
+![The WP Note editor with the link panel open: WP Label & Grid found by typing, its section The grid, and a button with the Th Large icon.](Images/wp-note-editor.png)
+
+| Button | Writes |
+|---|---|
+| **B** / *I* / ~~S~~ | `**bold**`, `*italic*`, `~~strikethrough~~` (Ctrl+B, Ctrl+I) |
+| Code | `` `code` ``, for a `$variable` |
+| Lists, quote | `- `, `1. ` or `> ` before each selected line |
+| Link (Ctrl+K) | A **Docs page** (type to find any page, then a section or the whole page) or a **Web address**, as a **Button** with an icon or a **Text link** |
+| Icon | Any PrimeIcons icon, in a colour or the text's own |
+| Eye | Preview the note as it will read |
+
+### Links and icons in the text
+
+The bar writes these for you; you can also type them. A note can hold any number of links, anywhere in the text.
+
+| Write | Shows |
+|---|---|
+| `[Read more](https://example.com)` | A link that opens in a new tab |
+| `[Seeds](docs:seeds-and-loops)` | A link to that docs page |
+| `[The grid](docs:wp-label-grid#s-the-grid)` | A link to one section of it |
+| `[Start here](docs:quick-start){button pi-play}` | The link as a button with an icon (`{button}` for none) |
+| `:pi-heart:` / `:pi-heart:{#ef4444}` | An icon, optionally coloured |
+
+Any other kind of link shows as plain text.
