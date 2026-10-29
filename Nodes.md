@@ -8,6 +8,8 @@ Every WP node, in the order you would usually wire them. The same text is in the
 - [WP Context Injector](#wp-context-injector)
 - [WP Model Info](#wp-model-info)
 - [WP Toggles](#wp-toggles)
+- [WP Node Group](#wp-node-group)
+- [WP Mode Relay](#wp-mode-relay)
 - [WP Prompt Assembler](#wp-prompt-assembler)
 - [WP Prompt Cleaner](#wp-prompt-cleaner)
 - [WP Image Filter](#wp-image-filter)
@@ -308,47 +310,119 @@ Constraints react to a wildcard's pick, not to a variable, so the model reaches 
 
 ## WP Toggles
 
-*Several on/off switches in one node. Each writes a true/false $variable for rules and can have a BOOLEAN output.*
+*Several on/off switches in one node. Each writes a true/false $variable for rules, can have a BOOLEAN output, and can mute or bypass other nodes.*
 
 ### What it's for
 
-**WP Toggles** replaces a stack of Boolean nodes. Each toggle writes `$its_variable` as `true` or `false`, so a derivation can branch on it without a Context Injector, and can show a BOOLEAN output at the right of its row for a switch node.
+**WP Toggles** replaces a stack of Boolean nodes. Each toggle writes `$its_variable` as `true` or `false`, so a derivation can branch on it without a Context Injector, can show a BOOLEAN output at the right of its row for a switch node, and can mute or bypass the nodes wired into the dot in front of its row.
 
-![Three toggles and a Scene label. Use its own clothes needs LoRA character; Anime look has no output, only its variable.](Images/wp-toggles.png)
+![LoRA character is off, so the LoRA wired into its dot is bypassed and Use its own clothes (which needs it) is off too.](Images/wp-toggles.png)
 
-*Three toggles and a Scene label. Use its own clothes needs LoRA character; Anime look has no output, only its variable.*
+*LoRA character is off, so the LoRA wired into its dot is bypassed and Use its own clothes (which needs it) is off too.*
 
 ### When to use it
 
-**Good for:** Switches you flip by hand: use a LoRA, add a detailer, day or night. Paths a rule picks between: `$use_lora_character` in a derivation.
+**Good for:** Switches you flip by hand: use a LoRA, add a detailer, day or night. Paths a rule picks between: `$use_lora_character` in a derivation. One place to mute or bypass branches of a workflow.
 
 **Better with something else:** A switch a random pick should flip: a wildcard and WP Var → Bool.
 
 ### Controls
 
-- **upstream (in)**: Optional Context to extend. Only nodes after this one see the toggle variables.
+- **upstream (in)**: Optional Context to extend. Only nodes after this one see the toggle variables. It can also set toggles (see below).
+- **Pencil (top)**: Opens the edit view: the mode, the grips to reorder, a pencil per row, Add toggle and Add label. **Done** goes back to the clean view, which shows only the switches.
 - **Any on / Pick one**: Any on: every toggle is on or off by itself. Pick one: exactly one is on, like radio buttons.
-- **writes (Pick one)**: Optional variable that also gets the picked toggle's name, so one rule can branch on it.
-- **Pencil**: Opens the toggle's edit panel: name, variable, style, needs, group and its output.
-- **Add toggle / Add label**: A new toggle, or a label that groups the toggles under it. Click a label's arrow to fold it.
+- **writes (Pick one)**: Optional variable that also gets the picked toggle's value (or its name), so one rule can branch on it.
+- **Pencil (row)**: Opens the toggle's edit panel.
+- **control dots (in)**: A toggle that mutes or bypasses has a dot at the left of its row: wire the nodes it drives into it.
 - **context (out)**: The Context with every toggle variable added, all internal.
 - **toggle outputs**: One BOOLEAN per toggle that has an output, at the right of its row. Up to 16.
 
 ### Editing a toggle
 
 - **Name**: Shown on the row and on its output.
-- **Variable**: Gets true or false. It follows the name until you change it. Always internal, so it never prints in the prompt.
+- **Variable**: Gets true or false. It follows the name until you change it. Always internal, so it never prints in the prompt. **Show** puts it under the name in the clean view.
+- **Value (Pick one)**: What the picked variable gets when this toggle is picked, instead of its name. It can read `$variables` from upstream.
 - **Style**: Switch, Check, Buttons (two words of your own, like Day / Night) or Chip (a small chip with the name).
 - **Needs**: Another toggle this one needs. While that one is off, this one is off too; it keeps your choice for when it comes back on.
+- **When off**: Nothing, Mute or Bypass: what happens to the nodes wired into the row's dot (and the canvas groups you pick) while the toggle is off. On, they run.
+- **Invert**: Mute or bypass while the toggle is ON instead, for a node used only as a switchboard.
+- **Canvas groups**: Groups on the canvas whose nodes When off also covers, by title. No wires needed.
+- **Upstream can set it**: When the upstream Context holds this toggle's variable as a yes/no word (`true`, `yes`, `on`, `1`, `false`, `no`, `off`, `0`), that value sets the switch for the run.
 - **Group**: Which label it sits under.
 - **BOOLEAN output**: Show an output for switch nodes. Off for a toggle only rules read.
 
 > [!TIP]
 > Drag the grip to reorder. A label moves with its toggles. Moving a row never re-points a wire: each output stays with its toggle.
 
+### Mute or bypass nodes
+
+Set a toggle's **When off** to **Mute** or **Bypass** and its row gets a dot on the left. Wire any node's output into it, or a **WP Node Group** to drive several. Turning the toggle off mutes or bypasses them; turning it on lets them run. Needs and Pick one count: a toggle that is off because of them drives its nodes off too. Once something is wired, an icon next to the name shows it: coloured while it is muting or bypassing, dim while not; hover it for the nodes.
+
+![Detailer is off, so the two nodes in its WP Node Group are muted.](Images/wp-node-group.png)
+
+*Detailer is off, so the two nodes in its WP Node Group are muted.*
+
+> [!TIP]
+> This happens on the canvas, the moment the toggle flips, so the saved workflow keeps the modes. The wires to the dots never reach the run. An upstream value that sets a toggle changes its variable and output, not the modes.
+
+### Pick one
+
+One toggle is on. Which one, first match wins: the toggle the upstream picked variable names (with **Upstream can pick**), then the first toggle upstream set to a yes word, then the first one you switched on. The picked variable gets the toggle's **Value**, or its name; it is internal unless **Show in prompt** is on.
+
 ### Merge the Boolean nodes you have
 
 Select Boolean nodes, right-click one and pick **Merge into WP Toggles**. Each becomes a toggle named after its title, keeps its value, and its wires move to the matching output. A node can merge when its only output is BOOLEAN, nothing is wired into it and it has one on/off value, so ComfyUI's Boolean and most pack toggles work. Ctrl+Z undoes the merge.
+
+---
+
+## WP Node Group
+
+*Gather nodes so one WP Toggles switch mutes or bypasses them all.*
+
+### What it's for
+
+**WP Node Group** collects nodes for a WP Toggles control. Wire the nodes in on the left and its output into a toggle's dot: when the toggle is off, every node in the group is muted or bypassed. Groups can go into groups. It never runs and is left out of the prompt.
+
+### When to use it
+
+**Good for:** One switch for a whole branch: a detailer, an upscale pass, a LoRA stack. Muting or bypassing by hand from one place.
+
+**Better with something else:** Nodes that already sit in one canvas group: pick the group in the toggle instead.
+
+### Controls
+
+- **node dots (in)**: Wire any node's output in. A new free dot appears as you wire; a freed one goes. Each shows its node's title.
+- **nodes (out)**: Wire it into a WP Toggles control dot: that toggle then mutes or bypasses every node here.
+- **Run / Mute / Bypass**: Set every node in the group at once.
+- **Mode chip**: Each row's chip shows its node's mode. Click it to go Runs → Muted → Bypassed.
+
+> [!TIP]
+> Muting or bypassing the group node itself does the same to its nodes, and setting it back lets them run.
+
+---
+
+## WP Mode Relay
+
+*When the nodes it watches get muted or bypassed, mute, bypass or run a WP Node Group.*
+
+### What it's for
+
+**WP Mode Relay** chains mutes and bypasses. It watches the nodes wired into it and, when what they do changes, sets the nodes of the WP Node Group its output goes into. So muting a sampler can bypass its whole save branch, or bypassing one LoRA can let a different one run. It never runs and is left out of the prompt.
+
+![The watched node is muted, so the relay mutes the node in its WP Node Group.](Images/wp-mode-relay.png)
+
+*The watched node is muted, so the relay mutes the node in its WP Node Group.*
+
+### Controls
+
+- **watch dots (in)**: Wire the nodes to watch. A new free dot appears as you wire.
+- **drives (out)**: Wire it into a WP Node Group: the relay sets that group's nodes.
+- **All muted**: What to send when every watched node is muted: Run, Mute, Bypass or nothing (—).
+- **All bypassed**: What to send when every watched node is bypassed.
+- **Any runs**: What to send when at least one watched node runs.
+
+> [!TIP]
+> A mix of muted and bypassed sends nothing. The relay acts only when the watched nodes change, never when a workflow loads.
 
 ---
 
