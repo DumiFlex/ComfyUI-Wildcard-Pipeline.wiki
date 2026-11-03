@@ -38,7 +38,7 @@ Add a wildcard and the node rolls it into `$subject`; add a fixed value and you 
 
 **Better with something else:** Text typed onto the canvas or an LLM caption: use WP Context Injector.
 
-![A WP Context with a few modules, wired into the next node.](Images/wp-context.png)
+![Two WP Contexts from the One image example: Character (its bundles open, each row with its lock, globe and bin) feeds Scene.](Images/wp-context.png)
 
 *A WP Context with a few modules, wired into the next node.*
 
@@ -91,7 +91,7 @@ Set the **count** to 8, press Generate once, and you get eight prompts (and eigh
 
 **Better with something else:** Just giving the sampler a new seed per frame: add WP Seed List.
 
-![WP Context Loop (count 4) → WP Context → WP Prompt Assembler using $iteration of $iteration_total → one prompt per frame.](Images/wp-context-loop-graph.png)
+![WP Context Loop sweeping 9 frames into the Character and Scene Contexts and an Assembler; Preview as Text shows the prompt of the run.](Images/wp-context-loop-graph.png)
 
 *WP Context Loop (count 4) → WP Context → WP Prompt Assembler using $iteration of $iteration_total → one prompt per frame.*
 
@@ -173,7 +173,7 @@ A plain KSampler takes one seed and uses it for every frame of a loop. Two frame
 
 The count now follows the loop, so the two lists always line up.
 
-![WP Context Loop's loop_config wired into WP Seed List, whose seed output drives the KSampler's seed.](Images/wp-seed-list.png)
+![WP Context Loop's loop_config wired into WP Seed List: the count and strategy follow the loop, and Preview as Text shows the seeds the run gave each frame.](Images/wp-seed-list.png)
 
 *WP Context Loop's loop_config wired into WP Seed List, whose seed output drives the KSampler's seed.*
 
@@ -205,7 +205,7 @@ The count now follows the loop, so the two lists always line up.
 
 You have a text box with and another with . Wire both into an Injector, name the rows `$outfit` and `$place`, and a template of `a woman wearing $outfit, $place` prints "a woman wearing red hoodie, ripped jeans, rooftop at night".
 
-![Two text boxes wired into a WP Context Injector, named $outfit and $place, used in the Assembler's template.](Images/wp-context-injector.png)
+![Three text boxes (the LoRA trigger words) wired into a WP Context Injector, each becoming a variable; WP Debug after the run lists them with the picks from the Contexts above.](Images/wp-context-injector.png)
 
 *Two text boxes wired into a WP Context Injector, named $outfit and $place, used in the Assembler's template.*
 
@@ -276,7 +276,7 @@ Check once what the node reads for your checkpoint, then pin the variant or add 
 > [!WARNING]
 > If a node that loads LoRAs from the prompt sits on the model, wire Model Info to the MODEL from **before** that node. Otherwise the prompt needs the model and the model needs the prompt, and ComfyUI refuses to run the loop.
 
-![Load Checkpoint → WP Model Info → WP Context → Assembler. The family is pinned to sdxl, the variant is read from the file name, and the template prints both.](Images/wp-model-info.png)
+![WP Model Info with the family and the checkpoint file name given as text: the family is sdxl, the name is ponyDiffusionV6XL and the pony rule matches it, so the variant is pony.](Images/wp-model-info.png)
 
 *Load Checkpoint → WP Model Info → WP Context → Assembler. The family is pinned to sdxl, the variant is read from the file name, and the template prints both.*
 
@@ -320,7 +320,7 @@ Constraints react to a wildcard's pick, not to a variable, so the model reaches 
 
 **WP Toggles** replaces a stack of Boolean nodes. Each toggle writes `$its_variable` as `true` or `false`, so a derivation can branch on it without a Context Injector, can show a BOOLEAN output at the right of its row for a switch node, and can mute or bypass the nodes wired into the dot in front of its row.
 
-![LoRA character is off, so the LoRA wired into its dot is bypassed and Use its own clothes (which needs it) is off too.](Images/wp-toggles.png)
+![Hires fix is on and Quick preview off: their BOOLEAN outputs feed ComfyUI's If/Else Switch and two Preview as Text nodes, which print what the run sent (True, False, and the switch's pick). Detailer is off, so the text node wired into its dot is muted.](Images/wp-toggles.png)
 
 *LoRA character is off, so the LoRA wired into its dot is bypassed and Use its own clothes (which needs it) is off too.*
 
@@ -362,7 +362,7 @@ Constraints react to a wildcard's pick, not to a variable, so the model reaches 
 
 Set a toggle's **When off** to **Mute** or **Bypass** and its row gets a dot on the left. Wire any node's output into it, or a **WP Node Group** to drive several. Turning the toggle off mutes or bypasses them; turning it on lets them run. Needs and Pick one count: a toggle that is off because of them drives its nodes off too. Once something is wired, an icon next to the name shows it: coloured while it is muting or bypassing, dim while not; hover it for the nodes.
 
-![Detailer is off, so the two nodes in its WP Node Group are muted.](Images/wp-node-group.png)
+![Two nodes in a group, wired into Detailer's dot. Detailer is off, so both are muted.](Images/wp-node-group.png)
 
 *Detailer is off, so the two nodes in its WP Node Group are muted.*
 
@@ -413,7 +413,7 @@ Select Boolean nodes, right-click one and pick **Merge into WP Toggles**. Each b
 
 **WP Mode Relay** chains mutes and bypasses. It watches the nodes wired into it and, when what they do changes, sets the nodes of the WP Node Group its output goes into. So muting a sampler can bypass its whole save branch, or bypassing one LoRA can let a different one run. It never runs and is left out of the prompt.
 
-![The watched node is muted, so the relay mutes the node in its WP Node Group.](Images/wp-mode-relay.png)
+![WP Model Info is muted, so the relay watching it sends Mute and its WP Node Group mutes the Render settings nodes.](Images/wp-mode-relay.png)
 
 *The watched node is muted, so the relay mutes the node in its WP Node Group.*
 
@@ -442,7 +442,7 @@ Write `a $style portrait of $subject, $lighting` and the Assembler puts each var
 
 **Better with something else:** Rolling anything: it has no seed. Pick in a wildcard and use its $variable.
 
-![The Assembler with a template, its variable chips and the resolved preview. A variable nothing sets is underlined and shown as a dashed chip.](Images/wp-prompt-assembler.png)
+![The Assembler with a template, its variable chips and its preview. The preview inside the node is a sample roll; the two Preview as Text nodes show what the run printed.](Images/wp-prompt-assembler.png)
 
 *The Assembler with a template, its variable chips and the resolved preview. A variable nothing sets is underlined and shown as a dashed chip.*
 
@@ -498,7 +498,7 @@ Wire a prompt, usually from a **WP Prompt Assembler**, into the Cleaner. It tidi
 > [!TIP]
 > Never blocklist or fuzzy-dedupe a LoRA's trigger words, or the LoRA stops working. The blocklist matches whole words, so list every form of a word you block (see **Adult (NSFW) packs**). For prose prompts use text mode on Gentle: tags mode splits on commas, so it would split sentences.
 
-![A messy tag list goes into WP Prompt Cleaner and comes out without the doubled tags and stray commas. Each rule shows how many fixes it made.](Images/wp-prompt-cleaner.png)
+![A messy tag list and negative go into WP Prompt Cleaner and come out without the doubled tags, empty brackets and stray commas. Each rule counts its fixes, and Last run sums them up.](Images/wp-prompt-cleaner.png)
 
 *A messy tag list goes into WP Prompt Cleaner and comes out without the doubled tags and stray commas. Each rule shows how many fixes it made.*
 
@@ -658,7 +658,7 @@ In **Detail**, the side panel edits the frame's positive and negative prompt and
 
 ### Settings on the node
 
-![WP Image Filter after a run, next to a Preview Image of the three images it kept.](Images/wp-image-filter.png)
+![WP Image Filter after a run of four frames with two images each: three were picked, and only those reach the Preview Image.](Images/wp-image-filter.png)
 
 *WP Image Filter after a run, next to a Preview Image of the three images it kept.*
 
@@ -678,7 +678,7 @@ Puts labels on images and lays them out in one labelled grid, from a single imag
 
 Comparing runs side by side is easier when every image says what it is. **WP Label & Grid** writes a label on each image and, if you like, lays them all out in one grid with a title and row and column headers. It takes one image, a batch, a list, or a Context Loop's frames of batches. Labels are optional.
 
-![A 3 × 3 sweep with the XY plot preset: rows from label part 2, columns from label part 3, the cells keep their #N on a see-through band.](Images/wp-label-grid.png)
+![A 3 × 3 sweep (three outfits × three times of day) with the XY plot preset: rows from label part 1, columns from label part 2, the title from the run. The stand-in node draws an image per prompt.](Images/wp-label-grid.png)
 
 *A 3 × 3 sweep with the XY plot preset: rows from label part 2, columns from label part 3, the cells keep their #N on a see-through band.*
 
@@ -744,7 +744,7 @@ A label can hold parts joined by ` · `. The Image Filter writes `#3 · red · p
 
 Wire a Context's output into a **WP Debug**. After each Generate it shows everything that reached that point. It has no output and changes nothing.
 
-![A WP Context with the Starter set bundle and Hair, feeding WP Debug. The Variables tab lists each variable, its value, its tags and which module set it.](Images/wp-debug-viewer.png)
+![The Scene Context feeding WP Debug after a run. The Variables tab lists each variable, its value, its tags and which module set it.](Images/wp-debug-viewer.png)
 
 *A WP Context with the Starter set bundle and Hair, feeding WP Debug. The Variables tab lists each variable, its value, its tags and which module set it.*
 
@@ -782,7 +782,7 @@ After one Context to check that step, or after the last to see everything. Use a
 
 A pick can hold a number: a size like `1920x1080`, a step count like `30 steps`, or just `512`. **WP Var → Int** takes the number out and gives it to any node that wants a whole number. If there's no number, it gives your default.
 
-![WP Var → Int reads $resolution (1024) and sends it to Empty Latent Image's width.](Images/wp-var-to-int.png)
+![WP Var → Int reads $size ('832x1216', the Render Context's pick for an sdxl model) at index 0 and sends 832 to Empty Latent Image's width.](Images/wp-var-to-int.png)
 
 *WP Var → Int reads $resolution (1024) and sends it to Empty Latent Image's width.*
 
@@ -824,7 +824,7 @@ The node finds every whole number in the text (a minus sign counts), in order, a
 
 A pick can hold a number such as `0.75`, `cfg 7.5` or `8`. **WP Var → Float** takes it out and gives it to any node that wants a decimal. Whole numbers work too. If there's no number, it gives your default.
 
-![WP Var → Float reads $cfg (7.5) and sends it to the KSampler's cfg.](Images/wp-var-to-float.png)
+![WP Var → Float reads $cfg (6.0) and sends it to the KSampler's cfg.](Images/wp-var-to-float.png)
 
 *WP Var → Float reads $cfg (7.5) and sends it to the KSampler's cfg.*
 
@@ -864,7 +864,7 @@ The node finds every number in the text, in order, and **index** picks one:
 
 **WP Var → Bool** reads a `$variable` as true or false. `true`, `yes`, `on` and `1` are true; `false`, `no`, `off` and `0` are false. Wire it into a switch or toggle, and a wildcard pick decides whether it's on.
 
-![WP Var → Bool reads $hires ('yes') and outputs True.](Images/wp-var-to-bool.png)
+![WP Var → Bool reads $quick_preview from a Pick one WP Toggles (Full is picked, so 'false') and outputs False, which an If/Else Switch uses to pick the full-size latent.](Images/wp-var-to-bool.png)
 
 *WP Var → Bool reads $hires ('yes') and outputs True.*
 
@@ -908,7 +908,7 @@ So `true maybe false` has two: index 0 is `true`, index 1 is `false`.
 
 **WP Var → Choice** sends a pick into any dropdown: the checkpoint, the sampler, the scheduler, the VAE or a LoRA name. It reads the real list of the dropdown it's wired into and finds the option your text names, so `wai nsfw v14` finds `illustrious/waiNSFW_v14.safetensors`. A wildcard of model names can then pick the model per image, or per frame in a Context Loop.
 
-![WP Var → Choice reads $checkpoint and sends the matching file to Load Checkpoint.](Images/wp-var-to-choice.png)
+![WP Var → Choice reads $sampler and sends the matching sampler to the KSampler's sampler_name.](Images/wp-var-to-choice.png)
 
 *WP Var → Choice reads $checkpoint and sends the matching file to Load Checkpoint.*
 
@@ -950,7 +950,7 @@ After a run the picker shows what it sent and how it found it. When it used the 
 
 A note that explains a workflow on the canvas: a numbered step, a warning or tip with an icon, or a small label, with links into the built-in docs. It never runs and is left out of the prompt; its text is saved with the workflow.
 
-![Four WP Notes: a Step 1 card with two docs buttons, an amber warning card with a triangle icon, a green tip sticky, and a purple label pill with its hover card open.](Images/wp-note.png)
+![A Step card with docs buttons, a Warning card with its own icon, a Tip sticky, and a Label.](Images/wp-note.png)
 
 ### What it does
 
@@ -1037,7 +1037,7 @@ Turn on **Also a bookmark** at the bottom of the editor and the note joins the *
 
 Marks a spot on the canvas so you can jump back to it with a shortcut or from the **Bookmarks** dock. It never runs and is left out of the prompt; its settings are saved with the workflow.
 
-![Two WP Bookmarks by a small text-to-image graph: Sampler in its one-line read view, and Prompts open in its editor with an amber warning that Ctrl+S is also Save Workflow.](Images/wp-bookmark.png)
+![A bookmark open in its edit view (select it and press the pencil in ComfyUI's selection toolbar), next to the KSampler it marks.](Images/wp-bookmark.png)
 
 ### What it does
 
