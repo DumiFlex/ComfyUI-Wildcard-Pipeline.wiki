@@ -983,6 +983,7 @@ Unpin a note to drag it like any node. A Card or Sticky resizes from its corner:
 
 | Button | Writes |
 |---|---|
+| Undo / redo arrows | Step back or forward through your changes, typing and the bar's own edits alike (Ctrl+Z, Ctrl+Y or Ctrl+Shift+Z, and the right-click Undo / Redo). Typing counts as one step until you pause, move the caret or start a new line. The steps last while the editor is open |
 | **B** / *I* / ~~S~~ | `**bold**`, `*italic*`, `~~strikethrough~~` (Ctrl+B, Ctrl+I) |
 | Code | `` `code` ``, for a `$variable` |
 | Lists, quote | `- `, `1. ` or `> ` before each selected line |
