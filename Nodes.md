@@ -986,7 +986,7 @@ Unpin a note to drag it like any node. A Card or Sticky resizes from its corner:
 | **B** / *I* / ~~S~~ | `**bold**`, `*italic*`, `~~strikethrough~~` (Ctrl+B, Ctrl+I) |
 | Code | `` `code` ``, for a `$variable` |
 | Lists, quote | `- `, `1. ` or `> ` before each selected line |
-| Link (Ctrl+K) | A **Docs page** (type to find any page, then a section or the whole page) or a **Web address**, as a **Button** with an icon or a **Text link**, in its own **Colour** or the note's. It goes where the cursor is when you press **Insert link**, so you can click in the text after opening the panel |
+| Link (Ctrl+K) | A **Docs** page (type to find any page, then a section or the whole page), a **Web** address, a **Library** button (this workflow, or one WP Context) or a **Community** pack (`owner/pack`, or paste the pack's address), as a **Button** with an icon or a **Text link**, in its own **Colour** or the note's. It goes where the cursor is when you press **Insert link**, so you can click in the text after opening the panel |
 | Icon | Any PrimeIcons icon, in a colour or the text's own, inserted where the cursor is |
 | Eye | Preview the note as it will read |
 
@@ -1001,9 +1001,28 @@ The bar writes these for you; you can also type them. A note can hold any number
 | `[The grid](docs:wp-label-grid#s-the-grid)` | A link to one section of it |
 | `[Start here](docs:quick-start){button pi-play}` | The link as a button with an icon (`{button}` for none) |
 | `{button pi-play #22c55e}` / `[Read more](https://example.com){#22c55e}` | A button or a text link in its own colour; without one it takes the note's |
+| `[Add the pack](wp:library){button pi-download}` | A button that adds this workflow's bundles and modules to your library (below) |
+| `[Add these](wp:library#node-12){button}` | The same for one WP Context (its node id) |
+| `[Get the pack](wp:community/owner/pack)` | That published pack in the manager's Community tab, where it installs |
 | `:pi-heart:` / `:pi-heart:{#ef4444}` | An icon, optionally coloured |
 
 Any other kind of link shows as plain text.
+
+### An add-to-library button
+
+A note can carry a button that puts the workflow's bundles and modules into your library, so whoever opens a shared workflow can keep its lists in one press. In the link panel pick **Library**, then **This workflow** or **One WP Context**. The example workflows' **Start here** notes have one.
+
+![The review dialog over the One image example: New, 6 bundles and 15 modules, each with its kind and an EXAMPLE chip, and the Add 6 bundles and 15 modules button.](Images/wp-note-library.png)
+
+The button's tooltip says what it would add ("Add 4 bundles and 12 modules from this workflow to your library"); when everything is there already it says so and stays off. Pressing it opens a review that lists every item:
+
+| Item | Choices |
+|---|---|
+| Not in your library | Goes in under its own id. |
+| In your library with other content | **Use mine** (default, nothing changes), **Replace**, or **Keep both** (added as a copy, and this workflow points at the copy). |
+| Its id belongs to another kind of item | **Keep both** or **Leave out**. |
+
+**Add** installs it all in one step with the same checks as the Import tab: if one item is refused, nothing goes in. The EXAMPLE and MISSING marks clear on every Context, and the message that follows has **Undo**, which takes it all back out. Nothing is added before you press Add, and the button only reads the workflow's own rows: no downloads, files or code.
 
 ### A note that is also a bookmark
 
