@@ -1,6 +1,8 @@
 # Nodes
 
-Every WP node, in the order you would usually wire them. The same text is in the extension: open the manager and click **Docs**, or press **?** on a node for its help panel.
+Every WP node, in the order you would usually wire them. The same text is in the extension: open the manager and click **Docs**, or select a WP node and press the indigo **?** in ComfyUI's selection toolbar (the bar over the selected node) to open its page in a window over the canvas, with the docs search and every other page beside it; **Open in manager** takes it to a full tab. ComfyUI's own ⓘ panel shows a shorter help page.
+
+On **WP Toggles**, **WP Note** and **WP Bookmark** the same toolbar also has an indigo **pencil** that opens or closes the node's editor. Our buttons sit on an indigo dot so you can tell them from ComfyUI's. Both work in the classic canvas and in Nodes 2.0.
 
 - [WP Context](#wp-context)
 - [WP Context Loop](#wp-context-loop)
@@ -331,7 +333,7 @@ Constraints react to a wildcard's pick, not to a variable, so the model reaches 
 ### Controls
 
 - **upstream (in)**: Optional Context to extend. Only nodes after this one see the toggle variables. It can also set toggles (see below).
-- **Pencil (top)**: Opens the edit view: the mode, the grips to reorder, a pencil per row, Add toggle and Add label. **Done** goes back to the clean view, which shows only the switches.
+- **Pencil (toolbar)**: Select the node and the indigo pencil in ComfyUI's selection toolbar opens the edit view: the mode, the grips to reorder, a pencil per row, Add toggle and Add label. **Done** goes back to the clean view, which shows only the switches.
 - **Any on / Pick one**: Any on: every toggle is on or off by itself. Pick one: exactly one is on, like radio buttons.
 - **writes (Pick one)**: Optional variable that also gets the picked toggle's value (or its name), so one rule can branch on it.
 - **Pencil (row)**: Opens the toggle's edit panel.
@@ -964,7 +966,7 @@ It looks like a panel, not a node: no title bar, no frame and no sockets, in the
 
 ### Moving, sizing and editing
 
-Unpin a note to drag it like any node. A Card or Sticky resizes from its corner: the width is yours and the height follows the text. A Label sizes itself to its title. Double-click a note, press its pencil, or press **Edit** on a label's hover card to open the editor; **Done** goes back to reading. Keys you type in the editor stay there: Delete, Ctrl+Z and ComfyUI's other shortcuts don't reach the canvas.
+Unpin a note to drag it like any node. A Card or Sticky resizes from its corner: the width is yours and the height follows the text. A Label sizes itself to its title. Double-click a note, press the indigo pencil in ComfyUI's selection toolbar while it is selected, or press **Edit** on a label's hover card to open the editor; **Done** goes back to reading. Keys you type in the editor stay there: Delete, Ctrl+Z and ComfyUI's other shortcuts don't reach the canvas.
 
 | Setting | Notes |
 |---|---|
@@ -1030,7 +1032,7 @@ It does more than rgthree's bookmark: you pick where on screen it lands (any cor
 
 ### Read view and editor
 
-A saved bookmark shows one line: its icon, where it lands and its zoom, its shortcut (with a warning mark when something else uses it), **Go** and a pencil. The pencil, or a double-click on the node, opens the editor; **Done** closes it.
+A saved bookmark shows one line: its icon, where it lands and its zoom, its shortcut (with a warning mark when something else uses it), and **Go**. A double-click on the node, or the indigo pencil in ComfyUI's selection toolbar while it is selected, opens the editor; **Done** closes it.
 
 | Setting | Notes |
 |---|---|
