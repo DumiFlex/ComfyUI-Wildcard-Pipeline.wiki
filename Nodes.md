@@ -1036,7 +1036,7 @@ A saved bookmark shows one line: its icon, where it lands and its zoom, its shor
 |---|---|
 | Icon, colour, name | Shown in the dock. The colour also tints the node's title bar. |
 | Go | Jumps now. |
-| Lands at | A 3×3 grid: the corner, edge or centre of the screen the bookmark goes to, 24 px in from the edge (beside the dock while it's open). Top left matches rgthree's bookmark. |
+| Lands at | A 3×3 grid: the corner, edge or centre of the free part of the screen the bookmark goes to, 24 px in from the edge. A jump that would land under the dock, the minimap or the zoom controls moves just enough to clear them (the dock only while **Land clear of the dock** is on). It lands in the same place however often you press the key, selected or not. Top left matches rgthree's bookmark. |
 | Zoom | **Set** jumps to that zoom (0.1–10×; the magnifier takes the zoom you're at). **Keep current** leaves the zoom alone. |
 | Shortcut | Click **Record**, then press the keys. Esc cancels, Backspace clears. The bolt picks a free one. |
 | Show on canvas | Off hides the node: it isn't drawn and can't be clicked or selected. Show it again from the dock's eye. |
@@ -1060,7 +1060,9 @@ Extensions that read keys themselves can't be seen in advance. If one of them ta
 The bookmark button in the top bar shows or hides it; it also opens by itself in a workflow with bookmarks (unless you closed it).
 
 - **View**: each row shows its number, icon, name and shortcut (a mark for one hidden on the canvas or in a subgraph, OFF for a muted one). **Click** a row to jump. **Back** returns to where you were before the last jump; **↑ / ↓** step through the bookmarks in dock order.
-- **Edit** (the pencil): drag the grips to reorder, the **eye** shows or hides a bookmark on the canvas, the arrow moves the dock to the other side, and **Bookmark this view** adds one. **Done** goes back to view.
+- **Edit** (the pencil): drag the dock by its header and it snaps to the nearest spot of a 3×3 grid on the free canvas; drag the grips to reorder, the **eye** shows or hides a bookmark on the canvas, and **Bookmark this view** adds one. **Land clear of the dock** (on by default) moves a jump out from under the dock; turn it off and bookmarks land where they would without the dock, behind it (it is see-through). **Done** goes back to view.
+
+![The dock in edit mode with Land clear of the dock switched off, and a bookmark that landed at the top left behind it.](Images/wp-bookmark-behind-dock.png)
 
 The caret folds the dock. Bookmarks inside a subgraph are listed too; jumping opens the subgraph.
 
