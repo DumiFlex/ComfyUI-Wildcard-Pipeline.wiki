@@ -348,7 +348,7 @@ Constraints react to a wildcard's pick, not to a variable, so the model reaches 
 - **Value (Pick one)**: What the picked variable gets when this toggle is picked, instead of its name. It can read `$variables` from upstream.
 - **Style**: Switch, Check, Buttons (two words of your own, like Day / Night) or Chip (a small chip with the name).
 - **Needs**: Another toggle this one needs. While that one is off, this one is off too; it keeps your choice for when it comes back on.
-- **When off**: Nothing, Mute or Bypass: what happens to the nodes wired into the row's dot (and the canvas groups you pick) while the toggle is off. On, they run.
+- **When off**: Nothing, Mute or Bypass: what happens to the nodes wired into the row's dot (and the canvas groups you pick) while the toggle is off. On, they run. When several toggles drive one node, off wins: it runs only while all of them let it (Mute beats Bypass).
 - **Invert**: Mute or bypass while the toggle is ON instead, for a node used only as a switchboard.
 - **Canvas groups**: Groups on the canvas whose nodes When off also covers, by title. No wires needed.
 - **Upstream can set it**: When the upstream Context holds this toggle's variable as a yes/no word (`true`, `yes`, `on`, `1`, `false`, `no`, `off`, `0`), that value sets the switch for the run.
@@ -387,11 +387,13 @@ Select Boolean nodes, right-click one and pick **Merge into WP Toggles**. Each b
 
 **WP Node Group** collects nodes for a WP Toggles control. Wire the nodes in on the left and its output into a toggle's dot: when the toggle is off, every node in the group is muted or bypassed. Groups can go into groups. It never runs and is left out of the prompt.
 
+With nothing wired in, put it inside a canvas group instead: it then stands for every node of that group. Muting or bypassing it, or a toggle or relay driving it, mutes or bypasses the whole group.
+
 ### When to use it
 
-**Good for:** One switch for a whole branch: a detailer, an upscale pass, a LoRA stack. Muting or bypassing by hand from one place.
+**Good for:** One switch for a whole branch: a detailer, an upscale pass, a LoRA stack. Muting or bypassing by hand from one place. A mute or bypass switch that lives inside a canvas group, with no wires.
 
-**Better with something else:** Nodes that already sit in one canvas group: pick the group in the toggle instead.
+**Better with something else:** A WP Toggles row driving canvas groups it sits outside: pick the groups by title in the toggle.
 
 ### Controls
 
@@ -399,9 +401,28 @@ Select Boolean nodes, right-click one and pick **Merge into WP Toggles**. Each b
 - **nodes (out)**: Wire it into a WP Toggles control dot: that toggle then mutes or bypasses every node here.
 - **Run / Mute / Bypass**: Set every node in the group at once.
 - **Mode chip**: Each row's chip shows its node's mode. Click it to go Runs → Muted → Bypassed.
+- **Whole group**: With nothing wired into its dots (a WP Mode Relay doesn't count), the node gathers every node of the canvas group it sits in, the smallest one when groups nest, and the bar names that group. Nodes a wired-in relay watches stay out. Wire any node in and it goes back to only the wired ones.
+- **Covers**: Shown while it stands for a canvas group. Its group: the smallest group it sits in, inner groups included. Not inner: that group, leaving out the nodes of groups inside it. Every group: every group it sits in, outer ones too.
 
 > [!TIP]
 > Muting or bypassing the group node itself does the same to its nodes, and setting it back lets them run.
+
+### Whole canvas group
+
+A WP Node Group with nothing wired into its dots looks for the canvas group it sits in and gathers every node of it, so you don't wire each one. The bar then reads **Whole group: &lt;title&gt;** with the count. When groups nest it takes the smallest one around it, inner groups included; **Covers** changes that to **Not inner** (leave out the nodes of groups inside it) or **Every group** (outer groups too). A WP Mode Relay wired in doesn't count as a wired node, and the nodes that relay watches stay out, so the relay never changes what it reads. Wire any other node in and the group node goes back to only its wired nodes.
+
+![A WP Node Group with nothing wired in sits in the Hires fix group. It is bypassed, so the three nodes of the group are too, and the node outside stays on.](Images/wp-node-group-whole-group.png)
+
+*Bypassing the group node bypasses the whole Hires fix group; Empty Latent Image, outside it, keeps running.*
+
+> [!NOTE]
+> Notes, bookmarks and other frontend-only nodes in the group are left alone. A WP Toggles node driving the group node never mutes itself, even when it sits in the same group.
+
+With a group node in an outer group and another in an inner one, the outer node covers the inner group's nodes too. When toggles of one WP Toggles node both reach a node, off wins: it runs only while every one of them lets it, whichever you clicked last.
+
+![The outer group node is set to Not inner and bypassed: Outer text is bypassed, Inner text keeps running under the inner group node.](Images/wp-node-group-covers.png)
+
+*Outer node on **Not inner**: bypassing it leaves the Inner group alone.*
 
 ---
 
