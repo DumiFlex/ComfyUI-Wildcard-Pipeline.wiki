@@ -1093,7 +1093,7 @@ A saved bookmark shows one line: its icon, where it lands and its zoom, its shor
 |---|---|
 | Icon, colour, name | Shown in the dock. The colour also tints the node's title bar. |
 | Go | Jumps now. |
-| Lands at | A 3×3 grid: the corner, edge or centre of the free part of the screen the bookmark goes to, 24 px in from the edge. A jump that would land under the dock, the minimap or the zoom controls moves just enough to clear them (the dock only while **Land clear of the dock** is on). It lands in the same place however often you press the key, selected or not, and a toast showing at the time doesn't move it (or the dock). Top left matches rgthree's bookmark. |
+| Lands at | A 3×3 grid: the corner, edge or centre of the free part of the screen the bookmark goes to, 24 px in from the edge. A jump that would land under the dock, the minimap or the zoom controls moves just enough to clear them (the dock only while **Land clear of the dock** is on). It lands in the same place however often you press the key, selected or not, and nothing that pops up on its own moves it (or the dock): not the job progress panel while a workflow runs, the error card, toasts, menus, tooltips or dialogs. Top left matches rgthree's bookmark. |
 | Zoom | **Set** jumps to that zoom (0.1–10×; the magnifier takes the zoom you're at). **Keep current** leaves the zoom alone. |
 | Shortcut | Click **Record**, then press the keys. Esc cancels, Backspace clears. The bolt picks a free one. |
 | Show on canvas | Off hides the node: it isn't drawn and can't be clicked or selected. Show it again from the dock's eye. |
@@ -1108,7 +1108,7 @@ While you set a shortcut the node lists who else uses it:
 - **Warning**: a ComfyUI shortcut (including ones you changed in Settings › Keybinding), another extension's shortcut, another bookmark, or an rgthree bookmark in the same workflow.
 - **Note**: a key with no Ctrl or Alt fires whenever the canvas has focus (never while you type).
 
-Extensions that read keys themselves can't be seen in advance. If one of them takes the key first, the bookmark doesn't jump and a toast names the combo once, so you can pick another.
+When you record a key or press the bolt, the node also sends a pretend key press (with the same key codes a real press carries) and lists a key something claims as taken, so extensions like ComfyUI-Easy-Use, which holds Alt+0–9 for its node templates, are seen too. If an extension still takes the key first, the bookmark doesn't jump and a toast names the combo once, so you can pick another.
 
 ### The Bookmarks dock
 
@@ -1120,6 +1120,8 @@ The bookmark button in the top bar shows or hides it; it also opens by itself in
 - **Edit** (the pencil): drag the dock by its header and it snaps to the nearest spot of a 3×3 grid on the free canvas; drag the grips to reorder, the **eye** shows or hides a bookmark on the canvas, and **Bookmark this view** adds one. **Land clear of the dock** (on by default) moves a jump out from under the dock; turn it off and bookmarks land where they would without the dock, behind it (it is see-through). **Done** goes back to view.
 
 ![The dock in edit mode with Land clear of the dock switched off, and a bookmark that landed at the top left behind it.](Images/wp-bookmark-behind-dock.png)
+
+The dock follows the layout: the side panels, the bottom panel, the top bar, the minimap and zoom controls, and a floating run bar. It stays put when the job progress panel, the error card, a toast or a menu pops up; those float over it.
 
 The caret folds the dock. Bookmarks inside a subgraph are listed too; jumping opens the subgraph.
 
