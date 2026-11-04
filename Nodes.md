@@ -487,8 +487,8 @@ Wildcard options, fixed values, combines and derivations can carry negative word
 
 *Hair, Weather and Quality feed an Assembler with both outputs wired. The negative preview shows the words collected from the variables the template printed.*
 
-- Put your standing negative in the negative template, e.g. `lowres, bad anatomy, $negatives`.
-- Leave it empty to output only the collected words. Without `$negatives` they're added at the end.
+- A new Assembler's negative template starts with `$negatives`: just the collected words. Add your standing negative around it, e.g. `lowres, bad anatomy, $negatives`.
+- Without `$negatives` the negative is only what you write, and an empty box is an empty negative. Workflows saved before this get `$negatives` added when they load, so they print the same.
 - Repeated tags are dropped, also when written with a weight like `(blurry:1.2)`.
 - **Clear template** empties the negative template too.
 

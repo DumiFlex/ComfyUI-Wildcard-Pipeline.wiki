@@ -404,9 +404,9 @@ A negative takes the same syntax as the value next to it.
 
 *The Assembler's negative preview and output next to the prompt.*
 
-- `$negatives` marks where the collected words go, e.g. `lowres, bad anatomy, $negatives`.
-- An empty template outputs just the collected words.
-- Without `$negatives`, the collected words go at the end.
+- `$negatives` marks where the collected words go, e.g. `lowres, bad anatomy, $negatives`. New Assemblers and new templates start with it.
+- Without `$negatives` the collected words are left out: the negative is only your own text, and an empty template is an empty negative.
+- Workflows and saved templates from before negatives were opt-in get `$negatives` added when they load, so they print the same negative as before.
 
 Repeated words are dropped, also when written differently: `(blurry:1.2)` counts as `blurry`, and so does one you already typed in the template.
 
