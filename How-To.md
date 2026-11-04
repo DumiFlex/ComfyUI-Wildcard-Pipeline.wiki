@@ -12,17 +12,22 @@ Short recipes for the things people ask most.
 
 ## Start from an example
 
-*Three ready-made workflows that run on an empty library, with notes that walk you through each step.*
+*Four ready-made workflows that run on an empty library, with notes that walk you through each step.*
 
 ### Open one
 
 In ComfyUI, open **Workflow › Browse Templates** and pick **Wildcard Pipeline** in the list of node packs. Each example is a complete workflow: choose your checkpoint in **Load Checkpoint** and press **Run**.
 
 - **1 - One image**: the core chain (two WP Contexts, the Assembler and the Cleaner) with WP Debug. WP Toggles is the switchboard: a LoRA switch bypasses its loader and swaps the trigger words from the Context Injector into the prompt, and another switches the group that reads the image size, sampler and CFG from the loaded model (a Mode Relay passes it on to a Node Group).
-- **2 - Batches and grids**: a WP Context Loop sweeps every outfit against every time of day, a second Assembler writes the labels and WP Label & Grid lays the images out as an XY plot. WP Toggles in Pick one mode chooses Quick or Full: its value sets the steps through WP Var → Int, and WP Var → Bool picks a smaller image for Quick.
-- **3 - Pick and refine**: four drafts, a pause at WP Image Filter to pick the keepers, then an upscale and a second pass on the picks only.
+- **2 - Batches and grids**: a WP Context Loop sweeps three shots against three lights on one held person, a second Assembler writes the labels and WP Label & Grid lays the images out as an XY plot. WP Toggles in Pick one mode chooses Quick or Full: its value sets the steps through WP Var → Int, and WP Var → Bool picks a smaller image for Quick.
+- **3 - Pick and refine**: four drafts of one held person, a pause at WP Image Filter to pick the keepers, then an upscale and a second pass on the picks only; the contact sheet names each look.
+- **4 - Sets and stories**: one loop three ways, picked in WP Toggles: every frame different, a photo shoot that holds one person and walks a shot list, or a storyboard of six beats. Each pauses at WP Image Filter so you pick the frames for the Label & Grid sheet.
 
-A **Start here** note lists the steps and links to the docs, the Discord and the Community. Notes on the canvas explain each step, with links to the docs and to outside guides and checkpoints. The notes that open a step are also bookmarks that frame their whole group: the **Bookmarks** dock lists them, and Alt+1, Alt+2… jump between them.
+The packs describe people in plain words and name no style, so they suit anime, illustration or photo models; a Render pack writes the quality words for the loaded model through WP Model Info (Illustrious / NoobAI by default, Pony score tags, none for Flux).
+
+Each workflow reads left to right, one group per step, with the long wires (model, CLIP, VAE, settings) running straight along a lane under the row on wire reroutes. In *Sets and stories* each mode's row splits into **Lists**, **Prompt**, **Image** and **Pick and grid**, fed by one checkpoint on the left.
+
+A **Start here** note lists the steps and links to the docs, the Discord and the Community, and shows the **?** in the node toolbar that opens any node's help. Notes on the canvas explain each step, with links to the docs and to outside guides and checkpoints. The notes that open a step are also bookmarks that frame their whole group: the **Bookmarks** dock lists them, and the number keys 1, 2… jump between them; Start here is a bookmark too.
 
 ### The lists come with the workflow
 
