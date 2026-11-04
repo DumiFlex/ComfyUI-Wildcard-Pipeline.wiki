@@ -1010,6 +1010,7 @@ Unpin a note to drag it like any node. A Card or Sticky resizes from its corner:
 | Lists, quote | `- `, `1. ` or `> ` before each selected line |
 | Link (Ctrl+K) | A **Docs** page (type to find any page, then a section or the whole page), a **Web** address, a **Library** button (this workflow, or one WP Context) or a **Community** pack (`owner/pack`, or paste the pack's address), as a **Button** with an icon or a **Text link**, in its own **Colour** or the note's. It goes where the cursor is when you press **Insert link**, so you can click in the text after opening the panel |
 | Icon | Any PrimeIcons icon, in a colour or the text's own, inserted where the cursor is |
+| Pictures | Add a picture from a file (or paste or drop one into the text), or pick one the extension ships; the panel lists the note's pictures with a **Width** slider, **Own size** and **Remove** (see [Pictures](#pictures)) |
 | Eye | Preview the note as it will read |
 
 ### Links and icons in the text
@@ -1027,8 +1028,21 @@ The bar writes these for you; you can also type them. A note can hold any number
 | `[Add these](wp:library#node-12){button}` | The same for one WP Context (its node id) |
 | `[Get the pack](wp:community/owner/pack)` | That published pack in the manager's Community tab, where it installs |
 | `:pi-heart:` / `:pi-heart:{#ef4444}` | An icon, optionally coloured |
+| `![What it shows](wp:image/1a2b3c4d)` | A picture saved in the note (the Pictures panel, a paste or a drop writes it) |
+| `![The ? button](wp:asset/toolbar-help)` | A picture the extension ships |
+| `![What it shows](wp:image/1a2b3c4d){width=60%}` | The picture as wide as 60% of the note (10 to 100); without it, its own size, never wider than the note |
 
-Any other kind of link shows as plain text.
+Any other kind of link shows as plain text, and a picture from anywhere else shows as its description.
+
+### Pictures
+
+A note can show pictures: a screenshot of the step it explains, or the picture the extension ships of the node toolbar with its **?** button, which opens any node's help page. Open **Pictures** in the bar and press **Add a picture…**, or paste or drop a picture into the text. Each one goes on a line of its own where the cursor is, named by what you type in the box (or the file's name).
+
+![A note showing the shipped toolbar picture and a pasted screenshot at 70% of its width, next to its editor with the Pictures panel open: each picture with a Width slider, Own size and a remove button.](Images/wp-note-pictures.png)
+
+A picture is never wider than the note. Its width is a share of the note's, so it grows and shrinks with the note and never makes the note bigger. Set it with the **Width** slider, or **Own size** for its own width up to the note's. **Remove** takes it out (Undo brings it back while the editor is open).
+
+A pasted or dropped picture is saved in the workflow, so a shared workflow shows it too. It is made smaller first: at most 1280 px on its long side and about 400 KB, which also drops camera and location data. A note holds up to six pictures and 2 MB. Pictures never load from a web address, so opening a shared workflow fetches nothing.
 
 ### An add-to-library button
 
