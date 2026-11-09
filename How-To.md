@@ -103,6 +103,8 @@ For a strict pairing, such as "maid always wears the frilled apron", use an **On
 
 Constraints react to picks. To steer from a variable, such as the loaded model from WP Model Info, make a wildcard whose options spell the variable's values and set **Match variable** on it. It then picks the matching option and can be a constraint's source.
 
+If all you want is to narrow one wildcard by the variable, skip the extra wildcard: tag its options with the values and pick the variable under **By variable** in its Pool (or write `@{Setting:$model_variant}` in a reference). See [Modules › One wildcard, different options per model](Modules#one-wildcard-different-options-per-model).
+
 ### Check it
 
 Run the **Test Runner** over a few hundred seeds: the Samples tab shows every pair that came up. Or wire a WP Debug and look at the Trace tab to see which constraint changed which odds. A constraint that did nothing shows ; that usually means it sits in the wrong place. `$season` and `$outfit` here are only examples.

@@ -126,10 +126,12 @@ A filter is a short sentence of tag names joined by `not`, `and` and `or`. Each 
 | `warm or cool` · `warm, cool` | carry either (a comma is short for `or`) |
 | `not warm and (low or high)` | don't carry `warm`, and carry `low` or `high` |
 | `not (warm or cool)` | carry neither |
+| `$model_variant` | carry the tag the variable holds when the prompt runs (e.g. `pony`), plus options with no tag from that tag's group |
 
 - **Order:** `not` goes first, then `and`, then `or`. So `a or b and c` means `a or (b and c)`. Use parentheses whenever you mean something else; they nest to any depth.
 - **Operators are lowercase words.** Symbols like `!`, `&` or `|` are not operators, and `!` is reserved for the `!null` flag. Write `not warm`, never `!warm`.
 - **Tag names match exactly**, including case. A name can't contain spaces or any of `( ) ! , # : { } @ $`, and `and`, `or`, `not` and `null` are reserved.
+- **A `$variable` is read when the prompt runs.** Its value is compared with the tags like a tag name, ignoring case and with spaces as `_` ("Light rain" finds `light_rain`). Options with no tag from the value's group stay, so untagged options work for every value. When the variable isn't set, or its value is no tag here, that part of the filter is left out and the run notes it. A multi-pick list keeps the options tagged with any of its picks. The match count is worked out before the variables.
 - **Null is a flag, not a term.** To keep the null option out, tick Exclude null (the `!null` segment); writing `not null` in the expression is an error.
 
 The filter picker checks the expression as you type. It shows how the expression **reads as** (fully parenthesised where it matters), how many options match, and flags an unknown sub-category with a fix. If a valid filter matches no option, the reference prints nothing when you run and raises a warning that lists the tags the wildcard actually has (see [Warning & conflict types](Concepts#warning--conflict-types)).
@@ -517,6 +519,7 @@ These show up once you run. The labels match what WP Debug shows.
 | Constraint source missing | warn | The constraint's source wildcard hadn't run yet when the constraint was reached. |
 | Constraint excluded every option | warn | The constraint ruled out every option of the target and there was no fallback, so it printed nothing. |
 | Fallback used | info | Nothing was left to pick, so the wildcard's fallback option stood in. |
+| Filter variable left out | info | A $variable in a pool or reference filter was unset, or its value is no tag on that wildcard, so that part of the filter narrowed nothing. |
 | No option matches the variable | info | A wildcard set to Match variable found no option equal to the variable's value and has no fallback, so it rolled as usual. |
 | Pinned option missing | warn | A sweep frame (or other pin) points at an option the wildcard no longer has, so that frame rolled instead. |
 | Constraint factor ignored (allow) | info | A rule set to Allow also has a number; Allow ignores it. |

@@ -295,6 +295,10 @@ Check once what the node reads for your checkpoint, then pin the variant or add 
 
 In the derivation editor, **LoRA by model** adds a ready-made rule: if `$model_variant` is pony, set `$loras` to a Pony LoRA tag; if illustrious, an Illustrious one; otherwise leave it empty. Swap the placeholder LoRA names for yours, add branches for other variants, and put `$loras` in your Assembler template. The same pattern works for quality tags, negatives or anything else a derivation can write.
 
+### Options per model in one wildcard
+
+When one wildcard should offer different options per model, you don't need a constraint. Tag its options with the variants (`pony`, `illustrious`) and pick `$model_variant` under **By variable** in its Pool. Each run keeps the options tagged with the loaded model, plus options with no model tag. Constraints on that wildcard still apply on top.
+
 ### Constraints from the model
 
 Constraints react to a wildcard's pick, not to a variable, so the model reaches them through a wildcard. Make a wildcard (say **Model**) with options `pony` and `illustrious`, tag them, add it to your Context, and in its node settings set **Match variable** to `model_variant`. Instead of rolling, it picks the option whose text equals the detected variant, and any constraint can use it as its source, for example “if Model is pony, exclude photo styles”.

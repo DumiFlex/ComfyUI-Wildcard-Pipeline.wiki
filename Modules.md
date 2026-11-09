@@ -51,7 +51,7 @@ Open the row's editor on the node to change how this one use behaves. The librar
 - **Variable binding**: The variable this use writes. It starts as the library's; change it to use the same wildcard twice ($hair and $hair_b) without one overwriting the other.
 - **Option toggles**: Untick options this use may not pick. Leaving one ticked fixes the value, though a constraint can still rule it out (keep a fallback for that).
 - **Per-use weights**: Change an option's weight for this use only. The library editor doesn't show them.
-- **Category filter**: Only pick options with certain tags, e.g. "feline and warm, not lynx" (a comma means or). Click the tag pills or type it under Advanced.
+- **Category filter**: Only pick options with certain tags, e.g. "feline and warm, not lynx" (a comma means or). Click the tag pills or type it under Advanced. Pick a variable under **By variable** (or type `$model_variant`) to filter by its value when the prompt runs. A wildcard whose options have no tags says so in the Pool, since there is nothing to filter by.
 - **Pick, separator, Allow repeats**: Pick several options at once. See below.
 - **Exclude null**: Leaves the null option out for this use, so something always prints.
 - **Fallback**: Untick the fallback to switch it off for this use; then nothing prints when nothing is left.
@@ -97,6 +97,12 @@ A **Constraint** can change this wildcard's odds based on another pick, such as 
 *Source wildcard, then the constraint, then the target wildcard. The #1 badges link the constraint to its target.*
 
 Constraints react to picks, not variables. To steer one from a variable (such as the loaded model), give a wildcard options that spell the variable's values and set **Match variable** on it. WP Model Info has an example.
+
+### One wildcard, different options per model
+
+To let a variable narrow a wildcard directly, tag its options with the variable's values and add the variable to the Pool's filter. For example, tag a Setting wildcard's options `pony` or `illustrious` (in a `model` tag group), then pick `$model_variant` under **By variable** in the Pool. Each run keeps the options tagged with the loaded model; options with no model tag stay for every model. Constraints on the wildcard still apply to what is left, so a Hero → Setting constraint keeps working.
+
+The same works in a reference: `@{Setting:$model_variant}`. If the variable isn't set, or its value is no tag on the wildcard, that part of the filter is left out and WP Debug notes it. **Match variable** is still the way to make a variable the source of a constraint. See [Concepts › Writing a filter](Concepts#writing-a-filter) for the filter rules.
 
 ### Coming from A1111 or Forge?
 
