@@ -33,6 +33,11 @@ on the Context's output. Its Variables tab shows every value and who set it, and
 - **A constraint shows a missing wildcard**: Open it and use Reattach to point it at a wildcard you have, or Download from community.
 - **Undo a change to the library**: Settings › Library & data › Backups lists every backup; Restore puts one back right away, no restart, after backing up the current library as a Before restore backup; the toast's Undo puts it back. A backup from a newer version of Wildcard Pipeline, or a damaged one, is refused and nothing changes. Backups to keep keeps the newest ones, the ones you make yourself too. Pin a backup (the bookmark button) to keep it for good: pinned ones are never deleted for you and don't count toward the limit. A row marked Removed at next backup goes the next time a backup is made. Type a short note next to Back up now to tell your own backups apart.
 
+### How WP nodes look
+
+- **WP nodes don't match my ComfyUI color palette**: WP nodes follow ComfyUI's Color Palette (Settings › Appearance): on Solarized, Arc, Nord, Github, a palette another extension adds (Obsidian, Milk White …) or one you imported, their rows, fields and text take the palette's node, widget and text colors, and a light palette counts as light even when it doesn't say so. Text stays readable on any palette, and the accent, module kind and variable colors keep their meaning. If they still show the Wildcard Pipeline colors, check **Wildcard Pipeline › Sizing › Canvas colors** is on **Follow ComfyUI palette**; pick **Wildcard Pipeline colors** there to keep our own dark or light colors on every palette. High contrast wins over the palette.
+- **The manager should match my ComfyUI palette too**: In the manager, Settings › Appearance › Colours › **ComfyUI palette** dresses it in the palette ComfyUI is using, imported ones included, and follows when you switch it in ComfyUI (with no canvas tab open, it catches up when you come back to the manager tab). Dark and Light wear Native; the palette also decides dark or light, so the Mode setting rests while it is chosen.
+
 ### Installing
 
 - **Only some Wildcard Pipeline nodes show up, or none**: Your ComfyUI is older than 0.11. Update ComfyUI; the nodes use parts of it that came in 0.11, and the Manager warns before installing on an older one.
