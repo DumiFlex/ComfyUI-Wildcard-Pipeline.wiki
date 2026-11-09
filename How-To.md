@@ -155,6 +155,17 @@ Save the workflow in ComfyUI as usual and send the file. Every row on a WP Conte
 
 To bring one in, use the **Import** tab: pick the file or paste its text, choose what to add, and decide what happens when a name already exists. An import can be undone from the message that follows.
 
+### Share with people who don't use Wildcard Pipeline
+
+**Import / Export** → **Export** → **Wildcard files (.zip)** turns the selection into plain `.txt` wildcard files that Dynamic Prompts, Impact Pack, Prompt-PostProcessor, Easy-Use and A1111/Forge read.
+
+- References and `$variables` become `__pack/file__`, and `{a|b}` choices stay as they are.
+- Uneven weights become repeated lines (at most 10 copies, so extreme weights are rounded).
+- Templates go in a `templates/` folder, with their negative beside them.
+- Things with no plain form (rules, tags, the chance of nothing, negatives, fallbacks) are left out, and the zip's `README.md` lists them per file.
+
+Every pack page on the community site has the same **Wildcard files (.zip)** download.
+
 ### Publish to the community
 
 On a module or bundle, the **Publish to community** button opens the publish form with everything filled in; the Export tab has the same button for a selection. Others find it in the **Community** tab and install it in one click, with the wildcards it needs.
