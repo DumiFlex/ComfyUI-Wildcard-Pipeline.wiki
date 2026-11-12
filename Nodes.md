@@ -793,13 +793,19 @@ Wire a Context's output into a **WP Debug**. After each Generate it shows everyt
 
 ### The tabs
 
-- **Variables**: Every $variable and its value at this point, with the module that set it. The quickest way to check what your wildcards picked. Negative words show under the value in red, with the module they came from when it isn't the variable's own.
-- **Trace**: Every module in the order it ran, grouped by Context. Open one to see why it did what it did: a wildcard's odds and the constraints that changed them, which derivation branch ran, and the negative each one left.
+- **Variables**: Every $variable and its value at this point, in one card per node that set them (Contexts, WP Context Loop, WP Model Info, WP Toggles, the Context Injector), each with its own icon and colour. A small square gives each row's kind, and a Context module's odds, pin, sweep or branch sit beside its name. The quickest way to check what your wildcards picked. Negative words show under the value in red, with the module they came from when it isn't the variable's own. Toggles show true / false, or their value with its `.bool` state. A long value folds to three lines (a long list to its first three items) until you press **Show all**.
+- **Trace**: The run in order: every module and every node that set variables is a numbered step, grouped by Context. Open one to see why it came out that way:
+  - **Wildcard**: every option with its weight, chance and why it couldn't come up (filtered out, toggled off, excluded by a constraint, weight 0), the pool after each step, the seed, repeats and separator, and the constraints that changed the odds. When nothing could be drawn the option list opens by itself.
+  - **Combine / fixed values**: the template or the text as written, and what each `$variable` read; a `$variable` nothing set is flagged.
+  - **Constraint**: the steps it re-weighted (click one to go there). **Derivation**: which branch ran.
+  - **Loop, Model Info, Toggles, Injector**: what they read: the frame, its seed and sweep combination; the model class, matched rule and file; a toggle's switch, upstream value or parent that is off; a template's inputs.
 - **Warnings**: What came up during the run, such as missing variables or a constraint that changed nothing. Look here first when something seems off.
 - **Raw**: Everything as JSON, with a download button. Handy for bug reports.
 
 > [!TIP]
 > The filter box at the top of each tab searches by variable name or warning.
+
+**Show node** (in a row's menu) makes the module or field the row came from blink on the canvas.
 
 ### Where to put it
 
