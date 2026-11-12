@@ -318,7 +318,7 @@ Constraints react to a wildcard's pick, not to a variable, so the model reaches 
 
 ## WP Toggles
 
-*Several on/off switches in one node. Each writes a true/false $variable for rules, can have a BOOLEAN output, and can mute or bypass other nodes.*
+*Several on/off switches in one node. Each writes a $variable for rules (true/false, or its own Value), can have a BOOLEAN output, and can mute or bypass other nodes.*
 
 ### What it's for
 
@@ -351,10 +351,10 @@ Constraints react to a wildcard's pick, not to a variable, so the model reaches 
 ### Editing a toggle
 
 - **Name**: Shown on the row and on its output. A Chip shows Name · $variable (the variable while Show is on). A name colour also colours its variable.
-- **Variable**: Gets true or false. It follows the name until you change it. Internal until you turn off the row's globe. **Show** puts it under the name, or after it on a Chip.
+- **Variable**: Gets true or false, or the toggle's Value while on and nothing while off. `$name.bool` is always true or false. It follows the name until you change it. Internal until you turn off the row's globe. **Show** puts it under the name, or after it on a Chip.
 - **Looks**: An icon before the name, and colours for the icon, the name and the control itself, so Day can be yellow and Night blue. None keeps the theme's colour.
-- **Value (Pick one)**: What the picked variable gets when this toggle is picked, instead of its name. A text box like the Assembler's: `$` lists every variable upstream (Context Injector ones included) and tag, LoRA and embedding autocomplete work. A `$name` nothing upstream sets is flagged. Inline `{a|b}` picks need a seed, so they print as written here; roll them in a wildcard instead.
-- **Negative (Pick one)**: Words to keep out of the image while this toggle is picked. They go with the picked variable, so an Assembler that prints it sends them to its negative output. It can read `$variables`; a pick without one clears what the variable carried.
+- **Value**: What the toggle's variable gets while it is on, instead of true; off, it gets nothing, so `$rain` can print "heavy rain" or nothing. `$rain.bool` still reads true or false, for rules. In Pick one the picked variable gets it too, instead of the toggle's name. A text box like the Assembler's: `$` lists every variable upstream (Context Injector ones included) and tag, LoRA and embedding autocomplete work. A `$name` nothing upstream sets is flagged. Inline `{a|b}` picks need a seed, so they print as written here; roll them in a wildcard instead.
+- **Negative**: Words to keep out of the image while this toggle is on. They go with its variable (and, in Pick one, with the picked variable), so an Assembler that prints it sends them to its negative output, like a wildcard option's negative. It can read `$variables`; off, or without one, the variable carries none.
 - **Style (Any on)**: Switch, Check, Buttons (two words of your own, like Day / Night) or Chip (the name across the row). Hidden in Pick one, where the node's Style sets every row's look.
 - **Needs (Any on)**: Another toggle this one needs. While that one is off, this one is off too; it keeps your choice for when it comes back on.
 - **When off**: Nothing, Mute or Bypass: what happens to the nodes wired into the row's dot (and the canvas groups you pick) while the toggle is off. On, they run. When several toggles drive one node, off wins: it runs only while all of them let it (Mute beats Bypass).
@@ -377,6 +377,13 @@ Set a toggle's **When off** to **Mute** or **Bypass** and its row gets a dot on 
 
 > [!TIP]
 > This happens on the canvas, the moment the toggle flips, so the saved workflow keeps the modes. The wires to the dots never reach the run. An upstream value that sets a toggle changes its variable and output, not the modes.
+
+### Use a toggle in the prompt
+
+Give a toggle a **Value** and its variable holds that text while it is on and nothing while it is off: a Rain toggle with the Value "heavy rain" makes `$rain` print "heavy rain" or nothing (turn off its globe so the Assembler offers it). The switch itself is still there as `$rain.bool`, `true` or `false`, for rules and conditions, on this node and every one after it. Its **Negative** goes with the variable while it is on, so an Assembler that prints `$rain` also sends "sunny, dry" to its negative output.
+
+> [!NOTE]
+> Packs that read `$name.bool` need version 2.22 or later (schema 12), and `bool` can't name a tag group.
 
 ### Pick one
 
