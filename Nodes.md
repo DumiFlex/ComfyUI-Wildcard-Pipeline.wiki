@@ -815,7 +815,7 @@ Wire a Context's output into a **WP Debug**. After each Generate it shows everyt
 > [!TIP]
 > The filter box at the top of each tab searches by variable name or warning.
 
-**Show node** (in a row's menu) makes the module or field the row came from blink on the canvas.
+**Show node** (in a row's menu) makes the module or field the row came from blink on the canvas. A collapsed node, a folded bundle, a folded Toggles group or the Injector's folded row list opens first; a node inside a subgraph opens that subgraph, which is left as it is.
 
 ### Where to put it
 
