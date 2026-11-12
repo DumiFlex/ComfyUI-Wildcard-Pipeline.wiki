@@ -505,6 +505,16 @@ Write `a $style portrait of $subject, $lighting` and the Assembler puts each var
 
 **How empty variables are tidied.** When a variable comes out empty, the commas around it and a joining word left with nothing after it ("with", "and") are removed. Your own words stay: with `$hat`, `$scarf` and `$place` empty, `a girl wearing $hat with $scarf, $pose, in the $place` gives "a girl wearing, sitting". Write templates that still read well when something is empty (put the verb inside a combine), and use WP Prompt Cleaner to remove duplicates. Emoticon tags such as `:d` are kept.
 
+### Hide the variables you don't use
+
+A big Context offers many variables, and most of them feed other variables rather than the prompt. The eye button in the **variables** toolbar (beside Load, Save and Clear) marks every variable that neither this template nor the negative template reads as **internal**, so the chip strip and the `$` list only offer what you print.
+
+- Internal only hides a variable from Assemblers. Combines, rules, constraints and the Var nodes still read it, so `$hero` used inside `$scene` keeps working.
+- Every other Assembler on the same context is checked first: a variable one of them prints (`$x.0`, `$x.AXIS` and `$x.neg` count) is kept.
+- A Context module has one internal switch for all the variables it writes, so a fixed values module that also writes a variable in use is left as it is.
+- It flips the same switches you would: the globe on a module, an Injector row, a toggle, a Model Info row or a Loop variable. The message says what it marked and what it kept and why; **Undo** in it puts everything back.
+- An Assembler whose template comes from a wire can't tell what it uses, so nothing it can see is marked.
+
 ### The negative output
 
 Wildcard options, fixed values, combines and derivations can carry negative words. The `negative` output collects them, but only for variables this template printed: an Assembler for a face detailer that prints just `$face` never gets the hair negatives.
