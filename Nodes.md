@@ -337,21 +337,26 @@ Constraints react to a wildcard's pick, not to a variable, so the model reaches 
 ### Controls
 
 - **upstream (in)**: Optional Context to extend. Only nodes after this one see the toggle variables. It can also set toggles (see below).
-- **Pencil (toolbar)**: Select the node and the indigo pencil in ComfyUI's selection toolbar opens the edit view: the mode, the grips to reorder, a pencil per row, Add toggle and Add label. **Done** goes back to the clean view, which shows only the switches.
+- **Pencil (toolbar)**: Select the node and the indigo pencil in ComfyUI's selection toolbar opens the edit view: the mode, the Pick one options, the grips to reorder, the row buttons, Add toggle and Add label. **Done** goes back to the clean view, which shows only the switches.
 - **Any on / Pick one**: Any on: every toggle is on or off by itself. Pick one: exactly one is on, like radio buttons.
 - **writes (Pick one)**: Optional variable that also gets the picked toggle's value (or its name), so one rule can branch on it.
-- **Pencil (row)**: Opens the toggle's edit panel.
+- **Show in Assembler (Pick one)**: The picked variable shows in the Assembler and can print in the prompt. Off, it is internal.
+- **Style (Pick one)**: How every row looks in Pick one: Radio (the default), Chip (the name across the row, lit when picked), Switch or Check.
+- **Pencil, globe, trash (row)**: Like a module on a Context node. The pencil opens the toggle's settings in a window, with the row drawn on top as the node will show it; **Done** saves, **Cancel** drops the changes. The globe (on by default) keeps the toggle's variable internal: rules read it, the Assembler doesn't offer it. Turn it off to use the variable in a prompt. The trash removes the toggle.
+- **Labels**: A label groups the toggles under it. Its arrow folds it, and its icon and colour buttons pick any icon and any colour; its toggles wear that colour on their left edge.
 - **control dots (in)**: A toggle that mutes or bypasses has a dot at the left of its row: wire the nodes it drives into it.
-- **context (out)**: The Context with every toggle variable added, all internal.
+- **context (out)**: The Context with every toggle variable added. Internal ones (the globe) are for rules only; the rest show in the Assembler.
 - **toggle outputs**: One BOOLEAN per toggle that has an output, at the right of its row. Up to 16.
 
 ### Editing a toggle
 
-- **Name**: Shown on the row and on its output.
-- **Variable**: Gets true or false. It follows the name until you change it. Always internal, so it never prints in the prompt. **Show** puts it under the name in the clean view.
-- **Value (Pick one)**: What the picked variable gets when this toggle is picked, instead of its name. It can read `$variables` from upstream.
-- **Style**: Switch, Check, Buttons (two words of your own, like Day / Night) or Chip (a small chip with the name).
-- **Needs**: Another toggle this one needs. While that one is off, this one is off too; it keeps your choice for when it comes back on.
+- **Name**: Shown on the row and on its output. A Chip shows Name · $variable (the variable while Show is on). A name colour also colours its variable.
+- **Variable**: Gets true or false. It follows the name until you change it. Internal until you turn off the row's globe. **Show** puts it under the name, or after it on a Chip.
+- **Looks**: An icon before the name, and colours for the icon, the name and the control itself, so Day can be yellow and Night blue. None keeps the theme's colour.
+- **Value (Pick one)**: What the picked variable gets when this toggle is picked, instead of its name. A text box like the Assembler's: `$` lists every variable upstream (Context Injector ones included) and tag, LoRA and embedding autocomplete work. A `$name` nothing upstream sets is flagged. Inline `{a|b}` picks need a seed, so they print as written here; roll them in a wildcard instead.
+- **Negative (Pick one)**: Words to keep out of the image while this toggle is picked. They go with the picked variable, so an Assembler that prints it sends them to its negative output. It can read `$variables`; a pick without one clears what the variable carried.
+- **Style (Any on)**: Switch, Check, Buttons (two words of your own, like Day / Night) or Chip (the name across the row). Hidden in Pick one, where the node's Style sets every row's look.
+- **Needs (Any on)**: Another toggle this one needs. While that one is off, this one is off too; it keeps your choice for when it comes back on.
 - **When off**: Nothing, Mute or Bypass: what happens to the nodes wired into the row's dot (and the canvas groups you pick) while the toggle is off. On, they run. When several toggles drive one node, off wins: it runs only while all of them let it (Mute beats Bypass).
 - **Invert**: Mute or bypass while the toggle is ON instead, for a node used only as a switchboard.
 - **Canvas groups**: Groups on the canvas whose nodes When off also covers, by title. No wires needed.
@@ -360,7 +365,7 @@ Constraints react to a wildcard's pick, not to a variable, so the model reaches 
 - **BOOLEAN output**: Show an output for switch nodes. Off for a toggle only rules read.
 
 > [!TIP]
-> Drag the grip to reorder. A label moves with its toggles. Moving a row never re-points a wire: each output stays with its toggle.
+> Drag the grip to reorder. A toggle dropped under a label joins that group (a folded one opens), and one dropped above the first label leaves its group. A label moves with its toggles. Moving a row never re-points a wire: each output stays with its toggle.
 
 ### Mute or bypass nodes
 
@@ -375,7 +380,7 @@ Set a toggle's **When off** to **Mute** or **Bypass** and its row gets a dot on 
 
 ### Pick one
 
-One toggle is on. Which one, first match wins: the toggle the upstream picked variable names (with **Upstream can pick**), then the first toggle upstream set to a yes word, then the first one you switched on. The picked variable gets the toggle's **Value**, or its name; it is internal unless **Show in prompt** is on.
+One toggle is on. Which one, first match wins: the toggle the upstream picked variable names (with **Upstream can pick**), then the first toggle upstream set to a yes word, then the first one you switched on. The picked variable gets the toggle's **Value**, or its name; it is internal unless **Show in Assembler** is on.
 
 ### Merge the Boolean nodes you have
 
