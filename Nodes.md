@@ -342,6 +342,7 @@ Constraints react to a wildcard's pick, not to a variable, so the model reaches 
 - **writes (Pick one)**: Optional variable that also gets the picked toggle's value (or its name), so one rule can branch on it.
 - **Show in Assembler (Pick one)**: The picked variable shows in the Assembler and can print in the prompt. Off, it is internal.
 - **Style (Pick one)**: How every row looks in Pick one: Radio (the default), Chip (the name across the row, lit when picked), Switch or Check.
+- **Layout**: Rows (one row per toggle, the default) or Grid (each toggle in a tile, the tiles wrapping to the node's width), in both modes and every style. Each label has the same switch for its own group. See [Rows or a grid](#rows-or-a-grid).
 - **Pencil, globe, trash (row)**: Like a module on a Context node. The pencil opens the toggle's settings in a window, with the row drawn on top as the node will show it; **Done** saves, **Cancel** drops the changes. The globe (on by default) keeps the toggle's variable internal: rules read it, the Assembler doesn't offer it. Turn it off to use the variable in a prompt. The trash removes the toggle.
 - **Labels**: A label groups the toggles under it. Its arrow folds it, and its icon and colour buttons pick any icon and any colour; its toggles wear that colour on their left edge.
 - **control dots (in)**: A toggle that mutes or bypasses has a dot at the left of its row: wire the nodes it drives into it.
@@ -355,6 +356,7 @@ Constraints react to a wildcard's pick, not to a variable, so the model reaches 
 - **Looks**: An icon before the name, and colours for the icon, the name and the control itself, so Day can be yellow and Night blue. None keeps the theme's colour.
 - **Value**: What the toggle's variable gets while it is on, instead of true; off, it gets nothing, so `$rain` can print "heavy rain" or nothing. `$rain.bool` still reads true or false, for rules. In Pick one the picked variable gets it too, instead of the toggle's name. A text box like the Assembler's: `$` lists every variable upstream (Context Injector ones included) and tag, LoRA and embedding autocomplete work. A `$name` nothing upstream sets is flagged. Inline `{a|b}` picks need a seed, so they print as written here; roll them in a wildcard instead.
 - **Negative**: Words to keep out of the image while this toggle is on. They go with its variable (and, in Pick one, with the picked variable), so an Assembler that prints it sends them to its negative output, like a wildcard option's negative. It can read `$variables`; off, or without one, the variable carries none.
+- **Off value / Off negative (Any on)**: What the variable gets while the toggle is OFF, with its own negative. A Buttons toggle Anime / Real can write "anime style" or "photorealistic". Empty, off prints nothing.
 - **Style (Any on)**: Switch, Check, Buttons (two words of your own, like Day / Night) or Chip (the name across the row). Hidden in Pick one, where the node's Style sets every row's look.
 - **Needs (Any on)**: Another toggle this one needs. While that one is off, this one is off too; it keeps your choice for when it comes back on.
 - **When off**: Nothing, Mute or Bypass: what happens to the nodes wired into the row's dot (and the canvas groups you pick) while the toggle is off. On, they run. When several toggles drive one node, off wins: it runs only while all of them let it (Mute beats Bypass).
@@ -382,8 +384,16 @@ Set a toggle's **When off** to **Mute** or **Bypass** and its row gets a dot on 
 
 Give a toggle a **Value** and its variable holds that text while it is on and nothing while it is off: a Rain toggle with the Value "heavy rain" makes `$rain` print "heavy rain" or nothing (turn off its globe so the Assembler offers it). The switch itself is still there as `$rain.bool`, `true` or `false`, for rules and conditions, on this node and every one after it. Its **Negative** goes with the variable while it is on, so an Assembler that prints `$rain` also sends "sunny, dry" to its negative output.
 
+An Any on toggle can also say what it writes while off: its **Off value** and **Off negative** take over when the switch is off, so one toggle can print either of two texts.
+
 > [!NOTE]
 > Packs that read `$name.bool` need version 2.22 or later (schema 12), and `bool` can't name a tag group.
+
+### Rows or a grid
+
+The **Layout** switch in the edit bar draws the node as Rows or as a Grid: each toggle in a tile, the tiles wrapping to the node's width (the node never resizes itself). Each label has the same switch for its own group, so one group can be a grid while another stays rows; picking the node's layout there makes the group follow the node again.
+
+In a grid, thin lines under a group's tiles carry the dots: mute/bypass dots stack on the left with their toggle's name and BOOLEAN outputs on the right with theirs, each side packed on its own, so one line can hold two toggles (Dawn | Dawn, then Sunset | Night). The arrow on the first line merges the group's lines into one that carries every dot, like the Context Injector's merged wires; the arrow on the merged line opens them again. Rows keep their dots on the row, and the edit view always shows rows so you can reorder them.
 
 ### Pick one
 
