@@ -566,7 +566,7 @@ Wire a prompt, usually from a **WP Prompt Assembler**, into the Cleaner. It tidi
 ### Inputs and outputs
 
 - **prompt (in)**: The text to clean, usually from a WP Prompt Assembler. Any text works.
-- **cleaner widget**: Pick a mode and a preset, switch single rules on or off, and edit the blocklist. After a run it shows how many fixes each rule made.
+- **cleaner widget**: Pick a mode and a preset, switch single rules on or off, and edit the blocklist. After a run it shows how many fixes each rule made, and **Last run** opens the run in a window.
 - **negative (in)**: Optional. A negative to clean too: type it or wire in the Assembler's negative. Left empty, the negative output is empty.
 - **blocklist (in)**: Optional text from another node, such as one shared word list feeding several cleaners. Its entries join the panel's blocklist (comma- or newline-separated in list mode, one per line in regex mode) and turn the blocklist on; the Blocklist button reads + input. Its dot sits beside that button and shows when you hover it or wire it.
 - **prompt (out)**: The cleaned prompt, for CLIP Text Encode.
@@ -600,6 +600,14 @@ With a negative wired in, one Cleaner cleans both. The rule list gets a second c
 
 **Drop negative tags also in prompt** (off by default) removes a tag from the negative when the prompt asks for it too, since the model can't both draw it and avoid it. Either way, the run stats name the tags the two share.
 
+### Last run
+
+After a run, click **Last run** at the bottom of the node. A window shows the text before and after side by side: removed tags struck through on red, new ones on green. A rule that only rewrote a tag, such as ((silver hair)) becoming (silver hair:1.21), shows as one tag out and one tag in.
+
+Below that is one line per rule that changed something. Click a line to see that rule's own before and after, and why it fired: each tag a dedupe dropped beside the tag it repeats, each near-duplicate with how alike they are ("pixie cuts is 90% like pixie cut"), and each blocked tag with the blocklist entry it matched. The cause is marked in blue in the text. With a negative wired in, **Prompt** / **Negative** at the top switches between the two. **Copy cleaned text** copies the result.
+
+![The Last run window: Before and After side by side, then one line per rule. Opened lines show the dropped tag in red beside the tag it repeats or the entry it matched in blue, with that cause marked in blue in the text.](Images/wp-prompt-cleaner-last-run.png)
+
 ### Blocklist
 
 Add words or phrases you always want removed. Two modes:
@@ -608,7 +616,7 @@ Add words or phrases you always want removed. Two modes:
 - **Regex:** one pattern per line; capitals don't matter. A broken pattern is skipped and named in the run stats.
 
 > [!TIP]
-> Hover a rule for what it does. After a run, the count next to each rule shows what it removed.
+> Hover a rule for what it does. After a run, the count next to each rule shows what it removed, and **Last run** shows which tags and why.
 
 ---
 
