@@ -417,7 +417,7 @@ Repeated words are dropped, also when written differently: `(blurry:1.2)` counts
 
 ### Cleaning both prompts
 
-**WP Prompt Cleaner** has an optional `negative` input and a cleaned `negative` output. Its rule list has a second column for the negative, which follows the prompt's preset except fuzzy dedupe and the blocklist. Switch on **Drop negative tags also in prompt** to remove a word from the negative when the prompt asks for it; the report names the overlap either way.
+**WP Prompt Cleaner** has an optional `negative` input and a cleaned `negative` output. Its rule list has a second column for the negative, which follows the prompt's preset except fuzzy dedupe and the blocklist. Switch on **Drop negative tags also in prompt** to remove a word from the negative when the prompt asks for it; the Last run strip names the overlap on an amber line either way.
 
 ### Bulk add
 

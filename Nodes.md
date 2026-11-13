@@ -578,9 +578,9 @@ Wire a prompt, usually from a **WP Prompt Assembler**, into the Cleaner. It tidi
 
 ### Presets
 
-- **Gentle**: Only tidies spaces: removes doubled spaces and spaces at the ends. The safest choice.
+- **Gentle**: Only tidies spaces and commas: doubled spaces, spaces at the ends and before a comma, doubled commas and empty slots between them (blurry, , lowres becomes blurry, lowres). The safest choice.
 - **Balanced**: Also removes empty brackets, tidies LoRA tags and stray punctuation, and drops exact duplicate tags. None of these change what the prompt means. A good default.
-- **Aggressive**: Also merges stacked weights and drops near-duplicates ("bad hand" and "bad hands"). Now and then it removes something you meant to keep.
+- **Aggressive**: Also merges stacked weights and drops near-duplicates: the same words up to plurals and a leading a, an or the ("a knight", "knight" and "knights" keep the first), or tags 90% alike letter by letter, which includes the same tag at another weight. Now and then it removes something you meant to keep.
 - **Custom**: Shown when you've switched single rules away from the preset.
 
 ### Prompt syntax rules
@@ -598,13 +598,15 @@ Three rules read brackets and tags the way ComfyUI does. They work in both modes
 
 With a negative wired in, one Cleaner cleans both. The rule list gets a second column of tick boxes for the negative. It follows the prompt column, except near-duplicate removal and the blocklist are off: near-duplicates in a negative are usually on purpose, and blocked words often belong in a negative.
 
-**Drop negative tags also in prompt** (off by default) removes a tag from the negative when the prompt asks for it too, since the model can't both draw it and avoid it. Either way, the run stats name the tags the two share.
+**Drop negative tags also in prompt** (off by default) removes a tag from the negative when the prompt asks for it too, since the model can't both draw it and avoid it. Either way, the Last run strip names the tags the two share on an amber line of their own.
 
 ### Last run
 
 After a run, click **Last run** at the bottom of the node. A window shows the text before and after side by side: removed tags struck through on red, new ones on green. A rule that only rewrote a tag, such as ((silver hair)) becoming (silver hair:1.21), shows as one tag out and one tag in.
 
-Below that is one line per rule that changed something. Click a line to see that rule's own before and after, and why it fired: each tag a dedupe dropped beside the tag it repeats, each near-duplicate with how alike they are ("pixie cuts is 90% like pixie cut"), and each blocked tag with the blocklist entry it matched. The cause is marked in blue in the text. With a negative wired in, **Prompt** / **Negative** at the top switches between the two. **Copy cleaned text** copies the result.
+Below that is one line per rule that changed something. Click a line to see that rule's own before and after, and why it fired: each tag a dedupe dropped beside the tag it repeats, each near-duplicate with how alike they are ("detailed backround is 94% like detailed background") or, for a plural or a/the, that it "is another form of" the tag kept, and each blocked tag with the blocklist entry it matched. The cause is marked in blue in the text. With a negative wired in, **Prompt** / **Negative** at the top switches between the two. **Copy cleaned text** copies the result.
+
+Each rule runs once per run, in the order of the list (bracket and LoRA rules first, then whitespace, punctuation, tag dedupe, fuzzy dedupe, blocklist), on what the rule before left. So a rule can count 0 because an earlier one already fixed it: the empty slot in `blurry, , lowres` goes with whitespace, leaving punctuation nothing. Duplicate removal never touches `BREAK` or `AND`, and punctuation keeps emoticon tags such as `:3` and `-_-`.
 
 ![The Last run window: Before and After side by side, then one line per rule. Opened lines show the dropped tag in red beside the tag it repeats or the entry it matched in blue, with that cause marked in blue in the text.](Images/wp-prompt-cleaner-last-run.png)
 
