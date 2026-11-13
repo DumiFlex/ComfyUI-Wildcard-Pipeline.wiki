@@ -237,7 +237,7 @@ Click **Add template row** and write a template like `$input_0 by $input_1`. A t
 **How it works.** A row made for a wired input can only use its own input in its template. It disappears when you unplug that input. Up to 10 inputs per Injector; chain a second one for more. Text works best: images and latents turn into their text description, which is rarely useful in a prompt.
 
 > [!TIP]
-> Setting a variable here clears the negatives it had from earlier nodes; the row's own negative takes their place. A hidden row, or one that only feeds a derivation, never adds to a negative.
+> Setting a variable here clears the negatives it had from earlier nodes; the row's own negative takes their place. A template row also carries the negatives of the variables it reads, before its own: `$outfit` = "$cloak with a silver clasp" brings `$cloak`'s "torn fabric". A hidden row, or one that only feeds a derivation, never adds to a negative.
 
 ---
 
@@ -382,7 +382,7 @@ Set a toggle's **When off** to **Mute** or **Bypass** and its row gets a dot on 
 
 ### Use a toggle in the prompt
 
-Give a toggle a **Value** and its variable holds that text while it is on and nothing while it is off: a Rain toggle with the Value "heavy rain" makes `$rain` print "heavy rain" or nothing (turn off its globe so the Assembler offers it). The switch itself is still there as `$rain.bool`, `true` or `false`, for rules and conditions, on this node and every one after it. Its **Negative** goes with the variable while it is on, so an Assembler that prints `$rain` also sends "sunny, dry" to its negative output.
+Give a toggle a **Value** and its variable holds that text while it is on and nothing while it is off: a Rain toggle with the Value "heavy rain" makes `$rain` print "heavy rain" or nothing (turn off its globe so the Assembler offers it). The switch itself is still there as `$rain.bool`, `true` or `false`, for rules and conditions, on this node and every one after it. Its **Negative** goes with the variable while it is on, so an Assembler that prints `$rain` also sends "sunny, dry" to its negative output. A Value that reads a `$variable` brings that variable's negatives along too.
 
 An Any on toggle can also say what it writes while off: its **Off value** and **Off negative** take over when the switch is off, so one toggle can print either of two texts.
 
