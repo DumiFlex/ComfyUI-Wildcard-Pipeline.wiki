@@ -399,6 +399,8 @@ In a grid, thin lines under a group's tiles carry the dots: mute/bypass dots sta
 
 One toggle is on. Which one, first match wins: the toggle the upstream picked variable names (with **Upstream can pick**), then the first toggle upstream set to a yes word, then the first one you switched on. The picked variable gets the toggle's **Value**, or its name; it is internal unless **Show in Assembler** is on.
 
+By default you can switch the picked toggle off too, so none is on. Tick **Always one on** to make the group work like radio buttons: one toggle is always on, clicking it again does nothing, and you switch by picking another. With none on, the first toggle is picked.
+
 ### Merge the Boolean nodes you have
 
 Select Boolean nodes, right-click one and pick **Merge into WP Toggles**. Each becomes a toggle named after its title, keeps its value, and its wires move to the matching output. A node can merge when its only output is BOOLEAN, nothing is wired into it and it has one on/off value, so ComfyUI's Boolean and most pack toggles work. Ctrl+Z undoes the merge.
