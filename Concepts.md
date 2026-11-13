@@ -38,7 +38,7 @@ A **WP Context** runs its modules from top to bottom. Each one writes a value in
 | `@{…}` | A fresh pick from another wildcard. Type **@** to insert one; it shows as a chip. It can narrow the pick to some tags (`warm or cool`) or leave out the null option. Written out it looks like `@{abcd1234#Mood:calm or intense!null}`: the 8-letter id, then an optional name, filter and `!null`. More in [Chips & references](Concepts#chips--references). |
 | `{a\|b\|c}` | Picks one part each run. `{3::cat\|dog}` makes cat three times as likely. |
 | `{2$$a\|b\|c}` | Picks two different parts, joined by a comma. `{2$$ and $$a\|b\|c}` joins them with " and "; `{1-3$$a\|b\|c}` picks between one and three. Add `~` (`{2~$$a\|b\|c}`) to allow the same part twice. |
-| `$$` · `@@` · `{{` | Print a plain `$`, `@` or `{`. |
+| `$$` · `@@` | Print a plain `$` or `@`. Braces need no escape. |
 
 > [!TIP]
 > These nest: a part of `{…}` can hold a reference or another choice, such as `{a @{abcd1234} cat|{2$$, $$red|blue|green} sky}`.
