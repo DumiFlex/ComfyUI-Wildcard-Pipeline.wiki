@@ -501,6 +501,7 @@ Write `a $style portrait of $subject, $lighting` and the Assembler puts each var
 - A variable nothing sets is underlined in amber and shows as a dashed chip, and prints nothing when you run. Click the chip to remove it from the template.
 - `$$` prints a single dollar sign.
 - **Save** and **Load** in the toolbar keep templates in your library (see [Templates](Modules#templates)).
+- To take the template from another node, wire its text into the `template` input (hover the box to see the dot). The box then says **From the template input**; the wired text is the template and its `$variables` still fill in. The negative template takes a wire the same way. Disconnect the wire to type in the box again.
 
 > [!WARNING]
 > The Assembler doesn't roll. `{a|b|c}` prints exactly as typed and `@{…}` prints nothing. Put choices in a wildcard or combine and print its variable.
