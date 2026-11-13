@@ -1020,7 +1020,7 @@ A note that explains a workflow on the canvas: a numbered step, a warning or tip
 
 ### What it does
 
-It looks like a panel, not a node: no title bar, no frame and no sockets, in the classic renderer and in Nodes 2.0, and its selection outline hugs the panel. Add it from the node search (`WP Note`); a new note opens in its editor and starts pinned.
+It looks like a panel, not a node: no title bar, no frame and no sockets, in the classic renderer and in Nodes 2.0, and its selection outline hugs the panel. Add it from the node search (`WP Note`); a new note opens in its editor, unpinned.
 
 ### Looks
 
@@ -1039,7 +1039,7 @@ Unpin a note to drag it like any node. A Card or Sticky resizes from its corner:
 | Tone | **Step** (a numbered circle), **Icon** (pick any icon) or **Plain** (no badge). |
 | Colour | Presets that follow the theme (Accent, Tip, Info, Warning, Danger, Teal, Violet, Neutral), or any colour from the picker. |
 | Look | Card, Sticky or Label. |
-| Pinned | ComfyUI's own pin: a pinned note can't be moved or resized by accident. |
+| Pinned | ComfyUI's own pin: a pinned note can't be moved or resized by accident. New notes start unpinned; a saved workflow keeps each note's pin. |
 | Title | Bold at the top, or on a Label's pill. |
 | Text | Markdown, with a formatting bar over it. |
 
