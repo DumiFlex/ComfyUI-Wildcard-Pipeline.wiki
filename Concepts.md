@@ -275,7 +275,9 @@ The tick box on a row works per frame too. A frame uses its own setting if it ha
 - **On in the base, off on a frame:** the module runs everywhere except that frame.
 - **Off in the base, on on a frame:** the module only runs on that frame, so an extra element shows up just there.
 
-A frame with a module off still makes an image; the module just adds nothing. WP Debug shows whether a module was off for that frame or off everywhere.
+A frame with a module off still makes an image; the module just adds nothing. WP Debug shows whether a module was off for that frame or off everywhere, and a module that is off in the base but on for some frames says where it runs (`off · on #4`).
+
+The **WP Prompt Assembler** knows about this. A variable that only some frames set is not missing: its chip is blue with a dashed edge and a frame tag (`#4`), the variables header counts it as **on some frames**, its underline in the template is a blue dotted line, and pointing at it says which frames set it and which render it empty. The preview shows one frame at a time: the one picked under **Edit frame** (frame 1 while `base` is picked), or step through them with the **‹ 1/4 ›** arrows above it, which move the Edit frame pick too. On a frame that doesn't set the variable, the preview strikes it through and says it is empty there. Run only warns about a variable that no frame sets.
 
 ### Lock a pick on one frame
 

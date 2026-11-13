@@ -499,6 +499,7 @@ Write `a $style portrait of $subject, $lighting` and the Assembler puts each var
 
 - Type `$` and pick a variable, or click a chip in the **variables** strip to insert it at the cursor.
 - A variable nothing sets is underlined in amber and shows as a dashed chip, and prints nothing when you run. Click the chip to remove it from the template.
+- With a **WP Context Loop** upstream, a variable that only some frames set (a module switched on or off per frame) is not missing: its chip is blue with a frame tag such as `#4`, the header counts it as **on some frames**, and pointing at it says which frames render it empty. The preview shows one frame, the one picked under the Loop's **Edit frame**; the **‹ 1/4 ›** arrows above it step through them. See [Per-iteration overrides](Concepts#per-iteration-overrides).
 - `$$` prints a single dollar sign.
 - **Save** and **Load** in the toolbar keep templates in your library (see [Templates](Modules#templates)).
 - To take the template from another node, wire its text into the `template` input (hover the box to see the dot). The box then says **From the template input**; the wired text is the template and its `$variables` still fill in. The negative template takes a wire the same way. Disconnect the wire to type in the box again.
