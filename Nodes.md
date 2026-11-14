@@ -762,7 +762,7 @@ Comparing runs side by side is easier when every image says what it is. **WP Lab
 ### Inputs & outputs
 
 - **images**: one image, a batch, a list, or a list of batches. Required.
-- **labels**: optional text, one entry per item and one line per image of its batch; one line covers the whole batch, and a single one-line label covers every image of every item. The Image Filter's **labels** output fits straight in. One typed text with a line per image works too.
+- **labels**: optional text, one entry per item and one line per image of its batch; one line covers the whole batch, and a single one-line label covers every image of every item. The Image Filter's **labels** output fits straight in. One typed text with a line per image works too, spread over the images in order. When the lines and images don't match, a warning under the run line says how many images got no line or how many lines were left over.
 - **label_text**: optional text from another node for what each image shows; the tokens still work. A list gives one text per item, the last one covering any item past it.
 - **title**: optional text from another node for the grid title. Once wired, the panel's Title shows that it comes from the wire.
 - **row_headers, column_headers**: optional text from another node, one header per line (a list gives one per entry). Wiring one sets that side to typed headers and replaces its dropdown on the panel. Like a built-in widget's, each text input's dot sits beside the field it feeds (Text, Rows, Columns, Title) and shows when you hover that field or wire it.
@@ -772,7 +772,8 @@ Comparing runs side by side is easier when every image says what it is. **WP Lab
 ### Label
 
 - **Text**: what each image shows. `{label}` is the incoming label (the default), `{frame}` and `{image}` count from 1 per input item, `{index}` counts across all images, `{count}` is how many there are. `\n` breaks a line. Hover a token above the box for what it gives. Without a labels input, `#{index}` numbers every image.
-- **Place**: above, below, left or right adds a strip beside the image. **Over image** draws a see-through band over the top or bottom and keeps the size. The last button draws no label.
+- **Place**: above, below, left or right adds a strip beside the image. **Over image** draws a see-through band over that edge instead and keeps the size, on any side. The last button draws no label.
+- **Text direction** (left and right only): horizontal text, or vertical text turned along the edge (reading upwards on the left, downwards on the right), which keeps the strip thin.
 - **Font and size**: your system fonts plus any you drop into the extension's `fonts` folder; type to search. An empty size is automatic, a share of the image width, so labels read the same at 512 px and at 4K. A font the machine doesn't have falls back to the default.
 - **Colours**: click a swatch for the colour square and a hex box. The strip or band also has an opacity, and **None** drops it.
 
@@ -790,13 +791,15 @@ Images can come as one batch, a list, or a list of batches, and each wants a dif
 ### The grid
 
 - **Layout**: fit the run, one row or column per frame, fill rows (with a column count, empty = near square), all in one row, all in one column. Label-part headers set the layout themselves.
-- **Rows, Columns**: no headers, typed (one header per line in the box that opens), or a label part. The list shows what each part held on the last run.
+- **Rows, Columns**: no headers, typed (one header per line in the box that opens), or a label part. The list shows what each part held on the last run. The node warns when typed headers are fewer or more than the rows or columns.
 - **Title, Spacing**: the line above the grid; the gap between cells, the edge around the grid, and the cell width (empty keeps image sizes, a number scales every cell to it).
 - **Colours**: the grid's background and the colour of headers and title. **Reset** puts spacing and these back.
 
 ### XY plots from labels
 
 A label can hold parts joined by ` · `. The Image Filter writes `#3 · red · pencil`: the frame, then the sweep options in the loop's order, then the image number when a frame has more than one. With **Rows from label part 2** and **Columns from label part 3** (what the XY plot preset picks here), every image lands under its options whatever order it came in, the options become the headers, and the cells keep just `#3`. Two images with the same options (another seed) repeat the row.
+
+An image with no label line (four images, three lines), or one whose label lacks a part, goes to a last row or column headed **(no label)**, so the grid stays a grid, and its cell keeps a blank strip in the grid's background. Column headers sit on the cells, so a header that wraps lines up with its neighbours.
 
 ### Good to know
 
