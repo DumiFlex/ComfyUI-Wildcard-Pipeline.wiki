@@ -17,6 +17,10 @@ on the Context's output. Its Variables tab shows every value and who set it, and
 - **$name in a wildcard option prints as typed**: Options and fixed values can't read variables. Use a Combine below them.
 - **Commas or words go missing around an empty variable**: The Assembler tidies the commas and joining words around a variable that came out empty. Write the template so it still reads well when something is empty.
 
+### The run stops
+
+- **The run stops and only "Job failed" flashes**: A WP node stopped it, for example WP Var → Choice set to stop the run when nothing matches. The reason now shows on that node in red (Var → Choice puts it on its last execute line, other WP nodes in a strip at the top) and in a WP message at the corner of the canvas. It goes away when the next run gets past the node, or press its ×.
+
 ### Picks don't change the way you expect
 
 - **The same prompt every Generate**: The Context's seed is set to fixed, or the rows are locked or hold their pick. Set the seed to randomize, or unlock the rows.

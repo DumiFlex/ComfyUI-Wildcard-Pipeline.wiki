@@ -1007,7 +1007,7 @@ So `true maybe false` has two: index 0 is `true`, index 1 is `false`.
 - **var_name**: The $variable to read. The list shows every variable the wired Context has.
 - **match**: How close the text must be to an option: exact, loose (the default) or closest. See below.
 - **fallback**: A dropdown of the options of the input it's wired into, filled when you connect it. Used when nothing matches or the variable is empty. **(first option)** means the first option in the list.
-- **if_no_match**: use fallback carries on with the fallback and warns you. stop the run stops here and lists some of the options.
+- **if_no_match**: use fallback carries on with the fallback and warns you. stop the run stops here and lists some of the options: the reason shows in red on the node and in a message.
 - **choice (out)**: Wire it into a dropdown input: ckpt_name, sampler_name, scheduler, vae_name, lora_name and so on. The line under the picker names what it feeds and how many options that has.
 
 ### How it matches
@@ -1016,7 +1016,7 @@ So `true maybe false` has two: index 0 is `true`, index 1 is `false`.
 - **loose**: capitals, folders, the file extension, spaces, `_`, `-` and `.` don't matter, so `Euler A` finds `euler_ancestral`. If that finds nothing, it takes the shortest option that starts with your text, then one that contains it, so `dpmpp 2m` finds `dpmpp_2m` and not `dpmpp_2m_sde`.
 - **closest**: loose, and then the most similar option, so a typo like `dreamshapr` still lands.
 
-After a run the picker shows what it sent and how it found it. When it used the fallback, the line turns amber and a warning pops up.
+After a run the picker shows what it sent and how it found it. When it used the fallback, the line turns amber and a warning pops up. When **stop the run** stopped it, the line reads **stopped the run** in red with the reason under it (the variable was empty, or nothing matched, with some of the options), and a message says the same at the corner of the canvas. The next run that gets past the node clears it.
 
 > [!WARNING]
 > Without this node ComfyUI doesn't check text that comes in through a wire: a name that isn't in the list only fails inside the loader. WP Var → Choice checks it first.
