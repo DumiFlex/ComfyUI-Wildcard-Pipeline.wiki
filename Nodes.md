@@ -30,6 +30,8 @@ On **WP Toggles**, **WP Note** and **WP Bookmark** the same toolbar also has an 
 
 *Holds your modules, rolls them every run and passes the $variables on.*
 
+▶ **Video:** [WP Context in depth](https://youtu.be/wkuk_8ytG5s) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
+
 ### What it does
 
 Add a wildcard and the node rolls it into `$subject`; add a fixed value and you get `$style`. On every Generate the node runs its modules from top to bottom and passes the finished list of variables to the next node.
@@ -82,6 +84,8 @@ Drag a row by its handle to reorder it or move it to another Context. Untick a r
 ## WP Context Loop
 
 *Make several variations in one Generate.*
+
+▶ **Video:** [WP Context Loop in depth](https://youtu.be/Oq86nN1CH1c) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
 
 ### What it does
 
@@ -156,6 +160,8 @@ Skipped frames and seed locks move with their combination when you change the sw
 
 *One sampler seed per loop frame, so each frame makes its own image.*
 
+▶ **Video:** [WP Seed List in depth](https://youtu.be/Se5_0BDex9A) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
+
 ### What it does
 
 A plain KSampler takes one seed and uses it for every frame of a loop. Two frames that roll the same prompt then make the same image. WP Seed List gives the sampler a list of seeds instead, one per frame: frame 1 gets seed 1, frame 2 gets seed 2, and so on.
@@ -201,6 +207,8 @@ The count now follows the loop, so the two lists always line up.
 
 *Turn any value on the canvas into a $variable.*
 
+▶ **Video:** [WP Context Injector in depth](https://youtu.be/5pnV2ExnfQk) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
+
 ### An example
 
 You have a text box with and another with . Wire both into an Injector, name the rows `$outfit` and `$place`, and a template of `a woman wearing $outfit, $place` prints "a woman wearing red hoodie, ripped jeans, rooftop at night".
@@ -244,6 +252,8 @@ Click **Add template row** and write a template like `$input_0 by $input_1`. A t
 ## WP Model Info
 
 *Name the loaded checkpoint so rules can branch on it.*
+
+▶ **Video:** [WP Model Info in depth](https://youtu.be/QWK6l4IMCD4) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
 
 ### What it's for
 
@@ -319,6 +329,8 @@ Constraints react to a wildcard's pick, not to a variable, so the model reaches 
 ## WP Toggles
 
 *Several on/off switches in one node. Each writes a $variable for rules (true/false, or its own Value), can have a BOOLEAN output, and can mute or bypass other nodes.*
+
+▶ **Video:** [WP Toggles in depth](https://youtu.be/LSRj9uxAOTA) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
 
 ### What it's for
 
@@ -411,6 +423,8 @@ Select Boolean nodes, right-click one and pick **Merge into WP Toggles**. Each b
 
 *Gather nodes so one WP Toggles switch mutes or bypasses them all.*
 
+▶ **Video:** [WP Node Group in depth: switch many nodes at once](https://youtu.be/rWgYvOhoT0c) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
+
 ### What it's for
 
 **WP Node Group** collects nodes for a WP Toggles control. Wire the nodes in on the left and its output into a toggle's dot: when the toggle is off, every node in the group is muted or bypassed. Groups can go into groups. It never runs and is left out of the prompt.
@@ -458,6 +472,8 @@ With a group node in an outer group and another in an inner one, the outer node 
 
 *When the nodes it watches get muted or bypassed, mute, bypass or run a WP Node Group.*
 
+▶ **Video:** [WP Mode Relay in depth](https://youtu.be/LYNoJcENR1k) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
+
 ### What it's for
 
 **WP Mode Relay** chains mutes and bypasses. It watches the nodes wired into it and, when what they do changes, sets the nodes of the WP Node Group its output goes into. So muting a sampler can bypass its whole save branch, or bypassing one LoRA can let a different one run. It never runs and is left out of the prompt.
@@ -482,6 +498,8 @@ With a group node in an outer group and another in an inner one, the outer node 
 ## WP Prompt Assembler
 
 *Write a template with $variables and get the prompt and its negative.*
+
+▶ **Video:** [WP Prompt Assembler in depth](https://youtu.be/Zq7pY42f_qI) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
 
 ### What it does
 
@@ -547,6 +565,8 @@ More in [Negatives](Concepts#negatives).
 ## WP Prompt Cleaner
 
 *Tidy a prompt: duplicates, stray commas, brackets, LoRA tags, blocked words.*
+
+▶ **Video:** [WP Prompt Cleaner in depth](https://youtu.be/pxq0d4rCO8c) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
 
 ### What it's for
 
@@ -625,6 +645,8 @@ Add words or phrases you always want removed. Two modes:
 ## WP Image Filter
 
 *Pause the run and pick which images (and their prompts) go on.*
+
+▶ **Video:** [WP Image Filter in depth: pick, paint and refine](https://youtu.be/tcs5D7BiGTI) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
 
 ### What it's for
 
@@ -743,6 +765,8 @@ The **Last run** strip under the settings shows what the last run kept.
 
 ## WP Label & Grid
 
+
+▶ **Video:** [WP Label & Grid in depth: XY plots and contact sheets](https://youtu.be/T_-Dbi0qqD0) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
 Puts labels on images and lays them out in one labelled grid, from a single image up to a whole sweep.
 
 ### What it's for
@@ -814,6 +838,8 @@ An image with no label line (four images, three lines), or one whose label lacks
 
 *See every variable, pick and warning after a run.*
 
+▶ **Video:** [WP Debug in depth](https://youtu.be/iwPrjMEK6kg) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
+
 ### What it's for
 
 Wire a Context's output into a **WP Debug**. After each Generate it shows everything that reached that point. It has no output and changes nothing.
@@ -858,6 +884,8 @@ After one Context to check that step, or after the last to see everything. Use a
 
 *Turn a number in a $variable into a whole-number input.*
 
+▶ **Video:** [WP Var to Int in depth](https://youtu.be/4HQJLkxikkg) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
+
 ### What it's for
 
 A pick can hold a number: a size like `1920x1080`, a step count like `30 steps`, or just `512`. **WP Var → Int** takes the number out and gives it to any node that wants a whole number. If there's no number, it gives your default.
@@ -900,6 +928,8 @@ The node finds every whole number in the text (a minus sign counts), in order, a
 
 *Turn a number in a $variable into a decimal input.*
 
+▶ **Video:** [WP Var to Float in depth](https://youtu.be/VH7Ssu56szE) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
+
 ### What it's for
 
 A pick can hold a number such as `0.75`, `cfg 7.5` or `8`. **WP Var → Float** takes it out and gives it to any node that wants a decimal. Whole numbers work too. If there's no number, it gives your default.
@@ -939,6 +969,8 @@ The node finds every number in the text, in order, and **index** picks one:
 ## WP Var → Bool
 
 *Turn a yes/no in a $variable into a true/false input.*
+
+▶ **Video:** [WP Var to Bool in depth](https://youtu.be/vVwMWvdM44I) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
 
 ### What it's for
 
@@ -984,6 +1016,8 @@ So `true maybe false` has two: index 0 is `true`, index 1 is `false`.
 
 *Send a $variable into a dropdown input, such as the checkpoint or the sampler, so a wildcard can pick the model.*
 
+▶ **Video:** [WP Var to Choice in depth](https://youtu.be/wOF72EMrCz8) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
+
 ### What it's for
 
 **WP Var → Choice** sends a pick into any dropdown: the checkpoint, the sampler, the scheduler, the VAE or a LoRA name. It reads the real list of the dropdown it's wired into and finds the option your text names, so `wai nsfw v14` finds `illustrious/waiNSFW_v14.safetensors`. A wildcard of model names can then pick the model per image, or per frame in a Context Loop.
@@ -1028,6 +1062,8 @@ After a run the picker shows what it sent and how it found it. When it used the 
 
 ## WP Note
 
+
+▶ **Video:** [WP Note in depth](https://youtu.be/9ljZ5XU7o7A) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
 A note that explains a workflow on the canvas: a numbered step, a warning or tip with an icon, or a small label, with links into the built-in docs. It never runs and is left out of the prompt; its text is saved with the workflow.
 
 ![A Step card with docs buttons, a Warning card with its own icon, a Tip sticky, and a Label.](Images/wp-note.png)
@@ -1129,6 +1165,8 @@ Turn on **Also a bookmark** at the bottom of the editor and the note joins the *
 
 ## WP Bookmark
 
+
+▶ **Video:** [WP Bookmark in depth](https://youtu.be/jxBY9jJYLYc) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
 Marks a spot on the canvas so you can jump back to it with a shortcut or from the **Bookmarks** dock. It never runs and is left out of the prompt; its settings are saved with the workflow.
 
 ![A bookmark open in its edit view (select it and press the pencil in ComfyUI's selection toolbar), next to the KSampler it marks.](Images/wp-bookmark.png)

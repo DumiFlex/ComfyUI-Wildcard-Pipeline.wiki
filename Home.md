@@ -9,6 +9,7 @@ Wildcard Pipeline builds a different prompt every run from lists and rules you s
 ## Start here
 
 - **[[Quick Start]]**: your first working pipeline in a few minutes.
+- **[[Video tutorials|Video-Tutorials]]**: every feature shown in narrated videos, in six YouTube playlists.
 - **[[How to|How-To]]**: make variations in one click, make two picks agree, keep something the same, share a pack.
 - **[[Troubleshooting]]**: something prints nothing, never changes, or won't install.
 

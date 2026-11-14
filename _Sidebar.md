@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Quick Start]]
+- [[Video tutorials|Video-Tutorials]]
 - [[How to|How-To]]
 - [[Troubleshooting]]
 
