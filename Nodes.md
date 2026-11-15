@@ -374,6 +374,7 @@ Constraints react to a wildcard's pick, not to a variable, so the model reaches 
 - **When off**: Nothing, Mute or Bypass: what happens to the nodes wired into the row's dot (and the canvas groups you pick) while the toggle is off. On, they run. When several toggles drive one node, off wins: it runs only while all of them let it (Mute beats Bypass).
 - **Invert**: Mute or bypass while the toggle is ON instead, for a node used only as a switchboard.
 - **Canvas groups**: Groups on the canvas whose nodes When off also covers, by title. No wires needed.
+- **Wire dot in front of the row**: Untick it for a toggle that drives only canvas groups: the row, or its line under a grid, loses its dot, so nothing hangs there unwired. Picking the first group for a toggle with nothing wired unticks it for you. Unticking drops a wire that is in the dot.
 - **Upstream can set it**: When the upstream Context holds this toggle's variable as a yes/no word (`true`, `yes`, `on`, `1`, `false`, `no`, `off`, `0`), that value sets the switch for the run.
 - **Group**: Which label it sits under.
 - **BOOLEAN output**: Show an output for switch nodes. Off for a toggle only rules read.
@@ -405,7 +406,7 @@ An Any on toggle can also say what it writes while off: its **Off value** and **
 
 The **Layout** switch in the edit bar draws the node as Rows or as a Grid: each toggle in a tile, the tiles wrapping to the node's width (the node never resizes itself). Each label has the same switch for its own group, so one group can be a grid while another stays rows; picking the node's layout there makes the group follow the node again.
 
-In a grid, thin lines under a group's tiles carry the dots: mute/bypass dots stack on the left with their toggle's name and BOOLEAN outputs on the right with theirs, each side packed on its own, so one line can hold two toggles (Dawn | Dawn, then Sunset | Night). The arrow on the first line merges the group's lines into one that carries every dot, like the Context Injector's merged wires; the arrow on the merged line opens them again. Rows keep their dots on the row, and the edit view always shows rows so you can reorder them.
+In a grid, thin lines under a group's tiles carry the dots: mute/bypass dots stack on the left with their toggle's name and BOOLEAN outputs on the right with theirs, each side packed on its own, so one line can hold two toggles (Dawn | Dawn, then Sunset | Night). The arrow on the first line merges the group's lines into one that carries every dot, like the Context Injector's merged wires; the arrow on the merged line opens them again. Rows keep their dots on the row, and the edit view always shows rows so you can reorder them. A toggle that only bypasses canvas groups needs no dot: untick **Wire dot in front of the row** in its window and its line goes too.
 
 ### Pick one
 
