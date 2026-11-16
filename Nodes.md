@@ -12,6 +12,7 @@ On **WP Toggles**, **WP Slider**, **WP Note** and **WP Bookmark** the same toolb
 - [WP Model Info](#wp-model-info)
 - [WP Toggles](#wp-toggles)
 - [WP Slider](#wp-slider)
+- [WP Slider 2D](#wp-slider-2d)
 - [WP Node Group](#wp-node-group)
 - [WP Mode Relay](#wp-mode-relay)
 - [WP Prompt Assembler](#wp-prompt-assembler)
@@ -547,6 +548,45 @@ Each slider picks its **Style** in its window:
 - **Fader** stands the track up, value on top and name under it. Faders next to each other stand side by side like a mixing desk, and their output dots line up beside a list of their names.
 
 The edit view draws every slider as a row or a bar, so faders can be reordered like any other row.
+
+---
+
+## WP Slider 2D
+
+*One XY pad: drag a point to set two numbers at once. Each axis writes a $variable like a WP Slider slider and has its own INT or FLOAT output.*
+
+### What it's for
+
+**WP Slider 2D** is one pad with a point on it. Dragging the point sets two numbers at once: X across, Y up. Each axis is a slider of its own, so it writes `$its_variable` (the number, your text or a word per range), `$name.num` reads its number, and it drives its own output, `x` or `y`. Like WP Slider, the pad is part of the node, so it works in Nodes 2.0.
+
+![Width across and Height up in the Size style: the shaded box is the picture, the dashed lines mark 1:1, 4:3 and 16:9, and the corner reads 1024 × 1344.](Images/wp-slider-2d.png)
+
+### When to use it
+
+**Good for:** A picture size: Width across, Height up, wired into an Empty Latent Image, in the Size style. Two numbers you tune together: cfg and steps, two LoRA strengths. A camera pan and tilt from -1 to 1 in the Stick style. A mood map: calm to wild across, dark to bright up, each axis in Words mode, in the Map style.
+
+**Better with something else:** Numbers you set one at a time: WP Slider. A number a random pick should choose: a wildcard and WP Var → Float.
+
+### Controls
+
+- **upstream (in)**: Optional Context to extend. Only nodes after this one see the pad's variables.
+- **Pad**: Drag the point (or click anywhere on the pad) to set both numbers at once. Shift while dragging lands on finer values. With the point focused, the arrow keys move it one step (Shift: ten).
+- **X and Y**: Above the pad: each axis's name, its `$variable` (with the picked word in Words mode) and its number now.
+- **Pencil (toolbar)**: Select the node and the indigo pencil in ComfyUI's selection toolbar shows the edit strip: a pencil on each axis, the pad's style, shape, size and looks, **Swap** (trades the axes' settings) and **Done**.
+- **Style**: **Pad** is the plain pad. **Size** is for a picture size: the box to the point is shaded, dashed lines mark 1:1, 4:3, 3:4, 16:9 and 9:16, and the corner reads Width × Height. **Stick** is round with zero in the middle (set both ranges from -1 to 1) and keeps the point inside the circle. **Map** writes each Words axis's words on the pad, the one the point is in highlighted.
+- **Shape and size**: Square, Wide (3:2), Tall (2:3) or **Auto**, which follows the two ranges (0–1024 across and 0–1344 up is a 3:4 pad). **S**, **M** or **L** sets the pad's width; L fills the node.
+- **Dots and Snap to dots**: Dots left empty (Auto) puts a dot on every step of each axis (spread over the steps past 16); a number puts up to that many per side, always on steps; 0 hides them. **Snap to dots** makes the point land on a dot or an edge, and the arrow keys walk dot to dot.
+- **Area, Lines**: Area shades the box from the bottom-left corner to the point (Size always does); Lines draws lines through the point.
+- **context (out)**: The Context with both axis variables added.
+- **x / y (out)**: Each axis's number, named after the axis: an INT or a FLOAT (by default an INT at 0 decimals, else a FLOAT).
+
+![The four styles: Size, Stick, Map, and Pad with Snap to dots on a cfg × steps pad.](Images/wp-slider-2d-styles.png)
+
+### Editing an axis
+
+![The Height axis's window: the same settings as a WP Slider slider, with an Output type instead of the output box.](Images/wp-slider-2d-window.png)
+
+An axis's pencil opens the same window as a WP Slider slider: Name, Variable, Range, Snap to step, Value (Number, Text or Words), Negative and Looks work the same way. **Output** picks Auto, INT or FLOAT; an axis always has its output.
 
 ---
 
