@@ -2,7 +2,7 @@
 
 Every WP node, in the order you would usually wire them. The same text is in the extension: open the manager and click **Docs**, or select a WP node and press the indigo **?** in ComfyUI's selection toolbar (the bar over the selected node) to open its page in a window over the canvas, with the docs search and every other page beside it; **Open in manager** takes it to a full tab. ComfyUI's own ⓘ panel shows a shorter help page.
 
-On **WP Toggles**, **WP Note** and **WP Bookmark** the same toolbar also has an indigo **pencil** that opens or closes the node's editor. Our buttons sit on an indigo dot so you can tell them from ComfyUI's. Both work in the classic canvas and in Nodes 2.0.
+On **WP Toggles**, **WP Slider**, **WP Note** and **WP Bookmark** the same toolbar also has an indigo **pencil** that opens or closes the node's editor. Our buttons sit on an indigo dot so you can tell them from ComfyUI's. Both work in the classic canvas and in Nodes 2.0.
 
 - [WP Context](#wp-context)
 - [WP Context Loop](#wp-context-loop)
@@ -10,6 +10,7 @@ On **WP Toggles**, **WP Note** and **WP Bookmark** the same toolbar also has an 
 - [WP Context Injector](#wp-context-injector)
 - [WP Model Info](#wp-model-info)
 - [WP Toggles](#wp-toggles)
+- [WP Slider](#wp-slider)
 - [WP Node Group](#wp-node-group)
 - [WP Mode Relay](#wp-mode-relay)
 - [WP Prompt Assembler](#wp-prompt-assembler)
@@ -417,6 +418,63 @@ By default you can switch the picked toggle off too, so none is on. Tick **Alway
 ### Merge the Boolean nodes you have
 
 Select Boolean nodes, right-click one and pick **Merge into WP Toggles**. Each becomes a toggle named after its title, keeps its value, and its wires move to the matching output. A node can merge when its only output is BOOLEAN, nothing is wired into it and it has one on/off value, so ComfyUI's Boolean and most pack toggles work. Ctrl+Z undoes the merge.
+
+---
+
+## WP Slider
+
+*Several number sliders in one node. Each writes a $variable (the number, your text, or a word per range) and can have an INT or FLOAT output.*
+
+### What it's for
+
+**WP Slider** holds as many sliders as you need, each on its own row. A slider writes `$its_variable` for prompts and rules, and can show a number output at the right of its row for a sampler's steps or cfg, a LoRA strength or any other number input. It draws its sliders as part of the node, so it works in Nodes 2.0, where canvas-drawn sliders don't.
+
+![Steps, CFG and Detail have outputs, with their dots level with their rows. Camera is in Words mode and shows the word its number picks: wide shot.](Images/wp-slider.png)
+
+### When to use it
+
+**Good for:** Numbers you set by hand: LoRA strengths, steps, cfg, a detail weight. One number that feeds both a prompt and a node: `(intricate details:$detail.num)` and a FLOAT output. A dial that picks words: camera distance from close-up to wide shot.
+
+**Better with something else:** A number a random pick should choose: a wildcard and WP Var → Float. An on/off choice: WP Toggles.
+
+### Controls
+
+- **upstream (in)**: Optional Context to extend. Only nodes after this one see the slider variables.
+- **Sliders**: Drag a slider's track or type the number in the box after it (its arrows step by the slider's step).
+- **Pencil (toolbar)**: Select the node and the indigo pencil in ComfyUI's selection toolbar opens the edit view: the grips to reorder, the row buttons, Add slider and Add label. **Done** goes back to the clean view, which shows only the sliders.
+- **Pencil, globe, trash (row)**: Edit view only. The pencil opens the slider's settings in a window, with the row drawn on top as the node will show it; the globe keeps its variable internal (for rules only, never printed); the trash removes it.
+- **Add slider / Add label**: A new slider (0 to 1, step 0.05), or a label that groups the sliders under it. A label's arrow folds it; a folded label carries its sliders' output dots.
+- **context (out)**: The Context with every slider variable added.
+- **number outputs**: One per slider that has one, at the right of its row: an INT when the slider writes 0 decimals, else a FLOAT. Up to 16.
+
+### Editing a slider
+
+![The Camera slider's window in Words mode: up to 0.3 close-up, up to 0.7 medium shot, the rest wide shot with the negative "cropped".](Images/wp-slider-window.png)
+
+- **Name**: Shown on the row and on its output.
+- **Variable**: What the slider writes. It follows the name until you change it. **Show** puts it under the name, with the picked word in Words mode.
+- **Range**: Min, Max and Step of the track, and how many decimals the number is written with. 0 decimals writes a whole number and makes the output an INT.
+- **Value**: Number, Text or Words, see below.
+- **Negative**: Words to keep out of the image, carried by the slider's variable to an Assembler that prints it. In Words mode a word's own negative wins over this one.
+- **Looks**: An icon before the name and colours for the icon, the name and the track. **Marks** puts ticks at the ends of the track and at each Words range.
+- **Group**: Which label it sits under.
+- **INT / FLOAT output**: Show an output with the number. Off for a new slider.
+
+> [!TIP]
+> Drag the grip to reorder. A label moves with its sliders. Moving a row never re-points a wire: each output stays with its slider.
+
+### Number, text or words
+
+A slider's **Value** decides what its variable holds:
+
+- **Number** writes the number with the slider's decimals: `0.45`, or `28` at 0 decimals.
+- **Text** writes a text of your own that can read the number: a Detail slider with `(intricate details:$detail.num)` prints `(intricate details:1.2)`.
+- **Words** splits the track into ranges, each with a word: a Camera slider writes `close-up` up to 0.3, `medium shot` up to 0.7 and `wide shot` past that. The wide shot's negative `cropped` goes to the Assembler's negative output only while it is picked.
+
+Whatever the variable holds, `$camera.num` reads the number, in a template, a derivation or another slider's text, the way `$rain.bool` reads a toggle's switch. The output always sends the number.
+
+> [!NOTE]
+> Packs that read `$name.num` need version 2.23 or later (schema 13), and `num` can't name a tag group.
 
 ---
 
