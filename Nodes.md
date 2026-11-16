@@ -445,7 +445,7 @@ Select Boolean nodes, right-click one and pick **Merge into WP Toggles**. Each b
 - **Pencil, globe, trash (row)**: Edit view only. The pencil opens the slider's settings in a window, with the row drawn on top as the node will show it; the globe keeps its variable internal (for rules only, never printed); the trash removes it.
 - **Add slider / Add label**: A new slider (0 to 1, step 0.05), or a label that groups the sliders under it. A label's arrow folds it; a folded label carries its sliders' output dots.
 - **context (out)**: The Context with every slider variable added.
-- **number outputs**: One per slider that has one, at the right of its row: an INT when the slider writes 0 decimals, else a FLOAT. Up to 16.
+- **number outputs**: One per slider that has one, at the right of its row: an INT or a FLOAT (by default an INT when the slider writes 0 decimals, else a FLOAT; the slider's window can pick either). Up to 16.
 
 ### Editing a slider
 
@@ -453,12 +453,14 @@ Select Boolean nodes, right-click one and pick **Merge into WP Toggles**. Each b
 
 - **Name**: Shown on the row and on its output.
 - **Variable**: What the slider writes. It follows the name until you change it. **Show** puts it under the name, with the picked word in Words mode.
-- **Range**: Min, Max and Step of the track, and how many decimals the number is written with. 0 decimals writes a whole number and makes the output an INT.
+- **Range**: Min, Max and Step of the track, and how many decimals the number is written with. 0 decimals writes a whole number and makes an Auto output an INT.
+- **Snap to step**: On (the default), a drag lands on the step. Hold **Shift** while dragging to land on any value the decimals can write; off, every drag does that (the arrow keys still move by the step).
 - **Value**: Number, Text or Words, see below.
 - **Negative**: Words to keep out of the image, carried by the slider's variable to an Assembler that prints it. In Words mode a word's own negative wins over this one.
+- **Style**: Row, Bar or Fader, see below.
 - **Looks**: An icon before the name and colours for the icon, the name and the track. **Marks** puts ticks at the ends of the track and at each Words range.
 - **Group**: Which label it sits under.
-- **INT / FLOAT output**: Show an output with the number. Off for a new slider.
+- **INT / FLOAT output**: Show an output with the number. Off for a new slider. **Auto** makes it an INT at 0 decimals, else a FLOAT; **INT** sends the number rounded to a whole number, **FLOAT** sends it at the slider's decimals.
 
 > [!TIP]
 > Drag the grip to reorder. A label moves with its sliders. Moving a row never re-points a wire: each output stays with its slider.
@@ -475,6 +477,18 @@ Whatever the variable holds, `$camera.num` reads the number, in a template, a de
 
 > [!NOTE]
 > Packs that read `$name.num` need version 2.23 or later (schema 13), and `num` can't name a tag group.
+
+### Row, bar or fader
+
+![Steps is a row, CFG and the two LoRAs are bars, and four faders stand side by side under Mix, with the Detail and Grain output dots beside their names.](Images/wp-slider-styles.png)
+
+Each slider picks its **Style** in its window:
+
+- **Row** puts the name in a column and a thin track after it, so every track starts at the same place.
+- **Bar** makes the whole row the track, with the name inside it, for a LoRA strength you grab anywhere.
+- **Fader** stands the track up, value on top and name under it. Faders next to each other stand side by side like a mixing desk, and their output dots line up beside a list of their names.
+
+The edit view draws every slider as a row or a bar, so faders can be reordered like any other row.
 
 ---
 
