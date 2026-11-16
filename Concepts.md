@@ -218,6 +218,10 @@ Turn on **Override Context seed** on the loop. The loop then works out every fra
 
 With it off (the default), each WP Context uses its own seed and the loop changes it a little per frame.
 
+### Pick the seed per node
+
+**WP Seeds** holds named seeds, each with its own value for every frame. Put it after the loop and every WP Context gets a **Seed from** chip: Auto, Loop, Own seed or one of the WP Seeds rows. Nothing takes over on its own, so a wired seed or the loop's override is only used where the chip says so. See [WP Seeds](Nodes#wp-seeds).
+
 ### Keep the frames you liked
 
 **Per-iteration seeds** (on the loop and on WP Seed List) lists the seed each frame will use. Lock a frame's seed to keep it while the rest keep changing. **Lock all**, **Copy** and **Paste** (as `#N: seed` lines) work on the whole list.

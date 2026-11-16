@@ -7,6 +7,7 @@ On **WP Toggles**, **WP Slider**, **WP Note** and **WP Bookmark** the same toolb
 - [WP Context](#wp-context)
 - [WP Context Loop](#wp-context-loop)
 - [WP Seed List](#wp-seed-list)
+- [WP Seeds](#wp-seeds)
 - [WP Context Injector](#wp-context-injector)
 - [WP Model Info](#wp-model-info)
 - [WP Toggles](#wp-toggles)
@@ -57,6 +58,7 @@ Drag a row by its handle to reorder it or move it to another Context. Untick a r
 
 - **upstream (in)**: Optional. Another WP Context, an Injector, Model Info or a Loop. This node starts with their variables and can add to them or replace them.
 - **seed**: Decides every random pick in this node. See Seeds & loops.
+- **Seed from**: Shows once a Context Loop or a WP Seeds node is upstream. Auto (the default): the Loop's frame seed while Override Context seed is on, else this node's seed. Loop: always the Loop's frame seed. Own seed: the seed widget, or whatever is wired into it, even while the Loop overrides. A WP Seeds row: that row's seed for each frame. A wired seed is only used on Own seed and Auto. When the picked source isn't upstream, the node runs as Auto and WP Debug says so.
 - **context (out)**: The variables. Wire it into a WP Prompt Assembler, a WP Debug or another WP Context.
 
 ### What the row markers mean
@@ -201,6 +203,62 @@ The count now follows the loop, so the two lists always line up.
 - Unplugging `loop_config` leaves the switches as they were; the node falls back to its own values.
 - Seeds stay in the range ComfyUI's own randomize button uses, so you can copy one into a plain sampler and get the same image.
 - More on seeds: [Seeds & loops](Concepts#seeds--loops).
+
+---
+
+## WP Seeds
+
+*Named seeds per frame: each Context picks the one it runs on, each sampler can take its own.*
+
+### What it does
+
+A Context Loop gives every frame one base seed, and every Context after it follows that seed. WP Seeds lets you name the seeds your workflow needs (Hero, Background, Sampler …) and choose, per node, which one it uses. Each row is a seed of its own, with a value for every frame of the loop, and a lock for any frame you want to keep.
+
+**Good for:** Keeping the hero the same while the background changes every frame; Giving two Contexts or two samplers their own seeds from one place; Locking the seed one frame used, for one Context only.
+
+**Better with something else:** One seed per frame for a single sampler: WP Seed List does just that.
+
+### Set it up
+
+*WP Context Loop (N frames) → WP Seeds (a seed per row) → WP Context (Seed from › Hero)*
+
+1. Wire the Loop's context output into WP Seeds, and WP Seeds' context output into your first WP Context.
+2. Select WP Seeds and press the pencil above it. **Add seed** for each seed you need, and name it in its window.
+3. On each WP Context, click the **Seed from** chip at the top and pick the row.
+4. For a sampler, tick **INT output** in the row's window and wire the dot into the sampler's seed.
+
+![A Context Loop (count 4, seed 5) feeds WP Seeds with From Loop on and the rows Hero (Fixed), Background (Follow) and Sampler (Random, with an INT output into Preview as Text); two WP Contexts after it read Seeds › Hero and Seeds › Background.](Images/wp-seeds-chain.png)
+
+### The controls
+
+## On the node
+
+- **upstream (in)**: Optional. A Context or a Context Loop. Put it after the Loop to get a seed per frame; Contexts after it can read its rows.
+- **base_seed**: The seed every Follow row is made from, like the Loop's and Seed List's base seed. Reroll (above the rows inside a Loop, or in the edit view) or control after generate moves all of them at once; locked frames stay.
+- **From Loop**: Shown with a Context Loop upstream. On, the rows follow the Loop's seed instead of base_seed (which greys out), like Seed List's base seed from loop: change the Loop's seed and every Follow row moves. Off (the default), the node keeps its own.
+- **Rows**: One row per named seed, under labels that group and fold them. A row shows its name, the seed it gives the frame shown (in the row's colour) and its mode, then three buttons: mode, last run and lock.
+- **Mode button (row)**: Cycles the row Follow → Random → Fixed without opening anything. Leaving Follow keeps the seed the row has, so nothing jumps until you reroll.
+- **Last run (row)**: Puts the row back on the seed it started from last run and sets it to Fixed: the way back after a Random row rolled on, or to keep a result you liked. Greyed out before the first run and when the row is already on it.
+- **Pencil (toolbar)**: Select the node and the pencil in ComfyUI's selection toolbar opens the edit view: grips to reorder, label names, each row's pencil (its window) and bin, Add seed, Add label and Reroll. Done goes back to the clean view.
+- **Follow / Random / Fixed**: Follow: made from the base seed and the row's name, so renaming a row changes its seed. Random: its own seed, rolled again after every queue. Fixed: its own seed, never changes.
+- **Per frame**: New (the default): every frame of a Context Loop gets its own seed, frame 1 being the row's seed. Same: every frame uses the row's seed.
+- **Lock (row)**: Pins the shown frame's seed: the one it used last run if there was one, else the one it will use. The Frame box picks which frame the rows show.
+- **Seed window**: A row's pencil opens its window: name, mode, seed (New rolls one, Last run puts back last run's), New each frame or Same every frame, its INT output, and Frames: the row's seed on every frame of the Loop, each one a lock. Lock last run pins what the last run used; Unlock all clears them. Changes land when you press Done.
+- **context (out)**: The Context, carrying the rows. A Context after it picks a row with its Seed from chip.
+- **seed outputs**: One INT per row with its output dot on, at the right of its row: wire it into a KSampler's seed or any INT input. After a Loop it gives one seed per frame. Up to 16.
+
+![The Sampler row's window: the row as it shows on the node with its mode, Last run and lock buttons, its name, Random mode, seed with New and Last run, New each frame, its seed on frames 1 to 4, and its INT output.](Images/wp-seeds-window.png)
+
+> [!TIP]
+> A Follow row's seed comes from the node's base seed and the row's name. Renaming the row gives it a new seed; switch it to Fixed first (the mode button on the row) to keep the one it has.
+
+### Good to know
+
+- Nothing takes over on its own: a seed wired into a Context is only used on **Own seed** and **Auto**, and the Loop's override only applies on **Auto** and **Loop**.
+- Two rows with the same name: Contexts read the first one, and the second shows a warning.
+- Random rows roll a new seed once the prompt is queued, like a seed set to randomize.
+- Without a Loop every row has one seed, and its outputs give one value.
+- Locks are per row and per frame, so one Context can keep frame 3 while the others move on.
 
 ---
 
