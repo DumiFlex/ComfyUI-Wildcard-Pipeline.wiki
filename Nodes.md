@@ -865,7 +865,7 @@ The picker has three modes, switched at the top or with **G**, **D** and **Z**. 
 *Zoom on the hand in frame #5 at 200%. The mini-map shows where you are and the label says the image is picked. Step with the arrow keys and the next image opens on the same spot.*
 
 - **Enter**: Keep the picks and let the run go on.
-- **Escape**: Step back a mode: Zoom to Detail, Detail to Grid. From Grid it tucks the picker away; a waiting pill at the bottom of the screen opens it again, picks intact.
+- **Escape**: Step back a mode: Zoom to Detail, Detail to Grid. From Grid it tucks the picker away; a waiting pill at the bottom of the screen opens it again, picks intact. The × in the header tucks it away from any mode.
 
 **Keep all** sends everything on. **Stop branch** stops the nodes after this one; the rest of the run finishes normally. Cancelling the run closes the picker.
 
