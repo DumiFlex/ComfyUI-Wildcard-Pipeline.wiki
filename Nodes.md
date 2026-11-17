@@ -13,6 +13,7 @@ On **WP Toggles**, **WP Slider**, **WP Note** and **WP Bookmark** the same toolb
 - [WP Toggles](#wp-toggles)
 - [WP Slider](#wp-slider)
 - [WP Slider 2D](#wp-slider-2d)
+- [WP Slider 3D](#wp-slider-3d)
 - [WP Node Group](#wp-node-group)
 - [WP Mode Relay](#wp-mode-relay)
 - [WP Prompt Assembler](#wp-prompt-assembler)
@@ -573,10 +574,10 @@ The edit view draws every slider as a row or a bar, so faders can be reordered l
 - **Pad**: Drag the point (or click anywhere on the pad) to set both numbers at once. Shift while dragging lands on finer values. With the point focused, the arrow keys move it one step (Shift: ten).
 - **X and Y**: Above the pad: each axis's name, its `$variable` (with the picked word in Words mode) and its number now.
 - **Pencil (toolbar)**: Select the node and the indigo pencil in ComfyUI's selection toolbar shows the edit strip: a pencil on each axis, the pad's style, shape, size and looks, **Swap** (trades the axes' settings) and **Done**.
-- **Style**: **Pad** is the plain pad. **Size** is for a picture size: the box to the point is shaded, dashed lines mark 1:1, 4:3, 3:4, 16:9 and 9:16, and the corner reads Width × Height. **Stick** is round with zero in the middle (set both ranges from -1 to 1) and keeps the point inside the circle. **Map** writes each Words axis's words on the pad, the one the point is in highlighted.
+- **Style**: **Pad** is the plain pad. **Size** is for a picture size: the box to the point is shaded, dashed lines mark 1:1, 4:3, 3:4, 16:9 and 9:16, and the corner reads Width × Height. **Stick** is round with zero in the middle (set both ranges from -1 to 1) and keeps the point inside the circle. **Map** writes each Words axis's words on the pad, the one the point is in highlighted, and gives each word section its own soft colour (the point's section a little stronger; **Colours** in the edit strip turns them off).
 - **Shape and size**: Square, Wide (3:2), Tall (2:3) or **Auto**, which follows the two ranges (0–1024 across and 0–1344 up is a 3:4 pad). **S**, **M** or **L** sets the pad's width; L fills the node.
 - **Dots and Snap to dots**: Dots left empty (Auto) puts a dot on every step of each axis (spread over the steps past 16); a number puts up to that many per side, always on steps; 0 hides them. **Snap to dots** makes the point land on a dot or an edge, and the arrow keys walk dot to dot.
-- **Area, Lines**: Area shades the box from the bottom-left corner to the point (Size always does); Lines draws lines through the point.
+- **Area, Colours, Lines**: Area shades the box from the bottom-left corner to the point (Size always does); Lines draws lines through the point.
 - **context (out)**: The Context with both axis variables added.
 - **x / y (out)**: Each axis's number, named after the axis: an INT or a FLOAT (by default an INT at 0 decimals, else a FLOAT).
 
@@ -587,6 +588,55 @@ The edit view draws every slider as a row or a bar, so faders can be reordered l
 ![The Height axis's window: the same settings as a WP Slider slider, with an Output type instead of the output box.](Images/wp-slider-2d-window.png)
 
 An axis's pencil opens the same window as a WP Slider slider: Name, Variable, Range, Snap to step, Value (Number, Text or Words), Negative and Looks work the same way. **Output** picks Auto, INT or FLOAT; an axis always has its output.
+
+---
+
+## WP Slider 3D
+
+*Three numbers at once: an XY pad with a Z fader, a camera or a light round the subject, or a blend of three things on a triangle.*
+
+### What it's for
+
+**WP Slider 3D** sets three numbers together. Each axis is a slider of its own, as in WP Slider 2D: it writes `$its_variable` (the number, your text or a word per range), `$name.num` reads its number, and it has its own output, `x`, `y` or `z`.
+
+There are three ways to draw it:
+
+- The **pad** styles (Pad, Size, Stick, Map) are the 2D pad with an upright **Z fader** beside it. A ring round the point grows with Z, and the mouse wheel over the pad moves Z one step.
+- **Orbit** puts a camera or a light round the subject: X is the angle round it, Y the height, Z the distance. Its **Camera** and **Light** words turn the three numbers into one phrase, like `$view` = `front-left view, high angle, medium shot`, ready for a prompt or a multi-angle LoRA.
+- **Mix** is a triangle with one thing at each corner. Drag the point to blend them; the three shares always add up to 100%, like `$style_mix` = `(watercolor:0.40), (ink sketch:0.30), (oil painting:0.30)`.
+
+![The pad styles: X and Y on the pad, Z on the fader beside it, with a ring round the point that grows with Z.](Images/wp-slider-3d.png)
+
+### When to use it
+
+**Good for:** A camera angle for a character or product shot: Orbit with the Camera words, `$view` in the prompt. Where the key light comes from: Orbit with the Light words, `$light` in the prompt (backlight, side light from the left, overhead light …). A blend of three styles, moods or LoRAs that adds up to one: Mix, each axis a weight. Three numbers you tune together: cfg, steps and denoise.
+
+**Better with something else:** Two numbers: WP Slider 2D. Numbers you set one at a time: WP Slider.
+
+### Controls
+
+- **upstream (in)**: Optional Context to extend. Only nodes after this one see the node's variables.
+- **Pad and Z fader**: The Pad, Size, Stick and Map styles work as in WP Slider 2D, with the Z fader beside the pad.
+- **Orbit**: The top view sets X, the angle round the subject (0 the front, 90 the right, ±180 the back), and how far from the middle sets Z, the distance. The side view sets Y, the height angle from below to straight above. The subject is a head and shoulders with its nose to the front. The arrow keys turn it and move it out and in.
+- **Mix**: X sits on top, Y bottom left and Z bottom right, each named after its axis. The closer the point to a corner, the more of it. Each axis writes its share of its own range: with 0 to 1 a 50% share is 0.50, with 0 to 1.5 it is 0.75. The arrows move the point, Home makes the shares equal and 1, 2, 3 jump to a corner.
+- **X, Y and Z**: Above the pad: each axis's name, its `$variable` and its number now.
+- **Phrase**: Under the axes once the Orbit words or the Mix example are on: one `$variable` that joins the three. It is a Text value reading the axes' variables, so you can reword it in its pencil.
+- **Pencil (toolbar)**: Select the node and the indigo pencil in ComfyUI's selection toolbar shows the edit strip: a pencil on each axis and the phrase, the style and its looks, and **Done**.
+- **Style**: Picking **Orbit** puts the camera words on the axes unless X already turns from -180 to 180. Picking **Mix** puts the style example on them unless there is a phrase already.
+- **Look and Words (Orbit)**: Look draws a camera or a light (an amber sun). **Camera words** or **Light words** puts that word set on all three axes: X the side (front, front-left … back), Y the height (eye level, high angle …; for a light low, high or overhead), Z the shot (close-up … wide shot; for a light soft, diffused or hard), and the phrase that joins them. It replaces the axes' ranges and words.
+- **Style example (Mix)**: Three art styles (Watercolor, Ink sketch, Oil painting) as Number axes from 0 to 1, kept out of the prompt, and the phrase `$style_mix` that weights each one. Rename the axes and reword the phrase for your own three. It replaces the axes and the phrase. S/M/L sets the triangle's size.
+- **context (out)**: The Context with the three axis variables (and the phrase) added.
+- **x / y / z (out)**: Each axis's number: an INT or a FLOAT (by default an INT at 0 decimals, else a FLOAT).
+
+![Orbit with the Camera words: the top view sets the side and the distance, the side view the height, and $view reads front-left view, high angle, medium shot.](Images/wp-slider-3d-orbit.png)
+
+![Mix with the style example: 55% Watercolor, 30% Ink sketch and 15% Oil painting, and $style_mix weights each one.](Images/wp-slider-3d-mix.png)
+
+### Editing an axis or the phrase
+
+An axis's pencil opens the same window as a WP Slider slider: Name, Variable, Range, Snap to step, Value (Number, Text or Words), Negative and Looks work the same way. **Output** picks Auto, INT or FLOAT; an axis always has its output. The phrase's pencil opens it as a Text value.
+
+> The Orbit words are ordinary Words ranges, so you can change any of them in the axis window: rename `medium shot` to `cowboy shot`, or add a range. The back of the subject covers both ends of the turn, -180 and 180.
 
 ---
 
