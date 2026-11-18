@@ -56,7 +56,8 @@ Open the row's editor on the node to change how this one use behaves. The librar
 - **Exclude null**: Leaves the null option out for this use, so something always prints.
 - **Fallback**: Untick the fallback to switch it off for this use; then nothing prints when nothing is left.
 - **Match variable**: Instead of rolling, pick the option whose text equals a variable's value (case doesn't matter), e.g. $model_variant from WP Model Info. No match uses the fallback, or rolls as usual. This is how a variable can drive a constraint.
-- **Lock pick**: Keeps the same pick on every Generate and loop frame until you unlock it. Good for an art style you've settled on.
+- **Lock pick**: Keeps the same pick on every Generate and loop frame until you unlock it (it locks the seed). Good for an art style you've settled on.
+- **Locked value**: Shown while the row's lock is on its second click: the wildcard always takes the option it picked last run, whatever the seed. Switch it off to unlock.
 - **Hold across run**: The same pick on every frame of one loop run, a new one next Generate. Good for a character who stays the same through a story.
 - **Hide from prompt**: The variable prints nothing, but constraints, combines and derivations can still use it.
 
@@ -355,6 +356,14 @@ Only ties one wildcard's pick to another's. Add an exception maid → frilled ap
 - In the matrix, Only works on tags: summer → open means a summer pick can only reach targets tagged open. The rest of that row shows a faint × so you can see what's shut out. A Neutral cell doesn't count as a rule.
 - Boost and Reduce in the same row stay on the guest list with their odds. Formal → Only heels, Boost loafers ×2: a formal outfit gets heels or loafers (loafers twice as often), never sneakers or boots.
 - Other source values are unaffected: a "biker" pick still rolls every outfit.
+
+### When the target is narrowed first
+
+A constraint runs forward: the source picks, then the target follows. But the target's pool can be narrowed before it rolls: a locked value (the row lock's second click), **Match variable**, a Pool filter (including one that reads `$variables`, like place chips on WP Toggles), the node's option toggles, or a per-use weight of 0. Then the source looks ahead: right before it rolls, it drops every option that no option left in the target accepts, and the rest keep their usual odds. Lock the place to a bed and the pose only picks poses that go with a bed.
+
+- If a module between the two sets a variable the target's filter reads, the source runs it ahead to see what it will be. When that variable comes from the source's own pick, nothing can know it in advance: that part is not counted and WP Debug warns (`backward_late_variable`).
+- It follows chains (mood → pose → place) and every reach setting. A seed-locked source still rolls inside what fits; a value-locked source is never changed, and WP Debug warns when it clashes (`locked_value_conflict`). When nothing fits, the source takes its fallback, or rolls as usual with a `backward_no_fit` warning.
+- A target nothing narrows never pushes back, so those runs roll exactly as before. For now it looks at targets in the same Context, used directly (not inside a reference), and at constraints only, not derivations. WP Debug marks the dropped options "doesn't fit $place".
 
 ### Preview
 

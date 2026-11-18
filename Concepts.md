@@ -184,6 +184,8 @@ Open a module's editor (or right-click its row) and use the **Runtime** buttons:
 - **Nothing (default)**: The module rolls again on every Generate and on every loop frame.
 - **Hold across run**: The module rolls once per Generate and keeps that result on every loop frame. The next Generate rolls again. Good for keeping one character or outfit through a batch.
 - **Lock pick / Lock seed**: The module keeps the same result on every frame and every Generate until you unlock it. Good for an art style you've settled on. Wildcards call it Lock pick, other modules Lock seed.
+- **Lock value (wildcards)**: Click the row's lock a second time: the wildcard always takes the option it picked last run, whatever the seed, and constraints above it keep their source fitting that option. A third click unlocks. It needs one run first; until then the second click unlocks.
+- **From a WP Toggles toggle**: A toggle's **When on** can lock rows of any WP Context while it is on. See [WP Toggles](Nodes#lock-rows-of-wp-context-nodes).
 
 > [!TIP]
 > Lock the style and leave the subject free to see how one style looks across many subjects.

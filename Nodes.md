@@ -70,7 +70,7 @@ Drag a row by its handle to reorder it or move it to another Context. Untick a r
 - **missing**: The entry isn't in your library (deleted, or the workflow came from someone else). The row still works from its own copy; right-click → Save to library to add it.
 - **mod**: You changed this row on the node, so it differs from the library.
 - **held**: Hold across run is on.
-- **Lock / globe / bin**: The row buttons: lock the pick, hide the variable from the prompt, remove the row. Set **Row buttons** to **On hover** (ComfyUI Settings or the Display Playground) to show them only when the pointer is on the row; a pressed lock or globe always shows.
+- **Lock / globe / bin**: The row buttons: lock the pick, hide the variable from the prompt, remove the row. The lock cycles: one click locks the seed, a second click (wildcards, after a run) locks the value, shown as "= option" next to the name, and a third unlocks. With a loop frame open it locks that frame only. Set **Row buttons** to **On hover** (ComfyUI Settings or the Display Playground) to show them only when the pointer is on the row; a pressed lock or globe always shows.
 
 ### Good to know
 
@@ -389,7 +389,7 @@ Constraints react to a wildcard's pick, not to a variable, so the model reaches 
 
 ## WP Toggles
 
-*Several on/off switches in one node. Each writes a $variable for rules (true/false, or its own Value), can have a BOOLEAN output, and can mute or bypass other nodes.*
+*Several on/off switches in one node. Each writes a $variable for rules (true/false, or its own Value), can have a BOOLEAN output, can mute or bypass other nodes, and can lock rows of WP Context nodes.*
 
 ▶ **Video:** [WP Toggles in depth](https://youtu.be/LSRj9uxAOTA) · [All node videos](https://www.youtube.com/playlist?list=PLD9orcFSB7nI)
 
@@ -436,6 +436,8 @@ Constraints react to a wildcard's pick, not to a variable, so the model reaches 
 - **Invert**: Mute or bypass while the toggle is ON instead, for a node used only as a switchboard.
 - **Canvas groups**: Groups on the canvas whose nodes When off also covers, by title. No wires needed.
 - **Wire dot in front of the row**: Untick it for a toggle that drives only canvas groups: the row, or its line under a grid, loses its dot, so nothing hangs there unwired. Picking the first group for a toggle with nothing wired unticks it for you. Unticking drops a wire that is in the dot.
+- **When on**: Nothing, Lock seed or Lock value: switching the toggle on locks the **Rows to lock** to what the last run did (Lock value keeps each wildcard's pick, other rows their seed); off unlocks only the rows it locked. Rows locked by hand stay as they are.
+- **Rows to lock**: Rows of any WP Context on the canvas, named by the node's codename, its title and the row. No wires. A row or node that is gone shows red on the toggle and the node, with a **Remove missing targets** button.
 - **Upstream can set it**: When the upstream Context holds this toggle's variable as a yes/no word (`true`, `yes`, `on`, `1`, `false`, `no`, `off`, `0`), that value sets the switch for the run.
 - **Group**: Which label it sits under.
 - **BOOLEAN output**: Show an output for switch nodes. Off for a toggle only rules read.
@@ -453,6 +455,15 @@ Set a toggle's **When off** to **Mute** or **Bypass** and its row gets a dot on 
 
 > [!TIP]
 > This happens on the canvas, the moment the toggle flips, so the saved workflow keeps the modes. The wires to the dots never reach the run. An upstream value that sets a toggle changes its variable and output, not the modes.
+
+### Lock rows of WP Context nodes
+
+Set a toggle's **When on** to **Lock seed** or **Lock value** and pick the rows in **Rows to lock**: any row of any WP Context on the canvas, named by the node's codename, its title and the row. No wires. Switching the toggle on locks those rows to what the last run did, as the row's own lock button would: Lock value keeps the option each wildcard picked (a row without one single pick, like a multi-pick or a fixed value, keeps its seed), Lock seed keeps the seed. A run over several frames keeps each frame's pick or seed. Switching it off unlocks only the rows this toggle locked. A row you locked by hand, or another toggle did, is left alone both ways, and clicking a row's lock yourself makes it yours again.
+
+A lock icon next to the name shows the setting, lit while it holds. When a picked row or its whole node is gone, the row gets a red lock, the node a red badge and a **Remove missing targets** button, and queueing a run warns you; the rest still lock.
+
+> [!TIP]
+> Run the workflow once before switching a lock on, so there is a last run to keep. A "Keep the scene" toggle with Lock value on the place and pose rows holds the scene while everything else keeps rolling.
 
 ### Use a toggle in the prompt
 
