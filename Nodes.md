@@ -447,7 +447,7 @@ Constraints react to a wildcard's pick, not to a variable, so the model reaches 
 
 ### Mute or bypass nodes
 
-Set a toggle's **When off** to **Mute** or **Bypass** and its row gets a dot on the left. Wire any node's output into it, or a **WP Node Group** to drive several. Turning the toggle off mutes or bypasses them; turning it on lets them run. Needs and Pick one count: a toggle that is off because of them drives its nodes off too. Once something is wired, an icon next to the name shows it: coloured while it is muting or bypassing, dim while not; hover it for the nodes.
+Set a toggle's **When off** to **Mute** or **Bypass** and its row gets a dot on the left. Wire any node's output into it, or a **WP Node Group** to drive several. Turning the toggle off mutes or bypasses them; turning it on lets them run. Needs and Pick one count: a toggle that is off because of them drives its nodes off too. Once something is wired, an icon next to the name shows it: coloured while it is muting or bypassing, dim while not; hover it for the nodes. Click it to see them: the canvas glides to the wired node or group. When it drives several (a WP Node Group's nodes, or canvas groups you picked) the click opens a list: **All targets** frames them together, or pick one. The Bookmarks dock's Back takes you where you were.
 
 ![Two nodes in a group, wired into Detailer's dot. Detailer is off, so both are muted.](Images/wp-node-group.png)
 
