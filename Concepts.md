@@ -473,6 +473,7 @@ A pack that uses negatives needs an extension version that knows them. An older 
 
 - **Shadowed variable**: An earlier WP Context already sets this variable and this one replaces it. Normal when you chain Contexts; shown in blue so you know it's happening.
 - **Duplicate variable**: Two modules on the same Context set the same variable, and the lower one wins. Rename one, or reorder them if the wrong value comes through.
+- **Set later**: A wildcard's Pool filter or Match variable reads a $variable that only a later row of the same Context sets, so it reads nothing. Move that row above the wildcard.
 - **Missing variable**: The Assembler template uses a $variable nothing sets (or a hidden one), so it prints nothing. The token is underlined in the template. Add a module that sets it, or remove the token.
 - **Constraint can't reach**: A constraint can't find one of its wildcards, or they're in the wrong order. It must sit after the source wildcard and before the target.
 - **Constraint never applied**: The constraint's target never ran after it, so it changed nothing. Often fine; it's just telling you.
@@ -499,6 +500,7 @@ These show on the nodes while you build:
 |---|---|---|
 | Shadowed variable | info | An earlier Context already sets this variable, and this one replaces it. Normal when chaining; shown so you know. |
 | Duplicate variable | warn | Two modules on the same Context set the same variable; the lower one wins. |
+| Set later | warn | A wildcard's Pool filter or Match variable reads a $variable that only a later row of the same Context sets, so it reads nothing there. Move that row above the wildcard. |
 | Missing variable in template | warn | The Assembler template uses a $variable nothing before it sets (or one that is hidden). |
 | Constraint source not found | warn | A constraint points at a source wildcard that isn't in your library. |
 | Constraint target not found | warn | A constraint points at a target wildcard that isn't in your library. |

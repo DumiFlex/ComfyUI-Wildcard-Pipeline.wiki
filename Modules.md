@@ -55,9 +55,9 @@ Open the row's editor on the node to change how this one use behaves. The librar
 - **Pick, separator, Allow repeats**: Pick several options at once. See below.
 - **Exclude null**: Leaves the null option out for this use, so something always prints.
 - **Fallback**: Untick the fallback to switch it off for this use; then nothing prints when nothing is left.
-- **Match variable**: Instead of rolling, pick the option whose text equals a variable's value (case doesn't matter), e.g. $model_variant from WP Model Info. No match uses the fallback, or rolls as usual. This is how a variable can drive a constraint.
+- **Match variable**: Instead of rolling, pick the option whose text equals a variable's value (case doesn't matter), e.g. $model_variant from WP Model Info. An option with a reference matches as the editor shows it (`red @Hat`), and an option that is only a reference (`@Places`) matches when one of its options does, then takes that option. No match uses the fallback, or rolls as usual. This is how a variable can drive a constraint.
 - **Lock pick**: Keeps the same pick on every Generate and loop frame until you unlock it (it locks the seed). Good for an art style you've settled on.
-- **Locked value**: Shown while the row's lock is on its second click: the wildcard always takes the option it picked last run, whatever the seed. Switch it off to unlock.
+- **Locked value**: Shown while the row's lock is on its second click: the wildcard always takes the option it picked last run, whatever the seed. On a row that picks several options it locks all of them, in last run's order (the row shows "= hat, scarf"). Switch it off to unlock.
 - **Hold across run**: The same pick on every frame of one loop run, a new one next Generate. Good for a character who stays the same through a story.
 - **Hide from prompt**: The variable prints nothing, but constraints, combines and derivations can still use it.
 
@@ -363,7 +363,9 @@ A constraint runs forward: the source picks, then the target follows. But the ta
 
 - If a module between the two sets a variable the target's filter reads, the source runs it ahead to see what it will be. When that variable comes from the source's own pick, nothing can know it in advance: that part is not counted and WP Debug warns (`backward_late_variable`).
 - It follows chains (mood → pose → place) and every reach setting. A seed-locked source still rolls inside what fits; a value-locked source is never changed, and WP Debug warns when it clashes (`locked_value_conflict`). When nothing fits, the source takes its fallback, or rolls as usual with a `backward_no_fit` warning.
-- A target nothing narrows never pushes back, so those runs roll exactly as before. For now it looks at targets in the same Context, used directly (not inside a reference), and at constraints only, not derivations. WP Debug marks the dropped options "doesn't fit $place".
+- Rules between them count too. When a derivation between the source and a narrowed target sets what the target's filter or Match variable reads from the source's pick, the source tries each of its options (up to 32) and keeps the ones that lead somewhere the target can follow. That also covers a chain with no constraint from the source itself: the pose sets `$pose_need`, a mirror wildcard matches it, and a constraint from the mirror rules the place.
+- It looks into later WP Context nodes too: a target locked, filtered or toggled in a Context further down a straight line of WP nodes (up to four Contexts; a branch, a Loop or an Image Filter ends the line) keeps the source here fitting. Variables set by other WP nodes in between aren't known ahead, so they don't narrow the target.
+- A target nothing narrows never pushes back, so those runs roll exactly as before. WP Debug marks the dropped options "doesn't fit $place".
 
 ### Preview
 
