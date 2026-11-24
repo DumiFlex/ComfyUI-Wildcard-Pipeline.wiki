@@ -271,6 +271,7 @@ A derivation can hold several rules, and every rule is checked, top to bottom, e
 - **matches**: The value fits a regular expression (a text pattern). A broken pattern never matches.
 - **exists**: The variable is there at all. A second switch narrows it: any, is empty (there but empty, such as a wildcard that rolled its null option) or has value.
 - **is set / is unset**: Is set: there and not empty. Is unset: missing or empty.
+- **is above / is below**: Both the value and your number are numbers and the value is greater or smaller, for example `$detail.num` is above 0.5 (a WP Slider's number). Text on either side never passes, and these two take no NOT: use the other one. They need this version or newer.
 - **NOT**: The NOT switch turns any test around: equals becomes not equals, contains does not contain, and so on. Does not contain and does not match need this version or newer.
 
 A test compares with plain text. `$variable`, `@{}` and `{a|b}` written there are not read. To compare two variables, test one and write the other's values as branches. You can test `$colors.0`, `$outfit.SHOES` or `$hair.neg` like any variable.
