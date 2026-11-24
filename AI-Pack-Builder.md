@@ -60,6 +60,12 @@ The quick checks under the plan only look at names: an empty list means every ru
 
 The planner first reads your library's style (tags or sentences, your tags, variables and standing negatives) so the pack matches what you have.
 
+## Leaving the page while it works
+
+A plan, a build, a review or a fix keeps going when you open another page. Come back and the Pack builder is where you left it, on the same step with its working line and **Stop**, even while the first plan is still being asked from the Settings step.
+
+When a job ends with the page closed, a note in the corner says how it went ("Pack plan ready", "Pack built: 9 built, 1 to look at", or what went wrong), and **Open** brings you back. In a background tab a dot goes in front of the tab's title, and with **Notify when AI work finishes** on (**Settings › AI assistant › Chat**) the browser shows a notification too. A job you stopped says nothing.
+
 ## Good to know
 
 **How the pack graph planner works.** With **Pack graph**, the model writes a small graph instead of the items: a **slot** per choice the image makes (one wildcard each, with how many options, whether it prints or only feeds rules, "pick 2", hold, a share of "none"), each slot's **axes** (the ways its options differ, like Season: winter, summer), the **relations** between slots (never gets, only gets, favours, rarely gets, agrees with on an axis, accepts, sets a variable, adds to a variable, draws from) and the **template order**. The code then writes every constraint, derivation and the template from the graph, so a rule can only name a slot and value that exist.

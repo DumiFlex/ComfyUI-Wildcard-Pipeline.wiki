@@ -88,6 +88,8 @@ Select text anywhere in the manager and a small bar appears: **Explain** sends i
 
 While it works, a line shows what the model is doing (reading, thinking, writing) and for how long; the same line shows in the top bar on every page. What it writes between steps folds into a **Working note**, and a thinking model's reasoning folds into **Thinking**. To see only replies and cards, turn off **Show thinking**, **Show working notes** or **Show what it did** under **Settings › AI assistant › Chat**.
 
+You can close the chat while it works: the answer keeps coming. When it lands with the chat closed, a note with **Open** shows in the corner (also when it asks you something or asks to search the web). While the tab is in the background, a dot goes in front of the tab's title until you come back, and with **Notify when AI work finishes** on (under **Settings › AI assistant › Chat**) the browser shows a notification; click it to come back to the chat. Your browser asks once when you turn it on, and only allows it on `localhost`, `127.0.0.1` or an https address.
+
 A thanks or a 👍 gets an emoji reaction straight away, without asking the model. If you delete an item the answer mentioned, its chip is struck through.
 
 > [!TIP]
