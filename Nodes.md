@@ -245,6 +245,8 @@ A Context Loop gives every frame one base seed, and every Context after it follo
 - **Follow / Random / Fixed**: Follow: made from the base seed and the row's name, so renaming a row changes its seed. Random: its own seed, rolled again after every queue. Fixed: its own seed, never changes.
 - **Per frame**: New (the default): every frame of a Context Loop gets its own seed, frame 1 being the row's seed. Same: every frame uses the row's seed.
 - **Lock (row)**: Pins the shown frame's seed: the one it used last run if there was one, else the one it will use. The Frame box picks which frame the rows show.
+- **Frame**: Which frame of the Loop the rows show. While a frame is picked under the Loop's **Edit frame**, it shows that frame (the box is outlined), and stepping it picks that frame on the Loop too, for WP Debug and the Assembler as well. On base it keeps its own choice.
+- **Looks**: Like WP Toggles. In the edit view each label gets an icon and a colour; a row's window has Looks: an icon, its colour, the name's colour and the seed's colour.
 - **Seed window**: A row's pencil opens its window: name, mode, seed (New rolls one, Last run puts back last run's), New each frame or Same every frame, its INT output, and Frames: the row's seed on every frame of the Loop, each one a lock. Lock last run pins what the last run used; Unlock all clears them. Changes land when you press Done.
 - **context (out)**: The Context, carrying the rows. A Context after it picks a row with its Seed from chip.
 - **seed outputs**: One INT per row with its output dot on, at the right of its row: wire it into a KSampler's seed or any INT input. After a Loop it gives one seed per frame. Up to 16.
@@ -1096,6 +1098,12 @@ Wire a Context's output into a **WP Debug**. After each Generate it shows everyt
   - **Loop, Model Info, Toggles, Injector**: what they read: the frame, its seed and sweep combination; the model class, matched rule and file; a toggle's switch, upstream value or parent that is off; a template's inputs.
 - **Warnings**: What came up during the run, such as missing variables or a constraint that changed nothing. Look here first when something seems off.
 - **Raw**: Everything as JSON, with a download button. Handy for bug reports.
+
+### The head
+
+- **Run seed**: The seed the run depends on, labelled where it comes from: the Context Loop's seed, a WP Seeds base seed, a Seeds row, or a Context's own seed, whichever most Contexts run on. Click to copy it.
+- **+N seeds**: Shows when some Contexts run on another seed. Point at it to see every Context's seed and where it came from; click it for the Trace, whose node headers say the source beside each seed.
+- **‹ ›**: After a Context Loop, step through the frames' runs. It follows the frame picked under the Loop's **Edit frame**, and stepping here picks that frame on the Loop too.
 
 > [!TIP]
 > The filter box at the top of each tab searches by variable name or warning.

@@ -260,6 +260,10 @@ The loop has an **Edit frame** row of chips: `base`, then `#1 #2 #3 …`. Click 
 
 A frame keeps only what you changed. Rows with a change show a badge, and **Revert to base** clears a frame's changes. Adding or removing options, or anything else that changes the module itself, always edits the base.
 
+On **base**, a module that some frames override says so at the top of its window: "Editing base. 2 frames override this module: #2 off, #4 2 changes". A base edit doesn't reach what those frames change; click a frame to edit it.
+
+The picked frame is one for the whole canvas: WP Seeds shows that frame's seeds, WP Debug that frame's run, and the Assembler that frame's preview. Stepping the frame in any of them picks it on the Loop.
+
 ### What you can change per frame
 
 - **Wildcard options**: Which options a frame may pick, their weights, or the tag filter. Tick only "red" on frame #3 and that frame is red while the others stay random. A constraint can still rule a ticked option out, so keep a fallback.
