@@ -518,7 +518,8 @@ Select Boolean nodes, right-click one and pick **Merge into WP Toggles**. Each b
 ### Controls
 
 - **upstream (in)**: Optional Context to extend. Only nodes after this one see the slider variables.
-- **Sliders**: Drag a slider's track or type the number in the box after it (its arrows step by the slider's step).
+- **Sliders**: Drag a slider's track or type the number in the box after it (its arrows step by the slider's step). Hover a slider's name to see its whole name and what its variable gets now.
+- **Level dot (in)**: A slider with levels has one dot at the front of its row. Wire a node (or a WP Node Group) into it and it runs, mutes or bypasses by the level the value is in.
 - **Pencil (toolbar)**: Select the node and the indigo pencil in ComfyUI's selection toolbar opens the edit view: the grips to reorder, the row buttons, Add slider and Add label. **Done** goes back to the clean view, which shows only the sliders.
 - **Pencil, globe, trash (row)**: Edit view only. The pencil opens the slider's settings in a window, with the row drawn on top as the node will show it; the globe keeps its variable internal (for rules only, never printed); the trash removes it.
 - **Add slider / Add label**: A new slider (0 to 1, step 0.05), or a label that groups the sliders under it. A label's arrow folds it; a folded label carries its sliders' output dots.
@@ -537,9 +538,9 @@ Select Boolean nodes, right-click one and pick **Merge into WP Toggles**. Each b
 - **Style**: Row, Bar or Fader, see below.
 - **Looks**: An icon before the name and colours for the icon, the name and the track.
 - **Group**: Which label it sits under.
-- **Advanced**: A folded section with the rest; its header says in one line what is set there, and it opens on its own when the slider is muted, bypassed or locked.
-- **Negative** (Advanced): Words to keep out of the image, carried by the slider's variable to an Assembler that prints it. In Words mode a word's own negative wins over this one.
-- **When it runs** (Advanced): **Normal**; **Mute** writes nothing, so a variable set upstream stays as it was; **Bypass** writes the plain number only, with no negative. The output always sends the number.
+- **Advanced**: A folded section with the rest; its header says in one line what is set there, and it opens on its own for a slider with levels or a lock.
+- **Negative** (Advanced): Words to keep out of the image, carried by the slider's variable to an Assembler that prints it. In Words mode the picked word's negative is added after it, or goes where it says `{neg}` (`{neg}, blurry`). It can read other negatives with `$name.neg`, and a Text value carries the negatives of the variables it reads.
+- **Levels** (Advanced): Split the value into ranges like Words (up to 0.5, the last catches the rest), each **Run**, **Mute** or **Bypass**. The node wired into the row's dot takes the mode of the range the value is in, and each range can pick canvas groups that take its mode while the value is in it (and run otherwise): below 0.5 bypass the Hires group, above it bypass the Fast preview group. Untick **Wire dot in front of the row** to drive only groups. When several sliders or toggles drive one node, Mute beats Bypass beats Run.
 - **Lock value** (Advanced): The slider can't be dragged on the node until you unlock it (the lock button on its row in the edit view does the same). Runs are not changed.
 - **Marks** (Advanced): Ticks at the ends of the track and at each Words range.
 - **INT / FLOAT output** (Advanced): Show an output with the number. Off for a new slider. **Auto** makes it an INT at 0 decimals, else a FLOAT; **INT** sends the number rounded to a whole number, **FLOAT** sends it at the slider's decimals.
@@ -558,7 +559,7 @@ A slider's **Value** decides what its variable holds:
 Whatever the variable holds, `$camera.num` reads the number, in a template, a derivation or another slider's text, the way `$rain.bool` reads a toggle's switch. The output always sends the number. A derivation can test it with **is above** or **is below**, so a slider switches words or rules at a point you pick.
 
 > [!TIP]
-> A muted row is dimmed with a speaker icon and a bypassed one with a skip icon; a locked slider shows a lock and doesn't move until you unlock it.
+> A slider with levels shows an amber mute or violet bypass icon on its row while it mutes or bypasses something; a locked slider shows a lock and doesn't move until you unlock it.
 
 > [!NOTE]
 > Packs that read `$name.num` need version 2.23 or later (schema 13), and `num` can't name a tag group.
@@ -601,9 +602,9 @@ The edit view draws every slider as a row or a bar, so faders can be reordered l
 - **Pencil (toolbar)**: Select the node and the indigo pencil in ComfyUI's selection toolbar shows the edit strip: a pencil on each axis, the pad's style, shape, size and looks, **Swap** (trades the axes' settings) and **Done**.
 - **Style**: **Pad** is the plain pad. **Size** is for a picture size: the box to the point is shaded, dashed lines mark 1:1, 4:3, 3:4, 16:9 and 9:16, and the corner reads Width × Height. **Stick** is round with zero in the middle (set both ranges from -1 to 1) and keeps the point inside the circle. (A pad saved with the old Map style opens as Pad with Show words on.)
 - **Shape and size**: Square, Wide (3:2), Tall (2:3) or **Auto**, which follows the two ranges (0–1024 across and 0–1344 up is a 3:4 pad). **S**, **M** or **L** sets the pad's width; L fills the node.
-- **Dots and Snap to dots**: Dots left empty (Auto) puts a dot on every step of each axis (spread over the steps past 16); a number puts up to that many per side, always on steps; 0 hides them. **Snap to dots** makes the point land on a dot or an edge, and the arrow keys walk dot to dot.
-- **Show words, Colours, Area, Lines**: **Show words** writes each Words axis's words on the pad as sections, the one the point is in highlighted, in any of the three styles (it needs an axis in Words mode); **Colours** gives each section its own soft colour, the point's a little stronger. Area shades the box from the bottom-left corner to the point (Size always does); Lines draws lines through the point.
-- **Template**: **+ Template** in the edit strip adds one line under the axes that joins them into one `$variable` (`$pad_text`), starting as `$x, $y` with your axes' variables. Type its wording right on the node, like `$mood light at $width px`; the result shows under it. Its pencil sets the name, variable and negative, the globe keeps it internal and the bin removes it. It is a Text value and has no output.
+- **Dots and Snap to dots**: Dots left empty (Auto) puts a dot on every step of each axis (spread over the steps past 16); a number puts up to that many per side (at most 64), always on steps; 0 hides them. **Snap to dots** makes the point land on a dot or an edge, and the arrow keys walk dot to dot.
+- **Show words, Colours, Area, Lines**: **Show words** writes each Words axis's words on the pad as sections, the one the point is in highlighted, in the Pad and Size styles (it needs an axis in Words mode; the round Stick has no sections, so it hides Show words and Colours); **Colours** gives each section its own soft colour, the point's a little stronger. Area shades the box from the bottom-left corner to the point (Size always does); Lines draws lines through the point.
+- **Template**: **+ Template** in the edit strip adds one line under the axes that joins them into one `$variable` (`$pad_text`), starting as `$x, $y` with your axes' variables. Type its wording right on the node, like `$mood light at $width px`; the result shows under it. Its pencil sets the variable, wording and negative (empty, it carries the negatives of the variables it reads), the globe keeps it internal and the bin removes it. It is a Text value and has no output.
 - **context (out)**: The Context with both axis variables added.
 - **x / y (out)**: Each axis's number, named after the axis: an INT or a FLOAT (by default an INT at 0 decimals, else a FLOAT).
 
@@ -642,7 +643,7 @@ There are three ways to draw it:
 ### Controls
 
 - **upstream (in)**: Optional Context to extend. Only nodes after this one see the node's variables.
-- **Pad and Z fader**: The Pad, Size and Stick styles work as in WP Slider 2D (Show words included), with the Z fader beside the pad.
+- **Pad and Z fader**: The Pad, Size and Stick styles work as in WP Slider 2D, with the Z fader beside the pad.
 - **Orbit**: The top view sets X, the angle round the subject (0 the front, 90 the right, ±180 the back), and how far from the middle sets Z, the distance. The side view sets Y, the height angle from below to straight above. The subject is a head and shoulders with its nose to the front. The arrow keys turn it and move it out and in.
 - **Mix**: X sits on top, Y bottom left and Z bottom right, each named after its axis. The closer the point to a corner, the more of it. Each axis writes its share of its own range: with 0 to 1 a 50% share is 0.50, with 0 to 1.5 it is 0.75. The arrows move the point, Home makes the shares equal and 1, 2, 3 jump to a corner.
 - **X, Y and Z**: Above the pad: each axis's name, its `$variable` and its number now.
