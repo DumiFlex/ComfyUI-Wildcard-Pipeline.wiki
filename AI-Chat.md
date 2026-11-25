@@ -77,14 +77,19 @@ Select text anywhere in the manager and a small bar appears: **Explain** sends i
 ## Using the chat
 
 - **Stop**: Ends the answer.
-- **Try again**: Asks the same message again; the new answer replaces the old one. It waits until you undo changes you applied from that answer.
+- **Try again**: The circular arrow under the last answer asks the same message again; the new answer replaces the old one. It waits until you undo changes you applied from that answer.
 - **Edit**: The pencil on your last message puts it back in the box to change and send again (Esc cancels).
 - **Copy**: Copies an answer as Markdown.
+- **Thumbs up / down**: Rates an answer; the same thumb again takes it back. The rating is kept with the chat on your computer only and is never sent anywhere.
+- **Delete this turn**: The bin under an answer removes it and the message it answered, for you and for the model from the next message on. A summary written before keeps what it said. Not while an answer is being written.
+- **Time, tokens, finished**: At the right under each answer: how long it took (time waiting on you left out), the tokens it used (hover for what was read, how much came from the cache, what was written and how many model calls) and when it finished.
 - **Chats**: Your saved chats, newest first, with search. Rename, pin or delete each. ComfyUI keeps the newest 100 plus every pinned one.
 - **New chat**: Starts over with an empty box.
-- **Model menu**: The model name in the header: switch models from the next message on. If the new model can't carry on, start a new chat.
+- **Model menu**: The model name in the header: switch models from the next message on. If the new model can't carry on, start a new chat. When the server says which models are in memory (Ollama, LM Studio, llama.cpp's router, or a launcher with `/v1/model-status`), a loaded one has a green dot and "loaded"; a grey dot means the server loads it first, which takes a while. Settings marks them the same way.
 - **Width**: Drag the chat's left edge (or focus it and use the arrow keys). Double-click to reset.
 - **Context bar**: How much of the model's memory the chat uses. Past three quarters, older messages are summarised into a short note; Compact does it now.
+
+![Under an answer: copy, try again, rate, delete; time, tokens and when on the right](Images/ai-chat-answer-footer.png)
 
 While it works, a line says exactly what the model is doing ("Searching \"weather outfit\"", "Reading Hair Color", "Drafting a wildcard: Hair", "Thinking…", "Writing the answer…") and for how long; the same line shows in the top bar on every page. A playful word shows only after a quiet stretch and never over a real action.
 
@@ -93,6 +98,8 @@ While it works, a line says exactly what the model is doing ("Searching \"weathe
 When the answer is done, its work folds under one line, such as **Worked for 41 s · read 2 items, searched once**. Click it to see the groups: the work between two things the model said is one group, titled by what it did, with its time and a mark when a call failed. A thinking step shows as one line inside its group and opens on a click; an item it read is a chip that opens the item. What the model says between steps always stays in view.
 
 **Settings › AI assistant › Chat › Work details** sets how much shows: **Compact** (one line while it works), **Standard** (groups folded), **Detailed** (the group being worked on stays open) or **Verbose** (everything open, answers never fold). To leave kinds out, turn off **Show thinking**, **Show working notes** or **Show what it did** there.
+
+**Type out replies** (on by default) shows the reply word by word as it is written, each word fading in, while cards and chips appear whole; the thinking fills in as the model thinks, in a box that opens by itself. Scroll up while it writes and the chat stays where you are; scroll back to the bottom to follow it again. Turn it off to get the reply whole when it is done. While llama.cpp reads a long prompt the working line says how far it is ("Reading the prompt · 40%").
 
 You can close the chat while it works: the answer keeps coming. When it lands with the chat closed, a note with **Open** shows in the corner (also when it asks you something or asks to search the web). While the tab is in the background, a dot goes in front of the tab's title until you come back, and with **Notify when AI work finishes** on (under **Settings › AI assistant › Chat**) the browser shows a notification; click it to come back to the chat. Your browser asks once when you turn it on, and only allows it on `localhost`, `127.0.0.1` or an https address.
 
