@@ -86,7 +86,13 @@ Select text anywhere in the manager and a small bar appears: **Explain** sends i
 - **Width**: Drag the chat's left edge (or focus it and use the arrow keys). Double-click to reset.
 - **Context bar**: How much of the model's memory the chat uses. Past three quarters, older messages are summarised into a short note; Compact does it now.
 
-While it works, a line shows what the model is doing (reading, thinking, writing) and for how long; the same line shows in the top bar on every page. What it writes between steps folds into a **Working note**, and a thinking model's reasoning folds into **Thinking**. To see only replies and cards, turn off **Show thinking**, **Show working notes** or **Show what it did** under **Settings › AI assistant › Chat**.
+While it works, a line says exactly what the model is doing ("Searching \"weather outfit\"", "Reading Hair Color", "Drafting a wildcard: Hair", "Thinking…", "Writing the answer…") and for how long; the same line shows in the top bar on every page. A playful word shows only after a quiet stretch and never over a real action.
+
+![The chat folding its work](Images/ai-chat-activity.png)
+
+When the answer is done, its work folds under one line, such as **Worked for 41 s · read 2 items, searched once**. Click it to see the groups: the work between two things the model said is one group, titled by what it did, with its time and a mark when a call failed. A thinking step shows as one line inside its group and opens on a click; an item it read is a chip that opens the item. What the model says between steps always stays in view.
+
+**Settings › AI assistant › Chat › Work details** sets how much shows: **Compact** (one line while it works), **Standard** (groups folded), **Detailed** (the group being worked on stays open) or **Verbose** (everything open, answers never fold). To leave kinds out, turn off **Show thinking**, **Show working notes** or **Show what it did** there.
 
 You can close the chat while it works: the answer keeps coming. When it lands with the chat closed, a note with **Open** shows in the corner (also when it asks you something or asks to search the web). While the tab is in the background, a dot goes in front of the tab's title until you come back, and with **Notify when AI work finishes** on (under **Settings › AI assistant › Chat**) the browser shows a notification; click it to come back to the chat. Your browser asks once when you turn it on, and only allows it on `localhost`, `127.0.0.1` or an https address.
 
