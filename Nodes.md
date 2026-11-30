@@ -572,7 +572,7 @@ Each slider picks its **Style** in its window:
 
 - **Row** puts the name in a column and a thin track after it, so every track starts at the same place.
 - **Bar** makes the whole row the track, with the name inside it, for a LoRA strength you grab anywhere.
-- **Fader** stands the track up, value on top and name under it. Faders next to each other stand side by side like a mixing desk, and their output dots line up beside a list of their names.
+- **Fader** stands the track up, value on top and name under it. Faders next to each other stand side by side like a mixing desk, and their output dots line up beside a list of their names (their level dots do the same at the strip's left).
 
 The edit view draws every slider as a row or a bar, so faders can be reordered like any other row.
 
@@ -605,6 +605,7 @@ The edit view draws every slider as a row or a bar, so faders can be reordered l
 - **Dots and Snap to dots**: Dots left empty (Auto) puts a dot on every step of each axis (spread over the steps past 16); a number puts up to that many per side (at most 64), always on steps; 0 hides them. **Snap to dots** makes the point land on a dot or an edge, and the arrow keys walk dot to dot.
 - **Show words, Colours, Area, Lines**: **Show words** writes each Words axis's words on the pad as sections, the one the point is in highlighted, in the Pad and Size styles (it needs an axis in Words mode; the round Stick has no sections, so it hides Show words and Colours); **Colours** gives each section its own soft colour, the point's a little stronger. Area shades the box from the bottom-left corner to the point (Size always does); Lines draws lines through the point.
 - **Template**: **+ Template** in the edit strip adds one line under the axes that joins them into one `$variable` (`$pad_text`), starting as `$x, $y` with your axes' variables. Type its wording right on the node, like `$mood light at $width px`; the result shows under it. Its pencil sets the variable, wording and negative (empty, it carries the negatives of the variables it reads), the globe keeps it internal and the bin removes it. It is a Text value and has no output.
+- **Zones (mute and bypass)**: **+ Zone** in the edit strip marks a part of the pad that mutes or bypasses other nodes while the point is in it. A zone has a range on each axis (from and to; an empty end reaches the axis's end, an empty axis is any value), **Mute** or **Bypass**, and optional canvas groups, so one zone can say "Width 512 to 900 and Height from 1000". Each zone gets its own dot at the node's left, named after it, beside its line under the pad: wire a node (or a WP Node Group) into it. While the point is in the zone, that node and the zone's groups take its mode; outside, they run. Untick **Wire dot** to drive only groups. The pad tints each zone (amber mutes, violet bypasses), stronger while the point is in it, and the zone's icon shows what it drives now (click to go there). When several zones, sliders or toggles drive one node, Mute beats Bypass beats Run.
 - **context (out)**: The Context with both axis variables added.
 - **x / y (out)**: Each axis's number, named after the axis: an INT or a FLOAT (by default an INT at 0 decimals, else a FLOAT).
 
@@ -651,6 +652,7 @@ There are three ways to draw it:
 - **Pencil (toolbar)**: Select the node and the indigo pencil in ComfyUI's selection toolbar shows the edit strip: a pencil on each axis and the template, the style and its looks, and **Done**.
 - **Style**: Picking **Orbit** puts the camera words on the axes unless X already turns from -180 to 180. Picking **Mix** puts the style example on them unless there is a template already.
 - **Look and Words (Orbit)**: Look draws a camera or a light (an amber sun). **Camera words** or **Light words** puts that word set on all three axes: X the side (front, front-left … back), Y the height (eye level, high angle …; for a light low, high or overhead), Z the shot (close-up … wide shot; for a light soft, diffused or hard), and the template that joins them. It replaces the axes' ranges and words.
+- **Zones**: As in WP Slider 2D, with a Z range too: a zone needs X, Y and Z in its ranges. The pad tints the X and Y part; Orbit and Mix list the zones under the pad.
 - **Style example (Mix)**: Three art styles (Watercolor, Ink sketch, Oil painting) as Number axes from 0 to 1, kept out of the prompt, and the template `$style_mix` that weights each one. Rename the axes and reword the template for your own three. It replaces the axes and the template. S/M/L sets the triangle's size.
 - **context (out)**: The Context with the three axis variables (and the template) added.
 - **x / y / z (out)**: Each axis's number: an INT or a FLOAT (by default an INT at 0 decimals, else a FLOAT).
