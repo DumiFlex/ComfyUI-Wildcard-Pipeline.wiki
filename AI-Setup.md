@@ -59,6 +59,10 @@ The **Thinking** list only shows what the chosen model takes. A line under it sa
 
 The picker in the chat header lists the same choices. It now also has On, Extra high and Max.
 
+### Thinking levels by hand
+
+When the list is wrong for a model (a llama.cpp fork whose template takes levels the server doesn't report, say), **Thinking levels** under the Thinking row lets you set them yourself, as DeepSeek Harness does. Each row is a level and the request fields it sends, as JSON: `{"reasoning_effort": "low"}`, `{"chat_template_kwargs": {"enable_thinking": false}}`. **Fill from…** starts from what the model takes now or from a preset (OpenAI-style effort, template effort, template on/off switch, OpenRouter), and **Use the detected levels** goes back. A row with a problem says so and nothing is saved until every row is valid. Up to 8 levels, saved per model, for LM Studio, llama.cpp, OpenRouter and other OpenAI-compatible servers. The Thinking list and the chat's picker then show your levels, with "Levels you set by hand" under them.
+
 The assistant fixes two problems by itself:
 
 - If the server refuses a value, it asks again without it and remembers that for the model.
