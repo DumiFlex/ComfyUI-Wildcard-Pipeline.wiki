@@ -27,7 +27,7 @@ Test connection lists the models, asks the chosen one for a tiny answer and tell
 - **Model**: Picked from your server's list (refresh after downloading a new one), or typed in.
 - **Unload after**: For local servers: how long an idle model stays loaded, so ComfyUI gets the GPU memory back. From right after each answer up to 1 hour, or Custom.
 - **About my library**: A short note (up to 600 characters) every chat, Draft with AI and Pack builder request reads. **Suggest** drafts one from your library. See [Chat](AI-Chat#about-my-library).
-- **Thinking**: How much a thinking model reasons before it answers. The list only shows what the chosen model takes (see [Thinking per model](#thinking-per-model)). The same picker sits in the chat header. For a small or medium local model, As the model does means Off, and a level you pick holds for the whole answer (switching between steps made LM Studio re-read the whole prompt).
+- **Thinking**: How much a thinking model reasons before it answers. The list only shows what the chosen model takes (see [Thinking per model](#thinking-per-model)). The same levels sit in the model chip in the chat header. For a small or medium local model, As the model does means Off, and a level you pick holds for the whole answer (switching between steps made LM Studio re-read the whole prompt).
 
 Each setting shows its **Recommended** value under it, and lists mark the recommended choice. **Reset to recommended** puts every AI setting back after showing what will change; your provider, keys, addresses and chosen models stay as they are. Context is the one exception: Reset raises a window under 16k to 32k and leaves a bigger one alone.
 
@@ -57,7 +57,7 @@ The **Thinking** list only shows what the chosen model takes. A line under it sa
 - **Models that must think** (the newest Claude and GPT) have no Off. Off asks for their lowest level instead.
 - A level the model doesn't have becomes the nearest one it does.
 
-The picker in the chat header lists the same choices. It now also has On, Extra high and Max.
+The model chip in the chat header shows the same choices as a strip of levels, from three (Auto, Off, On) up to eight (Min to Max).
 
 ### Thinking levels by hand
 
