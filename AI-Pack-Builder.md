@@ -21,6 +21,7 @@
 
 - **Planner**: Pack graph (the default): the model plans the picks and how they relate, and the code writes every rule and the template from that. Items one by one: the older planner, where the model writes each rule itself.
 - **Plan drafts**: Best of three drafts the first plan three times and keeps the one that fits your request best. Takes about three times as long; helps small local models most. One: a single draft.
+- **Thinking**: how much the model thinks before each plan, item and review of this pack. Same as the chat (the default) uses Settings › AI assistant › Thinking; any other choice replaces it for the pack only, and the list shows the levels your model takes. Off or Medium suits most local models: a high level can spend an answer's whole room thinking.
 - **Your library**: New, in its style (the default), Reuse what fits (your existing wildcards and fixed values, marked yours), or Everything new.
 - **Negatives**: Standing + per option, Template only, or None.
 - **Structure**: Sub-bundle per section, or One bundle.
@@ -90,7 +91,7 @@ When a job ends with the page closed, a note in the corner says how it went ("Pa
 - Each option must carry one of its slot's axis values. When a value a rule needs is missing, the model is asked only to add options with it.
 - Before each test, words the prompt says twice are removed from the later item, but only when every test run reads the same without them.
 - The test run checks every relation on real runs ("never gets" that still happened, a rule that never fired) and says how many held. It also reads the prompt text, so a rule that held on the picks but whose banned words still show up (through another item) is broken, with what the prompt showed. A constraint with no rules, or a rule that prints a second pick of a one-pick slot, is a problem too. An item with a problem (a rule that never applies, a variable nothing sets, a prompt showing what a rule keeps out, like snow in a desert) is rebuilt with the problem as a note, up to twice.
-- An item or review cut off at the output limit is asked once more for a shorter answer.
+- An item or review cut off at the output limit is asked once more for a shorter answer. A plan or item that was all thinking (Thinking on a high level) is asked once more with thinking off.
 - An item that takes longer than 4 minutes is stopped; **Skip this item** moves on. If the template fails twice, a plain one that reads every pick is written for you.
 - Findings are known by what they're about, not their wording, so a dismissal holds. One the AI hands back unchanged twice is marked as something it couldn't change and isn't sent again unless you tick it. After Fix all, Review with AI adds at most two new findings.
 - Images go with the first plan, and again only when you add or remove one, mention them, or tick **Show the images again**; each costs about 1,000 tokens a request. What the planner took from them is listed under **From your images**.
