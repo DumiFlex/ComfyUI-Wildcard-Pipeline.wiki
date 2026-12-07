@@ -485,9 +485,9 @@ An Any on toggle can also say what it writes while off: its **Off value** and **
 
 ### Per frame in a Context Loop
 
-![WP Toggles, WP Slider and WP Slider 2D after a three-frame Context Loop, showing frame 2: Rain and Mood have their own value there (amber #2 chips).](Images/wp-frames-toggles-sliders.png)
+![WP Toggles, WP Slider and WP Slider 2D after a three-frame Context Loop, showing frame 2: Rain and Mood have their own value there (amber frame icons at the row ends).](Images/wp-frames-toggles-sliders.png)
 
-Put WP Toggles after a WP Context Loop that runs more than one frame and a **Frame** bar shows on top, like WP Seeds'. Empty (**Base**) is what every frame uses. Pick a frame there, or in the Loop's **Edit frame** (the two follow each other), and the rows show that frame: a switch you flip now goes into that frame only, and the row gets an amber **#3** chip whose × puts the frame back on Base. On Base, a small chip with a count says how many frames have a switch of their own (its tooltip names them), since a change on Base doesn't reach them. Pick one works the same: picking a toggle on frame 3 picks it for frame 3 only.
+Put WP Toggles after a WP Context Loop that runs more than one frame and a **Frame** bar shows on top, like WP Seeds'. Empty (**Base**) is what every frame uses. Pick a frame there, or in the Loop's **Edit frame** (the two follow each other), and the rows show that frame: a switch you flip now goes into that frame only. Each row ends with a small frame icon, like the lock at the end of a WP Seeds row: amber means this frame has its own switch (click it to put the frame back on Base), dim means the frame uses Base. The bar counts the rows with their own switch on the frame shown. On Base the icon stays quietly amber on rows that have a switch of their own on some frame (its tooltip names the frames), since a change on Base doesn't reach them. Pick one works the same: picking a toggle on frame 3 picks it for frame 3 only.
 
 A toggle that mutes, bypasses or locks acts on the whole graph, which can't change per frame, so it keeps one switch for every frame: on a frame it shows a globe and a flip changes Base.
 
@@ -588,7 +588,7 @@ The edit view draws every slider as a row or a bar, so faders can be reordered l
 
 ### Per frame in a Context Loop
 
-After a WP Context Loop that runs more than one frame, WP Slider shows the same **Frame** bar as WP Toggles. Pick a frame (there or in the Loop's Edit frame) and a value you set goes into that frame only; the row gets an amber **#3** chip whose × puts it back on Base, and on Base a small chip counts the frames with a value of their own. The number output, `$name.num` and words all follow the frame. A slider whose levels mute or bypass nodes has one value for every frame.
+After a WP Context Loop that runs more than one frame, WP Slider shows the same **Frame** bar as WP Toggles. Pick a frame (there or in the Loop's Edit frame) and a value you set goes into that frame only; the frame icon at the row's end turns amber (click it to put the frame back on Base), dim rows use Base, and on Base the icon stays quietly amber on rows with a value of their own on some frame. The number output, `$name.num` and words all follow the frame. A slider whose levels mute or bypass nodes has one value for every frame.
 
 ---
 
@@ -634,7 +634,7 @@ An axis's pencil opens the same window as a WP Slider slider: Name, Variable, Ra
 
 ### Per frame in a Context Loop
 
-After a WP Context Loop, a **Frame** bar shows on top, as on WP Slider: pick a frame and the point you set goes into that frame only, with an amber **#3** chip on each axis that has its own value there. Zone words follow the frame's point. A pad with a zone that mutes or bypasses keeps one point for every frame.
+After a WP Context Loop, a **Frame** bar shows on top, as on WP Slider: pick a frame and the point you set goes into that frame only, and the frame icon at the end of each axis chip turns amber where that axis has its own value (click it to go back to Base). Zone words follow the frame's point. A pad with a zone that mutes or bypasses keeps one point for every frame.
 
 ---
 
@@ -688,7 +688,7 @@ An axis's pencil opens the same window as a WP Slider slider: Name, Variable, Ra
 
 ### Per frame in a Context Loop
 
-After a WP Context Loop, a **Frame** bar shows on top, as on WP Slider: pick a frame and the point you set goes into that frame only, with an amber **#3** chip on each axis that has its own value there. Zone words follow the frame's point. A pad with a zone that mutes or bypasses keeps one point for every frame.
+After a WP Context Loop, a **Frame** bar shows on top, as on WP Slider: pick a frame and the point you set goes into that frame only, and the frame icon at the end of each axis chip turns amber where that axis has its own value (click it to go back to Base). Zone words follow the frame's point. A pad with a zone that mutes or bypasses keeps one point for every frame.
 
 ---
 
