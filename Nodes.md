@@ -483,6 +483,14 @@ An Any on toggle can also say what it writes while off: its **Off value** and **
 > [!NOTE]
 > Packs that read `$name.bool` need version 2.22 or later (schema 12), and `bool` can't name a tag group.
 
+### Per frame in a Context Loop
+
+![WP Toggles, WP Slider and WP Slider 2D after a three-frame Context Loop, showing frame 2: Rain and Mood have their own value there (amber #2 chips).](Images/wp-frames-toggles-sliders.png)
+
+Put WP Toggles after a WP Context Loop that runs more than one frame and a **Frame** bar shows on top, like WP Seeds'. Empty (**Base**) is what every frame uses. Pick a frame there, or in the Loop's **Edit frame** (the two follow each other), and the rows show that frame: a switch you flip now goes into that frame only, and the row gets an amber **#3** chip whose × puts the frame back on Base. On Base, a small chip with a count says how many frames have a switch of their own (its tooltip names them), since a change on Base doesn't reach them. Pick one works the same: picking a toggle on frame 3 picks it for frame 3 only.
+
+A toggle that mutes, bypasses or locks acts on the whole graph, which can't change per frame, so it keeps one switch for every frame: on a frame it shows a globe and a flip changes Base.
+
 ### Rows or a grid
 
 The **Layout** switch in the edit bar draws the node as Rows or as a Grid: each toggle in a tile, the tiles wrapping to the node's width (the node never resizes itself). Each label has the same switch for its own group, so one group can be a grid while another stays rows; picking the node's layout there makes the group follow the node again.
@@ -578,6 +586,10 @@ Each slider picks its **Style** in its window:
 
 The edit view draws every slider as a row or a bar, so faders can be reordered like any other row.
 
+### Per frame in a Context Loop
+
+After a WP Context Loop that runs more than one frame, WP Slider shows the same **Frame** bar as WP Toggles. Pick a frame (there or in the Loop's Edit frame) and a value you set goes into that frame only; the row gets an amber **#3** chip whose × puts it back on Base, and on Base a small chip counts the frames with a value of their own. The number output, `$name.num` and words all follow the frame. A slider whose levels mute or bypass nodes has one value for every frame.
+
 ---
 
 ## WP Slider 2D
@@ -619,6 +631,10 @@ The edit view draws every slider as a row or a bar, so faders can be reordered l
 ![The Height axis's window: the same settings as a WP Slider slider, with an Output type instead of the output box.](Images/wp-slider-2d-window.png)
 
 An axis's pencil opens the same window as a WP Slider slider: Name, Variable, Range, Snap to step, Value (Number, Text or Words), Negative and Looks work the same way. **Output** picks Auto, INT or FLOAT; an axis always has its output.
+
+### Per frame in a Context Loop
+
+After a WP Context Loop, a **Frame** bar shows on top, as on WP Slider: pick a frame and the point you set goes into that frame only, with an amber **#3** chip on each axis that has its own value there. Zone words follow the frame's point. A pad with a zone that mutes or bypasses keeps one point for every frame.
 
 ---
 
@@ -669,6 +685,10 @@ There are three ways to draw it:
 An axis's pencil opens the same window as a WP Slider slider: Name, Variable, Range, Snap to step, Value (Number, Text or Words), Negative and Looks work the same way. **Output** picks Auto, INT or FLOAT; an axis always has its output. The template's pencil opens it as a Text value.
 
 > The Orbit words are ordinary Words ranges, so you can change any of them in the axis window: rename `medium shot` to `cowboy shot`, or add a range. The back of the subject covers both ends of the turn, -180 and 180.
+
+### Per frame in a Context Loop
+
+After a WP Context Loop, a **Frame** bar shows on top, as on WP Slider: pick a frame and the point you set goes into that frame only, with an amber **#3** chip on each axis that has its own value there. Zone words follow the frame's point. A pad with a zone that mutes or bypasses keeps one point for every frame.
 
 ---
 
