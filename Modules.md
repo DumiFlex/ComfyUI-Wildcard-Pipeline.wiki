@@ -294,6 +294,8 @@ Click **+ And** under an action to add another. They run in order, and each sees
 
 An action's text can hold `$variables`, a `{a|b}` choice or a `@{}` reference with a filter, so a rule can pull a fresh pick: `cinematic lighting, @{Lighting:dramatic}` writes "cinematic lighting," plus a pick from the dramatic lights.
 
+It can also do math: `(intricate details:{= round($detail.num / 10, 2)})` writes "(intricate details:0.7)" when the slider says 7, and `{= $width.num * 1.5}` works out a size. See [Math](Concepts#math).
+
 **What happens to negatives.** Replace swaps the variable's negative for those of the variables its new text read; Append and Prepend keep the old one and add. A reference inside Add to negative never changes a pick.
 
 ### LoRA by model

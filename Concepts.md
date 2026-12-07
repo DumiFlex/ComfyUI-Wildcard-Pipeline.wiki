@@ -39,12 +39,32 @@ A **WP Context** runs its modules from top to bottom. Each one writes a value in
 | `@{…}` | A fresh pick from another wildcard. Type **@** to insert one; it shows as a chip. It can narrow the pick to some tags (`warm or cool`) or leave out the null option. Written out it looks like `@{abcd1234#Mood:calm or intense!null}`: the 8-letter id, then an optional name, filter and `!null`. More in [Chips & references](Concepts#chips--references). |
 | `{a\|b\|c}` | Picks one part each run. `{3::cat\|dog}` makes cat three times as likely. |
 | `{2$$a\|b\|c}` | Picks two different parts, joined by a comma. `{2$$ and $$a\|b\|c}` joins them with " and "; `{1-3$$a\|b\|c}` picks between one and three. Add `~` (`{2~$$a\|b\|c}`) to allow the same part twice. |
+| `{= $w.num * 1.5}` | Math: works the sum out and prints the number, here 768 when the slider says 512. See [Math](Concepts#math). |
 | `$$` · `@@` | Print a plain `$` or `@`. Braces need no escape. |
 
 > [!TIP]
 > These nest: a part of `{…}` can hold a reference or another choice, such as `{a @{abcd1234} cat|{2$$, $$red|blue|green} sky}`.
 
 **Naming a variable:** letters, digits and underscores, starting with a letter or underscore, up to 64 characters. Names starting with two underscores are kept for the engine.
+
+### Math
+
+Write `{= … }` and the sum inside is worked out when the prompt is built. Each `$variable` in it counts as one number, so a slider, a toggle's `$name.num`, a wired number in a [WP Context Injector](Nodes#wp-context-injector) or a wildcard whose options are numbers all work.
+
+| Write | Gives |
+|---|---|
+| `+ - * / %` and brackets | `{= (2 + 3) * 4}` gives 20. `%` is the remainder. |
+| `^` | A power: `{= 2 ^ 10}` gives 1024. |
+| `round(x)` · `round(x, 2)` | Rounds to a whole number or to that many places. Halves round away from zero. |
+| `floor` · `ceil` · `abs` · `sqrt` · `pow(x, y)` | Down, up, without its minus sign, square root, x to the power y. |
+| `min(a, b, …)` · `max(a, b, …)` · `clamp(x, low, high)` | The smallest, the largest, or x kept between low and high. |
+| `< > <= >= == !=` · `a ? b : c` | A comparison gives 1 or 0; `{= $n.num > 5 ? 1.2 : 0.8}` picks one of two numbers. |
+| `pi` · `e` | The constants. |
+
+A whole number prints without a point (768); others to at most six places, with no zeros at the end (0.7). It works in every field that reads text, the Assembler template too. Inside it you can also use a pick, a reference or another math block: `{= {10|20} + 1}`.
+
+> [!WARNING]
+> A block that can't be worked out prints nothing and WP Debug says why: a word that isn't a number (`{= $outfit * 2}`), a variable with no value, or dividing by zero. It never stops the run. Older versions print the block as written, so packs that use it ask for this version or newer.
 
 ### Which syntax works where
 

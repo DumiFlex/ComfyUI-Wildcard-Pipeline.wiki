@@ -307,6 +307,8 @@ Right-click a row → **Edit** for its template and negative.
 
 Click **Add template row** and write a template like `$input_0 by $input_1`. A template row isn't tied to one input, stays when you rewire, and runs after the other rows, so it can also use the variables they made (`$outfit`).
 
+A template can do math on wired numbers: `{= $input_0 * 1.5}px` writes "768px" from 512. A block that isn't a number prints nothing.
+
 **How it works.** A row made for a wired input can only use its own input in its template. It disappears when you unplug that input. Up to 10 inputs per Injector; chain a second one for more. Text works best: images and latents turn into their text description, which is rarely useful in a prompt.
 
 > [!TIP]
