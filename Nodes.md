@@ -160,6 +160,7 @@ Skipped frames and seed locks move with their combination when you change the sw
 
 - A module on **Lock pick** / **Lock seed** keeps its pick on every frame. **Hold across run** keeps it for one Generate. See [Seeds & loops](Concepts#seeds--loops).
 - Per-frame changes stay on the canvas: bundles don't save them and the Test Runner doesn't run them.
+- Each frame starts fresh. To carry a value from one frame into the next (a counter, a story that builds up), tick **Keep across frames** on a derivation action, and read the previous frame with `$name.prev`. See [Keep across frames](Modules#keep-across-frames).
 
 ---
 

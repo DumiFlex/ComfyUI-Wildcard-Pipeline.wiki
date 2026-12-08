@@ -298,6 +298,23 @@ It can also do math: `(intricate details:{= round($detail.num / 10, 2)})` writes
 
 **What happens to negatives.** Replace swaps the variable's negative for those of the variables its new text read; Append and Prepend keep the old one and add. A reference inside Add to negative never changes a pick.
 
+### Keep across frames
+
+In a [WP Context Loop](Nodes#wp-context-loop) every frame starts fresh: a rule on frame 3 can't see what it wrote on frame 2. Tick **Keep across frames** under an action and the next frame starts with the value it wrote. A small loop mark shows on the rule. Use it for counters, a story that builds up, or a mood that changes once and stays.
+
+Start the value with a normal branch. A counter is one rule: IF `$count` exists, replace `$count` with `{= $count + 1}` (kept); ELSE replace it with 1 (kept). Frame 1 writes 1, frame 2 reads 1 and writes 2, and so on.
+
+`$name.prev` reads what a variable held on the previous frame at this node, kept or not: `was $mood.prev, now $mood`. It is empty on the first frame, and the previews show it as written because only a run has a previous frame.
+
+![The derivation editor: both actions of a frame counter have Keep across frames ticked, and the next rule reads $mood.prev.](Images/derivation-keep-across-frames.png)
+
+> [!NOTE]
+> - Without a Loop, Keep across frames is a plain write.
+> - Frames the Loop skips (bypassed in Edit frame) still count: the node runs them quietly, so frame 4 continues from frame 3.
+> - Each node runs every frame before the next node starts, so a node can't read a value only a node below it keeps. The canvas warns with "kept later".
+> - Keep does nothing on Add to negative and Replace negative, which write no value.
+> - A pack that uses either one needs this version or newer.
+
 ### LoRA by model
 
 **LoRA by model** in the editor adds a ready-made rule for WP Model Info: if `$model_variant` is pony, `$loras` gets a Pony LoRA tag; if illustrious, an Illustrious one; otherwise nothing. Put your LoRA names in, add a branch per model you use, and write `$loras` in your template.

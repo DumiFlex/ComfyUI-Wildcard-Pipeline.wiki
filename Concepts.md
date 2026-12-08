@@ -36,6 +36,7 @@ A **WP Context** runs its modules from top to bottom. Each one writes a value in
 | `$name.neg` | The variable's negative words. See [Negatives](Concepts#negatives). |
 | `$name.bool` | A [WP Toggles](Nodes#wp-toggles) variable's switch, `true` or `false`, even when the toggle writes its own Value. |
 | `$name.num` | A [WP Slider](Nodes#wp-slider) variable's number, even when the slider writes text or a word. For any other variable, its value when that is a number. |
+| `$name.prev` | The variable's value on the previous [WP Context Loop](Nodes#wp-context-loop) frame at this node. Empty on the first frame and without a Loop. To carry a value on, see [Keep across frames](Modules#keep-across-frames). |
 | `@{…}` | A fresh pick from another wildcard. Type **@** to insert one; it shows as a chip. It can narrow the pick to some tags (`warm or cool`) or leave out the null option. Written out it looks like `@{abcd1234#Mood:calm or intense!null}`: the 8-letter id, then an optional name, filter and `!null`. More in [Chips & references](Concepts#chips--references). |
 | `{a\|b\|c}` | Picks one part each run. `{3::cat\|dog}` makes cat three times as likely. |
 | `{2$$a\|b\|c}` | Picks two different parts, joined by a comma. `{2$$ and $$a\|b\|c}` joins them with " and "; `{1-3$$a\|b\|c}` picks between one and three. Add `~` (`{2~$$a\|b\|c}`) to allow the same part twice. |
@@ -533,6 +534,8 @@ These show on the nodes while you build:
 | Rules out all (no fallback) | warn | For some source picks, every option of the target is ruled out and there's no fallback, so it would print nothing. The hover message names those picks. Allow at least one option for them, or set a fallback. |
 | Injector binding unmatched | warn | A WP Context Injector row names a variable that nothing before it sets. |
 | Unknown tag group | warn | A $name.GROUP read names a group that isn't an accepts group on that wildcard, so it prints nothing. Make the tag group accepts, or fix the name. |
+| Kept later | warn | This node reads a variable that only a node below it keeps across frames. Each node runs every frame before the next one starts, so the read never sees the kept value. Move the keep to this node or one above it. |
+| Held rewrite | warn | A derivation rewrites a variable that a row on Hold across run sets in the same node. The loop copies the held value after the rewrite, so the change sticks to every frame. Write the change to another variable instead (a copy such as $shoes_seen). |
 | Option missing an accepts tag | info | Some options have no tag from an accepts group, so $name.GROUP is empty when they're picked. Tag them, or leave it if empty is fine. |
 
 ### After a run (WP Debug → Warnings)
