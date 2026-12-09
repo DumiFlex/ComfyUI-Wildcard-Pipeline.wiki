@@ -23,6 +23,7 @@
 - [[Web search|AI-Web-Search]]
 - [[Privacy and safety|AI-Privacy]]
 - [[Troubleshooting|AI-Troubleshooting]]
+- [[AI agents (MCP)|AI-Agents]]
 
 ### 🔗 Links
 
