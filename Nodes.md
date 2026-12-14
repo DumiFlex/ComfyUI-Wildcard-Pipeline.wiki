@@ -492,7 +492,11 @@ An Any on toggle can also say what it writes while off: its **Off value** and **
 
 Put WP Toggles after a WP Context Loop that runs more than one frame and a **Frame** bar shows on top, like WP Seeds'. Empty (**Base**) is what every frame uses. Pick a frame there, or in the Loop's **Edit frame** (the two follow each other), and the rows show that frame: a switch you flip now goes into that frame only. Each row ends with a small frame icon, like the lock at the end of a WP Seeds row: amber means this frame has its own switch (click it to put the frame back on Base), dim means the frame uses Base. The bar counts the rows with their own switch on the frame shown. On Base the icon stays quietly amber on rows that have a switch of their own on some frame (its tooltip names the frames), since a change on Base doesn't reach them. Pick one works the same: picking a toggle on frame 3 picks it for frame 3 only.
 
-A toggle that mutes, bypasses or locks acts on the whole graph, which can't change per frame, so it keeps one switch for every frame: on a frame it shows a globe and a flip changes Base.
+A toggle that mutes or bypasses acts on the whole graph (a node runs for every frame or for none), so it keeps one switch for every frame: on a frame it shows a globe and a flip changes Base. A lock toggle is per frame: it locks its rows on the frames it is on.
+
+A WP Toggles node with no context wire (only lock toggles, mute or bypass switches, or BOOLEAN outputs into switch nodes) gets the Frame bar too. It follows the Loop that drives the WP Context nodes its lock toggles point at, else the workflow's one Context Loop. Such a node runs once for every frame, so only its lock toggles change per frame; its other switches show the globe. To give a BOOLEAN output a value per frame, wire the node's context in after the Loop.
+
+![A WP Toggles node with no context wire beside a 9-frame Context Loop: the Frame bar shows Base / 9, two lock toggles vary by frame, and Film grain shows the globe.](Images/wp-toggles-wireless-frames.png)
 
 ### Rows or a grid
 
@@ -793,7 +797,7 @@ Write `a $style portrait of $subject, $lighting` and the Assembler puts each var
 
 - Type `$` and pick a variable, or click a chip in the **variables** strip to insert it at the cursor.
 - A variable nothing sets is underlined in amber and shows as a dashed chip, and prints nothing when you run. Click the chip to remove it from the template.
-- With a **WP Context Loop** upstream, a variable that only some frames set (a module switched on or off per frame) is not missing: its chip is blue with a frame tag such as `#4`, the header counts it as **on some frames**, and pointing at it says which frames render it empty. The preview shows one frame, the one picked under the Loop's **Edit frame**; the **‹ 1/4 ›** arrows above it step through them. See [Per-iteration overrides](Concepts#per-iteration-overrides).
+- With a **WP Context Loop** upstream, a variable that only some frames set (a module switched on or off per frame) is not missing: its chip is blue with a frame tag such as `#4`, the header counts it as **on some frames**, and pointing at it says which frames render it empty. The preview shows one frame, the one picked under the Loop's **Edit frame**; the **‹ 1/4 ›** arrows above it step through them. Each frame's preview rolls on that frame's own seeds and knows its `$iteration`, so it changes as you step, like the run does. See [Per-iteration overrides](Concepts#per-iteration-overrides).
 - `$$` prints a single dollar sign.
 - **Save** and **Load** in the toolbar keep templates in your library (see [Templates](Modules#templates)).
 - To take the template from another node, wire its text into the `template` input (hover the box to see the dot). The box then says **From the template input**; the wired text is the template and its `$variables` still fill in. The negative template takes a wire the same way. Disconnect the wire to type in the box again.
@@ -802,6 +806,16 @@ Write `a $style portrait of $subject, $lighting` and the Assembler puts each var
 > The Assembler doesn't roll. `{a|b|c}` prints exactly as typed and `@{…}` prints nothing. Put choices in a wildcard or combine and print its variable.
 
 **How empty variables are tidied.** When a variable comes out empty, the commas around it and a joining word left with nothing after it ("with", "and") are removed. Your own words stay: with `$hat`, `$scarf` and `$place` empty, `a girl wearing $hat with $scarf, $pose, in the $place` gives "a girl wearing, sitting". Write templates that still read well when something is empty (put the verb inside a combine), and use WP Prompt Cleaner to remove duplicates. Emoticon tags such as `:d` are kept.
+
+### A prompt per frame
+
+With a **WP Context Loop** upstream that runs more than one frame, a **Frame** bar shows above the template, like WP Toggles'. Empty (**Base**) is the prompt and negative every frame uses. Pick a frame (in this bar, with the preview's arrows, or in the Loop's **Edit frame**) and the template, the negative and the preview show that frame. Type while a frame is shown and the change goes into that frame only: it gets its own prompt or negative, and the bar counts the frames that have one.
+
+![Frame 3 of 9 picked on the Assembler: the line under the bar says frame 3 has its own prompt, which ends in "in the rain", and the preview of frame 3 shows it.](Images/assembler-own-prompt-frame.png)
+
+- Under the bar, a line says when the frame shown has its own prompt or negative; its **Base prompt** and **Base negative** buttons put that frame back on Base. Typing the Base text again does the same.
+- A frame's own prompt wins over a template wired into the input, on that frame.
+- Outside a Loop the node prints its own template and negative, whatever the frames hold.
 
 ### Hide the variables you don't use
 
