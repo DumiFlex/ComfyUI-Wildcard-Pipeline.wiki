@@ -146,7 +146,7 @@ Instead of random rolls, run every combination of the options you choose. Open *
 
 **How it works.** A swept wildcard's pick is set by the sweep, so constraints don't change its odds. That means sweeping a constraint's target can show pairs your pack normally rules out. Constraints it drives still apply to the wildcards after it, and its tags still roll.
 
-Skipped frames and seed locks move with their combination when you change the sweep, and are dropped when that combination no longer runs.
+Skipped frames and seed locks move with their combination when you change the sweep, and are dropped when that combination no longer runs. So does everything the nodes after the Loop keep per frame: a WP Context's frame values and switches, WP Toggles and WP Slider frames, WP Seeds frame locks and a WP Prompt Assembler's frame prompts (wireless WP Toggles included). A frame prompt written for "close-up, golden hour" stays on that combination when you add a lighting option or move a wildcard up.
 
 ### Frame numbers in the prompt
 
@@ -494,7 +494,7 @@ Put WP Toggles after a WP Context Loop that runs more than one frame and a **Fra
 
 A toggle that mutes or bypasses acts on the whole graph (a node runs for every frame or for none), so it keeps one switch for every frame: on a frame it shows a globe and a flip changes Base. A lock toggle is per frame: it locks its rows on the frames it is on.
 
-A WP Toggles node with no context wire (only lock toggles, mute or bypass switches, or BOOLEAN outputs into switch nodes) gets the Frame bar too. It follows the Loop that drives the WP Context nodes its lock toggles point at, else the workflow's one Context Loop. Such a node runs once for every frame, so only its lock toggles change per frame; its other switches show the globe. To give a BOOLEAN output a value per frame, wire the node's context in after the Loop.
+A WP Toggles node with no context wire (only lock toggles, mute or bypass switches, or BOOLEAN outputs into switch nodes) gets the Frame bar too. It follows the Loop that drives the WP Context nodes its lock toggles point at, else the workflow's one Context Loop. Such a node runs once for every frame, so only its lock toggles change per frame; its other switches show the globe. To give a BOOLEAN output a value per frame, wire the node's context in after the Loop. With two Loops and no lock toggle pointing at either one, the node can't tell which it follows, so it shows no Frame bar; a Loop that is bypassed (or inside a bypassed subgraph) doesn't count.
 
 ![A WP Toggles node with no context wire beside a 9-frame Context Loop: the Frame bar shows Base / 9, two lock toggles vary by frame, and Film grain shows the globe.](Images/wp-toggles-wireless-frames.png)
 
@@ -814,7 +814,9 @@ With a **WP Context Loop** upstream that runs more than one frame, a **Frame** b
 ![Frame 3 of 9 picked on the Assembler: the line under the bar says frame 3 has its own prompt, which ends in "in the rain", and the preview of frame 3 shows it.](Images/assembler-own-prompt-frame.png)
 
 - Under the bar, a line says when the frame shown has its own prompt or negative; its **Base prompt** and **Base negative** buttons put that frame back on Base. Typing the Base text again does the same.
-- A frame's own prompt wins over a template wired into the input, on that frame.
+- A frame's own prompt wins over a template wired into the input, on that frame. With the template wired, the note under the bar names the frames whose own text runs instead, and showing one of them lets you edit it.
+- The preview of a frame matches the run: in a sweep it shows that frame's swept options (with **Hold other picks**, everything else stays on frame 1's picks), and when a rule keeps a value across frames or the template reads `$name.prev`, it plays the frames before first, so a counter shows 3 on frame 3.
+- Missing-variable warnings, the pre-run check and Library health read each frame's own prompt and negative too, so a wildcard only a frame prompt uses isn't called unused.
 - Outside a Loop the node prints its own template and negative, whatever the frames hold.
 
 ### Hide the variables you don't use
@@ -951,7 +953,7 @@ Upscaling every image of a batch costs time on the ones you'd throw away. Put **
 *KSampler + VAE Decode (images, latent) → WP Image Filter (you pick) → Upscaler (picked only)*
 
 > [!TIP]
-> With a **Context Loop**, every iteration is a frame. The picker groups images by frame, and the prompt, conditioning and Context of a frame are kept only when one of its images is.
+> With a **Context Loop**, every iteration is a frame. The picker groups images by frame, and the prompt, conditioning and Context of a frame are kept only when one of its images is. A WP Context after the filter that keeps a value across frames (a counter, `$name.prev`) sees only the frames you kept, so the count runs on over them: keep the counter before the filter when it should count every frame.
 
 ### Inputs & outputs
 
