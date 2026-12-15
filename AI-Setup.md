@@ -62,12 +62,14 @@ The model chip in the chat header shows the same choices as a strip of levels, f
 
 ### Thinking levels by hand
 
-When the list is wrong for a model (a llama.cpp fork whose template takes levels the server doesn't report, say), **Thinking levels** under the Thinking row lets you set them yourself, as DeepSeek Harness does. Each row is a level and the request fields it sends, as JSON: `{"reasoning_effort": "low"}`, `{"chat_template_kwargs": {"enable_thinking": false}}`. **Fill from…** starts from what the model takes now or from a preset (OpenAI-style effort, template effort, template on/off switch, OpenRouter), and **Use the detected levels** goes back. A row with a problem says so and nothing is saved until every row is valid. Up to 8 levels, saved per model, for LM Studio, llama.cpp, OpenRouter and other OpenAI-compatible servers. The Thinking list and the chat's picker then show your levels, with "Levels you set by hand" under them.
+When the list is wrong for a model (a llama.cpp fork whose template takes levels the server doesn't report, say), **Thinking levels** under the Thinking row lets you set them yourself, as DeepSeek Harness does. Each row is a level and the request fields it sends, as JSON: `{"reasoning_effort": "low"}`, `{"chat_template_kwargs": {"enable_thinking": false}}`. **Fill from…** starts from what the model takes now or from a preset (OpenAI-style effort, template effort, template on/off switch, OpenRouter), and **Use the detected levels** goes back. The rows remember the preset they came from: change a level (High to Extra high) and its row is rewritten the same way, and **Add a level** fills the new row in; a row you edited by hand keeps what you wrote. A row with a problem says so and nothing is saved until every row is valid. Up to 8 levels, saved per model, for LM Studio, llama.cpp, OpenRouter and other OpenAI-compatible servers. The Thinking list and the chat's picker then show your levels, with "Levels you set by hand" under them.
 
 The assistant fixes two problems by itself:
 
 - If the server refuses a value, it asks again without it and remembers that for the model.
 - If thinking uses up a whole reply, it asks again with thinking off. It keeps thinking off for that model until you change Thinking.
+
+A local server that lists its models' efforts in `/v1/models` (`reasoning.supported_efforts`, as Basalt does) is read from that list first, and its levels go out as `reasoning_effort` (Off as `none`). Otherwise the assistant reads llama.cpp's chat template from `/props`.
 
 ### Thinking levels with LM Studio
 
