@@ -45,7 +45,7 @@ You see the result first, with a warning for any variable nothing sets. **Add**,
 
 ## Describe and tag
 
-Every editor's **Identity** card has a **Describe** button. The model reads what the item holds and writes a short description plus tags to find it by, reusing your tags (new ones are dashed). Type a note first to steer it. **Apply** replaces the description and adds the tags.
+Every editor's **Identity** card has a **Describe** button. The model reads what the item holds and writes a short description plus tags to find it by, reusing your tags (new ones are dashed). Type a note first to steer it: "just a description" or "retag it" keeps it to that. **Apply** replaces the description and adds the tags.
 
 ## Close, but not quite? Refine it
 

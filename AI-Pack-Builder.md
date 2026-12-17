@@ -20,14 +20,15 @@
 ## Pack settings
 
 - **Planner**: Pack graph (the default): the model plans the picks and how they relate, and the code writes every rule and the template from that. Items one by one: the older planner, where the model writes each rule itself.
-- **Plan drafts**: Best of three drafts the first plan three times and keeps the one that fits your request best. Takes about three times as long; helps small local models most. One: a single draft.
-- **Thinking**: how much the model thinks before each plan, item and review of this pack. Same as the chat (the default) uses Settings › AI assistant › Thinking; any other choice replaces it for the pack only, and the list shows the levels your model takes. Off or Medium suits most local models: a high level can spend an answer's whole room thinking. Plans think even on Auto, with room set aside for it (a plan is where thinking pays); a plan that spends its whole room thinking is asked again without. Claude plans with its thinking on and the answer held to the plan's shape.
+- **Plan drafts**: One (the default) drafts the plan once; on our tests it planned the cleanest packs, since the code checks and repairs the plan. When needed drafts once more only when the code sees a problem in the first, keeping the better one. Best of three drafts the first plan three times and keeps the one that fits your request best; about three times as long.
+- **Thinking**: how much the model thinks before each plan, item and review of this pack. Off on local models (the default) answers without thinking on a local server and uses Settings › AI assistant › Thinking on Claude or OpenAI: on our tests a local 35B planned as cleanly with thinking off and about three times faster. Same as the chat uses Settings › AI assistant › Thinking everywhere; any other choice replaces it for the pack only, and the list shows the levels your model takes. Off or Medium suits most local models: a high level can spend an answer's whole room thinking. Plans think even on Auto, with room set aside for it (a plan is where thinking pays); a plan that spends its whole room thinking is asked again without. Claude plans with its thinking on and the answer held to the plan's shape.
 - **Your library**: New, in its style (the default), Reuse what fits (your existing wildcards and fixed values, marked yours), or Everything new.
 - **Negatives**: Standing + per option, Template only, or None.
 - **Structure**: Sub-bundle per section, or One bundle.
 - **Written as**: Tags, Natural phrases, or let the planner decide.
 - **Rating**: Safe or NSFW, or let the planner decide.
-- **Options per wildcard**: How many options each wildcard gets. Auto sizes each one.
+- **Options per wildcard**: How many options each wildcard gets: 12 by default. Empty is Auto, which sizes each one.
+- **Your canvas**: Standalone (the default): the pack sets everything it reads, so it works in any workflow; toggles, sliders and Injector rows on your open canvas are not counted. Use my canvas: the variables your open canvas sets at run time (WP Toggles, WP Slider, Injector rows, the Loop, Model Info) count as set, so the pack reads them instead of rolling its own. The pack bundle then lists them as its needs, and once it sits in a WP Context its header shows an amber "needs $rain" badge for each one nothing above that Context sets.
 - **Model**: Any model, or Per model family: quality and negative tags per model (Pony score tags, Illustrious / NoobAI tags), chosen from $model_variant set by WP Model Info.
 
 These are preferences for any pack. What the pack is about (its subject, LoRAs, a story) comes from your description.
@@ -104,7 +105,7 @@ When a job ends with the page closed, a note in the corner says how it went ("Pa
 - While a plan is made or updated, or one part is changed with AI, a panel under the working line lists each step as it happens ("Writing the plan", "Another draft to compare (2 of 3)", "Checking the plan") and shows the model's reasoning as it arrives. It follows the chat's **Show thinking** and **Type out replies** settings.
 - Once it lands, **How this plan was made** on the plan keeps the steps with their times, each model call (what it was for, seconds, tokens, whether it ran out of room) with its reasoning folded, the drafts and their scores when it wrote more than one, and the code's changes. Each item still has a folded **Thinking**, so you can see whether the model misread the request.
 - A variable a WP Slider, Toggles, Context Injector, Loop or Model Info sets at run time is never planned as a wildcard or asked for as an input; it is left out with a note.
-- Pack builder suggestions use your tag list and LoRA files when their autocomplete is on; tags your list doesn't have get a note, never an error.
+- Pack builder suggestions use your tag list when its autocomplete is on; tags your list doesn't have get a note, never an error. Your LoRA files reach the planner only when the request mentions LoRAs or names one of them.
 
 ---
 

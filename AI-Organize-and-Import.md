@@ -5,7 +5,7 @@
 ## Organize the library
 
 1. Select up to 60 modules or bundles in any library list.
-2. Press **Organize with AI** in the selection bar. Type a note first to steer it if you like ("one category per subject").
+2. Press **Organize with AI** in the selection bar. Type a note first to steer it if you like ("one category per subject"). A note that names categories, tags or ratings keeps the suggestions to those, in any language: "organize these with categories" changes only categories, and "no tags" leaves tags alone.
 3. Review the suggestions: a **category**, **tags** to add or remove, and a **content rating** change (Safe or NSFW) where the content calls for it. Each comes with a short reason.
 4. Click a chip to leave that change out, or untick an item. **Apply** saves right away, and the toast that follows has **Undo**.
 

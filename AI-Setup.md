@@ -152,9 +152,9 @@ llama.cpp server hands the level straight to the template, so there the plain mo
 
 **For the chat and packs.** Uncensored and good at following instructions and tool calls. Any of these can be your only model.
 
-- `hf.co/SC117/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-APEX-GGUF:APEX-I-Mini` (16 GB GPU): One model for chat, packs and writing. Fast mixture of experts: about 50 tok/s on a 16 GB RTX 5060 Ti with 32 GB RAM. Files: APEX-I-Mini (14.27 GB) or APEX-I-Compact (17.02 GB); in Ollama the tag after the colon must match the file. Hugging Face
+- **Qwen4 35B A3B** (8 GB GPU + 32 GB RAM): The one we use most, tested on everything: chat, packs, the Draft with AI panels and agents. Mixture of experts (about 3B active), so it runs on small cards with most of it in system RAM. For explicit packs, use an abliterated build or an abliteration vector.
 - `hf.co/filvyb/Qwen3.5-9B-heretic-v2-GGUF:Q4_K_M` (8 GB GPU): One uncensored model on 8 to 12 GB, or beside ComfyUI. Hugging Face
-- `hf.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF` (16-24 GB GPU): The smartest instruction follower. IQ3_M (12.58 GB) fits 16 GB, Q4_K_M (16.55 GB) is for 24 GB. On a 16 GB card it sits on the edge; the 35B-A3B is steadier. Hugging Face
+- `hf.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF` (16-24 GB GPU): Dense: the most careful at following instructions, but it needs a 16 to 24 GB card and is slower than the 35B A3B. IQ3_M (12.58 GB) fits 16 GB, Q4_K_M (16.55 GB) is for 24 GB. Hugging Face
 
 **For writing options.** Fine-tuned on explicit creative writing. They can't call tools, so keep them for drafting.
 
