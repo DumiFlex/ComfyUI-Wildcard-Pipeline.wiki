@@ -13,7 +13,7 @@ on the Context's output. Its Variables tab shows every value and who set it, and
 - **A $variable prints nothing (MISSING VAR)**: Nothing before the Assembler sets it, the name is misspelt, or it's hidden (the globe on its row is on). WP Model Info and the loop's $iteration are hidden by default.
 - **A wildcard prints nothing**: It picked its null option, a constraint ruled out every option, or a tag filter matched none. Give it a fallback option; WP Debug's Warnings tab says which it was.
 - **{a|b} prints as typed**: The Assembler doesn't roll anything. Put the choice in a wildcard, fixed value or combine and print its variable.
-- **@{…} prints nothing**: References only work in wildcard options and derivation actions. In a combine or the Assembler they print nothing.
+- **@{…} prints nothing**: References work in wildcard options, derivation actions and combine templates. In a fixed value or the Assembler they print nothing.
 - **$name in a wildcard option prints as typed**: Options and fixed values can't read variables. Use a Combine below them.
 - **Commas or words go missing around an empty variable**: The Assembler tidies the commas and joining words around a variable that came out empty. Write the template so it still reads well when something is empty.
 

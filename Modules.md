@@ -212,7 +212,7 @@ Use it for text that stays the same: a style like "oil painting", quality tags l
 
 Write a template such as `$style portrait of $subject, $mood lighting`. The combine fills in the variables set above it and writes the result to one new variable, such as `$shot`, for the Assembler or later modules.
 
-You can also sprinkle `{a|b|c}` inline picks directly inside the template for any on-the-fly variation that doesn't need its own wildcard.
+You can also sprinkle `{a|b|c}` inline picks directly inside the template for any on-the-fly variation that doesn't need its own wildcard, and draw from another wildcard with an `@{}` reference.
 
 ![The Starter scene combine: '$mood $subject' resolves to 'serene cat' and is stored as $scene. The Negative field sends words to the Assembler's negative.](Images/combine.png)
 
@@ -228,7 +228,9 @@ You can also sprinkle `{a|b|c}` inline picks directly inside the template for an
 - `{a|b|c}` picks one part each run, for small variations that don't need a wildcard.
 - `$$` prints a plain `$`.
 - `$name.0`, `$outfit.SHOES` and `$name.neg` read one pick of a multi-pick, an accepts group, or a variable's negatives.
-- `@{}` references are dropped here: they print nothing and WP Debug notes it. Put a reference in a wildcard option instead.
+- `@{Colors}` draws a fresh pick from another wildcard each run, as in a wildcard option: type `@` to pick one. Its filters (`@{Colors:warm}`), `!null` and multi-picks (`{2$$, $$@{Colors}}`) work too, and its option negatives go into the combine's negative. A reference sets no variable, so if anything else needs the same pick, make it a wildcard above and read its `$var`.
+
+A constraint whose target is used only inside the combine's references still reaches it: pick the combine row in the constraint's reach list. Publishing a combine with a reference lists the wildcard it points at as a dependency, and needs the community site on schema 17.
 
 > [!TIP]
 > The variables your template reads show as chips under it. A chip marked missing means no module above sets that variable.
@@ -238,7 +240,8 @@ You can also sprinkle `{a|b|c}` inline picks directly inside the template for an
 - **Template override**: Change the template on this node only.
 - **Output variable**: Write to a different $variable on this node.
 - **Negative override**: Change the combine's negative on this node. An empty one clears it.
-- **Lock seed**: Keeps the template's {a|b} choices the same on every Generate.
+- **Lock seed**: Keeps the template's {a|b} choices and its references' picks the same on every Generate.
+- **Lock value**: Click the lock again (template with an @reference, after one run): keeps what its references picked last run even when rules or filters around them change. $variables still read live.
 - **Hold across run**: Keeps the result the same for one loop run.
 - **Hide from prompt**: The result prints nothing; other modules can still read it.
 
@@ -325,6 +328,7 @@ Start the value with a normal branch. A counter is one rule: IF `$count` exists,
 - **Change a value**: Change what an action writes, or the text a test compares with, on this node only.
 - **Rule order**: Reorder the rules on this node.
 - **Lock seed**: Keeps the {a|b} and @{} rolls inside the actions the same on every Generate.
+- **Lock value**: Click the lock again (actions with an @reference, after one run): each action keeps what its references picked last run. Conditions still choose the branch and $variables still read live.
 - **Hold across run**: Keeps those rolls the same for one loop run. The tests still run every frame, so a frame can still take another branch.
 - **Hide from prompt**: The variables the rules set print nothing; other modules can still read them.
 

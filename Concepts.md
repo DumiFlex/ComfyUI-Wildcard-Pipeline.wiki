@@ -75,7 +75,7 @@ Not every field reads everything. Anything a field doesn't read prints as typed,
 |---|---|---|---|
 | Wildcard option | — | ✓ | ✓ |
 | Fixed value | — | — | ✓ |
-| Combine template | ✓ | nothing | ✓ |
+| Combine template | ✓ | ✓ | ✓ |
 | Derivation "then" value | ✓ | ✓ | ✓ |
 | Derivation "if" value | — | — | — |
 | Assembler template | ✓ | nothing | as typed |
@@ -101,7 +101,7 @@ Not every field reads everything. Anything a field doesn't read prints as typed,
 Text fields that understand pipeline syntax colour what they recognise. Two kinds of token matter here:
 
 - **Variables** (`$mood`, `$outfit.SHOES`) read a variable from the Context. They are ordinary text in their own colour, wherever variables can be read: combine and derivation text and the Prompt Assembler template. You edit them like any other word. Each name keeps the same colour everywhere, so `$mood` in a combine matches the one in the Assembler's variable strip. Hover one to see which module writes it, or that it binds at runtime.
-- **Ref chips** (`@{abcd1234#Mood}`) embed a fresh pick from another module. They appear where references work: wildcard options and derivation actions. A chip shows the target's name, not its id, and it is one unit: the caret steps over it in one move and Backspace deletes it whole, so you can't half-delete a reference and leave broken syntax behind.
+- **Ref chips** (`@{abcd1234#Mood}`) embed a fresh pick from another module. They appear where references work: wildcard options, derivation actions and combine templates. A chip shows the target's name, not its id, and it is one unit: the caret steps over it in one move and Backspace deletes it whole, so you can't half-delete a reference and leave broken syntax behind.
 
 Under the chip the field still stores plain text. Copying a chip copies its syntax, and pasting that syntax anywhere turns back into the same chip.
 
@@ -206,6 +206,7 @@ Open a module's editor (or right-click its row) and use the **Runtime** buttons:
 - **Hold across run**: The module rolls once per Generate and keeps that result on every loop frame. The next Generate rolls again. Good for keeping one character or outfit through a batch.
 - **Lock pick / Lock seed**: The module keeps the same result on every frame and every Generate until you unlock it. Good for an art style you've settled on. Wildcards call it Lock pick, other modules Lock seed.
 - **Lock value (wildcards)**: Click the row's lock a second time: the wildcard always takes the option it picked last run, whatever the seed, and constraints above it keep their source fitting that option. Everything inside the option holds too: each `@reference` in it (and the references inside those) keeps the pick it had, even when a rule or filter would now narrow it differently, and `{a|b}` choices in its text stay put. If a held option was deleted from its wildcard, that spot rolls again and WP Debug says so. With **Hold across run** also on, every loop frame shows frame 0's text. A third click unlocks. It needs one run first; until then the second click unlocks.
+- **Lock value (combines and derivations)**: On a combine or derivation whose text has an `@reference`, the second click keeps what those references picked last run, and its `{a|b}` choices, even when a rule or filter would now narrow them differently. Its `$variables` still read live, and a derivation still picks its branch by its conditions. The row shows how many picks it holds (**2 picks held**). Text with no reference has only the seed lock.
 - **From a WP Toggles toggle**: A toggle's **When on** can lock rows of any WP Context while it is on. See [WP Toggles](Nodes#lock-rows-of-wp-context-nodes).
 
 > [!TIP]
