@@ -51,6 +51,8 @@ The assistant's routes check every request: requests from other websites are ref
 
 Started with `--listen`, ComfyUI is open to your network, and anyone who can reach it can use the assistant and its keys. Settings › AI shows a warning when that is the case.
 
+The assistant only calls servers you allowed. The built-in services and Ollama, LM Studio and llama.cpp on their default ports on this PC work right away. Any other address (another port, a second PC, SearXNG, Crawl4AI) goes on its own line in `ai-allowed-servers.txt`, in the `wildcard-pipeline` folder of ComfyUI's user directory, or in the `WP_AI_ALLOWED_URLS` environment variable (comma-separated). No request can change that list, so nobody on your network can point ComfyUI at another machine. Settings shows the exact line when an address is missing.
+
 API keys are only sent to the address they were saved for. Each answer stops after its time limit, and Stop ends the model's work straight away.
 
 ---

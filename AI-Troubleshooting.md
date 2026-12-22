@@ -5,6 +5,7 @@
 ## Common problems
 
 - **It can't connect**: Press Test connection in Settings › AI assistant. Check the server is running and the address and port are right. A saved key is only sent to the address it was saved for, so paste it again after changing the address.
+- **This server isn't on your allowed list**: The assistant only calls servers you approved. Copy the line Settings › AI assistant shows into `ai-allowed-servers.txt` (the path is shown too), save the file and press Check again. An address you used before this check was added needs it once.
 - **Refused when using a domain**: Requests that don't come from a local address are refused. If you reach ComfyUI through your own domain name, add it to WP_AI_ALLOWED_HOSTS and restart ComfyUI.
 - **Tool calls show as text**: In Ollama, Qwen 3.5 / 3.6 models pulled from Hugging Face miss the tool-call reader. Make a Modelfile copy as described on Set up a model.
 - **It forgets or ignores instructions**: The model probably has too little context. Load it with at least 16k, or 32k for chats that take several steps (LM Studio: Context Length in the load settings). Ollama gets the Most context to use setting. Test connection warns when it is too small.
