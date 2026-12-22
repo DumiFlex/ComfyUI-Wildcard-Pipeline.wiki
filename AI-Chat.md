@@ -82,6 +82,7 @@ Select text anywhere in the manager and a small bar appears: **Explain** sends i
 
 - **Stop**: Ends the answer.
 - **Try again**: The circular arrow under the last answer asks the same message again; the new answer replaces the old one. It waits until you undo changes you applied from that answer.
+- **Stopped: the model was repeating itself**: A model, mostly a small local one, can get stuck writing the same passage over and over. The chat notices, stops it and asks once more. If it gets stuck again, you keep what it wrote before that, with Try again beside the notice.
 - **Edit**: The pencil on your last message puts it back in the box to change and send again (Esc cancels).
 - **Copy**: Copies an answer as Markdown.
 - **Thumbs up / down**: Rates an answer; the same thumb again takes it back. The rating is kept with the chat on your computer only and is never sent anywhere.
