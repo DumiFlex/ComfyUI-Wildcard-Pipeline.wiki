@@ -66,6 +66,10 @@ To compare options side by side, open **Sweep combinations** on the loop, switch
 
 Switch on **Hold across run** on a row, such as the character, and every frame keeps that pick while the rest changes. The next Generate picks a new one. See [Keep something the same](How-To#keep-something-the-same).
 
+### Something different on every frame
+
+Switch on **No repeats** on a wildcard row and no frame takes an option another frame already took, until all of them have been used: eight images with eight different hats. See [No repeats across frames](Concepts#no-repeats-across-frames).
+
 ### Number the frames
 
 `$iteration` is the frame number and `$iteration_total` the count. They're hidden from the prompt until you click their globe and Σ buttons on the loop. A derivation can also test `$iteration` to tell a story over the frames.

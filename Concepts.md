@@ -198,12 +198,27 @@ Every **WP Context** has a `seed`. The seed decides what each wildcard picks. Sa
 
 Each module rolls on its own, so moving modules around, adding an option to one wildcard or adding a new module never changes what the others picked. To get back a prompt you liked, set the seed back to the number it used (WP Debug shows it).
 
+### No repeats across frames
+
+On its own, every frame rolls without knowing what the others got: with 10 options of equal weight, 8 frames almost always hold a repeat. Switch on **No repeats** in a wildcard's editor (or right-click its row → **No repeats across frames**) and each frame leaves out what the frames before it took.
+
+![WP Context with a no repeats badge on the Place row, beside the six prompts of one loop run, each in a different place](Images/no-repeats.png)
+
+*Six frames, six places. Time of day rolls as usual, so it may repeat.*
+
+- More frames than options? Every option comes up once, then a new round starts. The same option never comes up twice in a row, unless only one is allowed.
+- Weights, filters and constraints still count: a frame picks among the unused options they allow. When they leave only used ones, it takes the least used.
+- The empty (null) option isn't a repeat. It keeps its own chance on every frame.
+- The same seed gives the same set. A frame that wouldn't have repeated keeps the pick it had with the switch off.
+- A pick you lock to its value on one frame is left out of the other frames, before and after it. A row with a seed lock on Base keeps its one pick.
+
 ### Keep something steady
 
 Open a module's editor (or right-click its row) and use the **Runtime** buttons:
 
 - **Nothing (default)**: The module rolls again on every Generate and on every loop frame.
 - **Hold across run**: The module rolls once per Generate and keeps that result on every loop frame. The next Generate rolls again. Good for keeping one character or outfit through a batch.
+- **No repeats**: Wildcards only, and the other way round: no frame of a loop run takes an option another frame already took, until all of them have been used. See [No repeats across frames](#no-repeats-across-frames).
 - **Lock pick / Lock seed**: The module keeps the same result on every frame and every Generate until you unlock it. Good for an art style you've settled on. Wildcards call it Lock pick, other modules Lock seed.
 - **Lock value (wildcards)**: Click the row's lock a second time: the wildcard always takes the option it picked last run, whatever the seed, and constraints above it keep their source fitting that option. Everything inside the option holds too: each `@reference` in it (and the references inside those) keeps the pick it had, even when a rule or filter would now narrow it differently, and `{a|b}` choices in its text stay put. If a held option was deleted from its wildcard, that spot rolls again and WP Debug says so. With **Hold across run** also on, every loop frame shows frame 0's text. A third click unlocks. It needs one run first; until then the second click unlocks.
 - **Lock value (combines and derivations)**: On a combine or derivation whose text has an `@reference`, the second click keeps what those references picked last run, and its `{a|b}` choices, even when a rule or filter would now narrow them differently. Its `$variables` still read live, and a derivation still picks its branch by its conditions. The row shows how many picks it holds (**2 picks held**). Text with no reference has only the seed lock.
