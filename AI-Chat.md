@@ -98,7 +98,7 @@ In **Library health**, **Fix** on a row and **Fix all with AI** on a group send 
 
 After a run in the **Test Runner**, the bar above the results offers **Explain this run**, **Fix the warnings** and **Why do I never get…**. The assistant runs the scenario again itself to check its answer and offers fixes as cards.
 
-It answers questions about Wildcard Pipeline from these docs and names the page it used. It doesn't guess: if the docs don't cover something, it says so. On any docs page, **Ask the assistant** explains the page in simpler words.
+It answers questions about Wildcard Pipeline from these docs. The pages it used show as chips, in its words or in a **From the docs** line under them, and a click opens the page at the section it read. It doesn't guess: if the docs don't cover something, it says so. On any docs page, **Ask the assistant** explains the page in simpler words.
 
 Select text anywhere in the manager and a small bar appears: **Explain** sends it to the chat, **Ask** quotes it in the message box. `Ctrl+Shift+X` explains the selection directly. Turn the bar off with **Settings › AI assistant › Show Explain on selected text**.
 
@@ -135,14 +135,14 @@ When the answer is done, its work folds under one line, such as **Worked for 41 
 
 You can close the chat while it works: the answer keeps coming. When it lands with the chat closed, a note with **Open** shows in the corner (also when it asks you something or asks to search the web). While the tab is in the background, a dot goes in front of the tab's title until you come back, and with **Notify when AI work finishes** on (under **Settings › AI assistant › Chat**) the browser shows a notification; click it to come back to the chat. Your browser asks once when you turn it on, and only allows it on `localhost`, `127.0.0.1` or an https address.
 
-A thanks or a 👍 gets an emoji reaction straight away, without asking the model. If you delete an item the answer mentioned, its chip is struck through.
+A thanks or a 👍 gets an emoji reaction straight away, without asking the model. A joke, good news or something you love gets one next to its answer, and a bigger request wears 👀 from the moment you send it until its answer is there. If you delete an item the answer mentioned, its chip is struck through.
 
 > [!TIP]
 > Chat works best with a model that follows instructions well. A small model may need a second try or a more specific request; see [Troubleshooting](AI-Troubleshooting).
 
 ## Good to know
 
-**How it works.** **Replies.** Replies use Markdown: headings, lists, tables, quotes and code blocks with a copy button. Prompt syntax is coloured like in the editors: a variable in its own colour with `.0` / `.SHOES` in amber and `.neg` in red, and a variable the run sets (`$iteration`, `$model_family` and the other WP Model Info ones) underlined dotted, since rules can read it but nothing writes it. Every item it mentions is a chip you can click, also when the model wrote the name in backticks, and a list of three or more items shows as a compact item list. Lines starting "Tip:" or "Warning:" (or a GitHub-style `[!NOTE]` alert) stand out. Links show as text and are never opened. Code blocks over 20 lines are folded, and one that holds prompt text is headed "Prompt". The copy, rating and time row closes the answer, below its cards. Text you put in backticks shows as code in your own message too.
+**How it works.** **Replies.** Replies use Markdown: headings, lists, tables, quotes and code blocks with a copy button. Prompt syntax is coloured like in the editors: a variable in its own colour with `.0` / `.SHOES` in amber and `.neg` in red, and a variable the run sets (`$iteration`, `$model_family` and the other WP Model Info ones) underlined dotted, since rules can read it but nothing writes it. Every item it mentions is a chip you can click, also when the model wrote the name in backticks, and a list of three or more items shows as a compact item list. Lines starting "Tip:" or "Warning:" (or a GitHub-style `[!NOTE]` alert) stand out. Links to other sites show as text and are never opened. Code blocks over 20 lines are folded, and one that holds prompt text is headed "Prompt". The copy, rating and time row closes the answer, below its cards. Text you put in backticks shows as code in your own message too.
 
 **Finding the right item.** Before the model answers, the chat searches your library for what your message is about and hands it the clear matches, so "make the outfit wildcard warmer" starts from the right item. The search reads option texts, values and rules, not only names, and broad subjects widen ("characters" also finds hair and eye wildcards). It runs on a full-text index, so it stays quick with thousands of items. A how-to question also gets pointers to the matching docs sections.
 
