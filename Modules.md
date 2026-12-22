@@ -311,6 +311,15 @@ Start the value with a normal branch. A counter is one rule: IF `$count` exists,
 
 ![The derivation editor: both actions of a frame counter have Keep across frames ticked, and the next rule reads $mood.prev.](Images/derivation-keep-across-frames.png)
 
+**Set a kept variable only here.** The keep belongs to the variable, not to the rule: the next frame starts with whatever the variable holds when this node finishes. If something else writes it too:
+
+| Written by | What happens |
+|---|---|
+| A row above, in the same node | It runs on every frame and replaces the kept value before your rule reads it. A wildcard that rolls `$count` does this, so a counter on it never climbs. |
+| A row below, in the same node | Its value is the one the next frame starts with. |
+| A node above | From the second frame on, the kept value wins, unless that node keeps the variable as well. |
+| A node below | Changes the variable from there on, but isn't carried back to the next frame. |
+
 > [!NOTE]
 > - Without a Loop, Keep across frames is a plain write.
 > - Frames the Loop skips (bypassed in Edit frame) still count: the node runs them quietly, so frame 4 continues from frame 3.
@@ -318,9 +327,24 @@ Start the value with a normal branch. A counter is one rule: IF `$count` exists,
 > - Keep does nothing on Add to negative and Replace negative, which write no value.
 > - A pack that uses either one needs this version or newer.
 
-### LoRA by model
+### Start from an example
 
-**LoRA by model** in the editor adds a ready-made rule for WP Model Info: if `$model_variant` is pony, `$loras` gets a Pony LoRA tag; if illustrious, an Illustrious one; otherwise nothing. Put your LoRA names in, add a branch per model you use, and write `$loras` in your template.
+**Examples**, beside **Add rule** in the editor, adds a ready-made rule under the ones you have. Swap its variables and words for your own.
+
+| Example | What it adds |
+|---|---|
+| Add a detail that fits a pick | If `$season` is winter, append a scarf to `$outfit`; if summer, sunglasses. |
+| Only when two things match | If `$time` is night AND `$weather` is rain, append neon reflections to `$lighting`. |
+| Fill in when nothing was picked | If `$background` is missing or empty, write a plain background. |
+| Keep things out of the picture | If `$place` contains indoors, add sky and trees to its negative. |
+| Character LoRA replaces the subject | If `$lora_character` is true, write `$lora_character_words` over `$subject`. Switched off, the rolled subject stays. |
+| Outfit LoRA replaces the outfit | The same for `$lora_outfit`, `$lora_outfit_words` and `$outfit`. |
+| Style LoRA adds to the style | If `$lora_style` is true, append `$lora_style_words` after the rolled `$style`, so both print. |
+| LoRA by model | For WP Model Info: sets `$loras` to a Pony or Illustrious LoRA tag by `$model_variant`, otherwise nothing. Put your LoRA names in, add a branch per model you use, and write `$loras` in your template. |
+| Quality words by model | For WP Model Info: sets `$quality` to the words Pony or Illustrious knows, and plain ones for the rest. |
+| Count the frames | For WP Context Loop: `$count` goes 1, 2, 3 with Keep across frames. |
+
+The LoRA rules read two variables. `$lora_character` is the switch: a toggle in WP Toggles, or a Boolean wired into a WP Context Injector. `$lora_character_words` holds the LoRA's trigger words, wired into the Injector. Put both nodes above the derivation. If the toggle writes its own text, test `$lora_character.bool` instead. To keep part of the rolled text, write it after the words: `$lora_outfit_words, $accessories`.
 
 ### Change it for one node
 

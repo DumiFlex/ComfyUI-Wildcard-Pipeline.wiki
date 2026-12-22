@@ -371,7 +371,7 @@ Check once what the node reads for your checkpoint, then pin the variant or add 
 
 ### LoRAs per model
 
-In the derivation editor, **LoRA by model** adds a ready-made rule: if `$model_variant` is pony, set `$loras` to a Pony LoRA tag; if illustrious, an Illustrious one; otherwise leave it empty. Swap the placeholder LoRA names for yours, add branches for other variants, and put `$loras` in your Assembler template. The same pattern works for quality tags, negatives or anything else a derivation can write.
+In the derivation editor, **Examples › LoRA by model** adds a ready-made rule: if `$model_variant` is pony, set `$loras` to a Pony LoRA tag; if illustrious, an Illustrious one; otherwise leave it empty. Swap the placeholder LoRA names for yours, add branches for other variants, and put `$loras` in your Assembler template. The same pattern works for quality tags, negatives or anything else a derivation can write.
 
 ### Options per model in one wildcard
 
