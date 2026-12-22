@@ -336,10 +336,11 @@ Pony and Illustrious are both SDXL underneath, so `$model_family` reads sdxl for
 
 Some models read in ways you might not expect:
 
-- **Flux.1 and Flux.2**: Both read as flux.
-- **Anima**: Probably reads as cosmos.
-- **Z-Image**: Probably reads as lumina2.
-- **Models with no entry**: Krea 2, Kolors and others read as their class name, in lower case with underscores.
+- **Flux.1, Flux.2 and FLUX 3**: All read as flux.
+- **Qwen-Image and Qwen-Image 2.1**: Both read as qwen_image.
+- **Video models**: Wan reads as wan, every LTX model as ltxv, MiniMax H3 as minimax_h3.
+- **Z-Image, Krea 2, Anima**: Read as zimage, krea2 and anima.
+- **Models with no entry**: Kolors and others read as their class name, in lower case with underscores.
 - **Merges**: A file name without "noob", "pony" or "illustrious" in it gets no variant.
 
 Check once what the node reads for your checkpoint, then pin the variant or add a rule for its file name. Notes per model are on **Writing prompts for your model**.
