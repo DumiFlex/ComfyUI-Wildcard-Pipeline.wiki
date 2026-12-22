@@ -807,6 +807,10 @@ Write `a $style portrait of $subject, $lighting` and the Assembler puts each var
 
 **How empty variables are tidied.** When a variable comes out empty, the commas around it and a joining word left with nothing after it ("with", "and") are removed. Your own words stay: with `$hat`, `$scarf` and `$place` empty, `a girl wearing $hat with $scarf, $pose, in the $place` gives "a girl wearing, sitting". Write templates that still read well when something is empty (put the verb inside a combine), and use WP Prompt Cleaner to remove duplicates. Emoticon tags such as `:d` are kept.
 
+### JSON prompts
+
+Some models, such as Ideogram 4 and FLUX.2, also read a prompt written as JSON. Set **JSON** next to **preview** and the template is JSON with `$variables` inside its quotes. Quotes and line breaks in a rolled value are escaped and empty values are left out, so what comes out is always valid JSON. The preview shows it laid out over several lines, or names the line with a mistake. See [Write a JSON prompt](How-To#write-a-json-prompt).
+
 ### A prompt per frame
 
 With a **WP Context Loop** upstream that runs more than one frame, a **Frame** bar shows above the template, like WP Toggles'. Empty (**Base**) is the prompt and negative every frame uses. Pick a frame (in this bar, with the preview's arrows, or in the Loop's **Edit frame**) and the template, the negative and the preview show that frame. Type while a frame is shown and the change goes into that frame only: it gets its own prompt or negative, and the bar counts the frames that have one.
@@ -887,6 +891,10 @@ Wire a prompt, usually from a **WP Prompt Assembler**, into the Cleaner. It tidi
 ### Mode
 
 **Tags** is for comma-separated tag lists, the usual SD style: the Cleaner works tag by tag. **Text** is for sentences: tag rules such as duplicate removal are off, and the blocklist removes just the word, not the whole phrase.
+
+### JSON prompts
+
+When the text is a JSON prompt, the Cleaner sees that by itself. Each rule then works inside each value on its own, so nothing breaks the JSON. Names, numbers, colors written `#RRGGBB`, and the values under `text` and `type` are never changed. A value a rule empties leaves with its name. JSON values are usually sentences, so **Text** mode suits them best.
 
 ### Presets
 

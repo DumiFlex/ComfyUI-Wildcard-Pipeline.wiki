@@ -6,6 +6,7 @@ Short recipes for the things people ask most.
 - [Make variations in one click](#make-variations-in-one-click)
 - [Make two picks agree](#make-two-picks-agree)
 - [Keep something the same](#keep-something-the-same)
+- [Write a JSON prompt](#write-a-json-prompt)
 - [Share a pack or workflow](#share-a-pack-or-workflow)
 
 ---
@@ -136,6 +137,43 @@ Run the **Test Runner** over a few hundred seeds: the Samples tab shows every pa
 - A lock keeps the module's dice the same. If you edit its options, or a constraint above it changes the odds, the result can still change. Hold across run keeps the finished text instead.
 - Hide from prompt and Hold across run apply to every frame, so they're greyed out while you edit a single frame.
 - The full story of seeds is on [Seeds & loops](Concepts#seeds--loops).
+
+---
+
+## Write a JSON prompt
+
+*Fill a JSON prompt for Ideogram 4 or FLUX.2 from your wildcards, valid whatever they roll.*
+
+### Switch the Assembler to JSON
+
+1. On a **WP Prompt Assembler**, click **JSON** next to **preview**.
+2. Click the page button beside it and pick a layout. The prompt you already wrote goes into its main description; or type your own JSON.
+3. Put your `$variables` inside the quotes. The chips and the `$` list work as always.
+4. Wire `prompt` into the model's text encoder or prompt box.
+
+![A WP Prompt Assembler set to JSON with a FLUX.2 template, its preview laid out over several lines, and the one-line JSON the node printed.](Images/json-prompt.png)
+
+*A FLUX.2 layout filled from a Context. $companion rolled nothing, so its subject is left out, and the quotes in the sign are escaped.*
+
+### What it does with your variables
+
+- **Values are escaped**: A quote or a line break in a rolled value can't break the JSON.
+- **Empty values are left out**: When every variable in a value came out empty, the value goes together with its name. When every variable in a list item did, the whole item goes. What you typed yourself stays.
+- **Without quotes: numbers and lists**: `"seed": $n` puts a number in as a number, and `true`, `false`, a list or a JSON object as they are. Any other text gets its quotes. A wildcard that picks several becomes a list.
+- **Small slips are fine**: A comma after the last item and a line break inside quotes are accepted. For anything else the preview names the line, and the run stops with the same message.
+
+### The layouts
+
+- **Ideogram 4 · photo**: A description, a style with camera and light, then the background and the elements in it. Ideogram was trained on these names in this order, so keep the order.
+- **Ideogram 4 · poster with text**: An art style instead of a camera, and an element of type `text` whose text is lettered in the image exactly as written.
+- **FLUX.2**: Scene, subjects, style, lighting, mood and camera. FLUX.2 takes any names you like.
+
+### Good to know
+
+- The `negative` output stays plain text. FLUX.2 has no negative prompt: write what you want to see instead.
+- With a loop, a frame's own prompt is JSON too: the switch counts for every frame.
+- Loading a library template that is JSON turns the switch on, and loading a text one turns it off.
+- [WP Prompt Cleaner](Nodes#wp-prompt-cleaner) recognizes a JSON prompt and cleans each value on its own.
 
 ---
 
