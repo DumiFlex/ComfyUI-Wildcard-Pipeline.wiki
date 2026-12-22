@@ -15,7 +15,7 @@
 5. **Install** adds everything, tagged with the pack's name, and tells you how to wire it: the bundle in a WP Context, the template in a WP Prompt Assembler, an Injector row per input. **Undo** removes all of it.
 
 > [!TIP]
-> Building takes one request per item, so a local model needs a few minutes. Use a builder model. If an item fails, you can retry it, rebuild it or leave it out.
+> Building takes one request per item, so a local model needs a few minutes. When the server answers several requests side by side (Basalt, llama.cpp or LM Studio with parallel slots, a cloud model), items that don't depend on each other are written at the same time; see Requests at once in [AI Setup](AI-Setup). Use a builder model. If an item fails, you can retry it, rebuild it or leave it out.
 
 ## Pack settings
 
