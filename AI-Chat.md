@@ -14,11 +14,17 @@ Press **AI** in the top bar to open the chat. Some things to try:
 
 The assistant searches and reads your items and these docs by itself; the lines above each reply say what it looked at. It also sees the page you're on: in an editor it reads the item as it is now, unsaved changes included, so "this wildcard" means what you see.
 
-A new chat offers a few starter questions that fit the page you're on. **What can you do?** lists the rest.
+An empty chat starts with four subjects: **Write something new**, **Build a pack**, **Find out why** and **Tidy up**. Each offers a few ready requests; picking one puts it in the box, where you can change it before you send it. Below them are questions about the page you're on, chats to pick up again (those with changes still waiting come first, with **Review**), and the most serious thing Library health found, with **Ask**.
 
 ## Point at things with @
 
 Type **@** and a few letters to pick a wildcard, module or bundle, so "add more options to @Hairstyle" can't land on a look-alike. Type **$** for a variable. With tag and model completion on, a few letters also offer Danbooru tags, LoRAs and embeddings. This works in the chat box, every Draft with AI box and the Pack builder.
+
+## Save requests you repeat
+
+Type **/** at the start of an empty box to pick a request you saved. It works in the chat, every Draft with AI box and the Pack builder. To save one, hover over a message you sent and click the bookmark, or type **/** and choose **Manage saved requests**, where you can also change and delete them.
+
+Put what changes each time in square brackets: "Rewrite the options of `[item]` in the style of `[style]`". When you pick it, the first blank is selected, so you type over it (or use **@**), and **Tab** goes to the next one.
 
 ## When it asks you first
 
@@ -31,9 +37,9 @@ The assistant only ever proposes. Every change is a card, and nothing happens un
 - **Apply**: Makes the change. A change to the item open in your editor goes into the editor; keep it with Save there. Other changes save to the library.
 - **Undo**: Puts back what the card replaced, or deletes what it created.
 - **Dismiss**: Tells the assistant you said no.
-- **Open in editor**: On a new item: fills the editor with it so you can change things before you save.
+- **Open in editor**: On a new item: fills the editor with it so you can change things before you save. On a change to a wildcard: opens its page with the change shown there.
 - **Apply all**: On a card that needs others first (a constraint between two new wildcards): applies them in order.
-- **Magnifier**: Opens the whole card in a larger window, with every option. Its ticks are the card's: untick options, items or new categories there, then press **Apply**.
+- **Magnifier**: Opens the whole card in a larger window, with every option. Its ticks are the card's: untick options, items or new categories there, then Apply. In a plan card it opens the review window at that change.
 
 A card draws the change the way its editor shows the item. A wildcard change lists the options it touches: **+** for a new one, struck through for a removed one, and old → new for a changed text, share of the draw, tag, negative or fallback. The options it leaves alone fold into "N unchanged"; the magnifier lists them too. A change to an item's description, tags, category or rating shows each as old → new, with the category's own chip. Category, tag and bulk cards show the chips you see in the library. A derivation change shows its IF / ELIF / ELSE blocks with the changed branches marked (a dropped ELSE struck through, an added action with **+**), a constraint change marks the changed cells of its grid and its changed exceptions, and a bundle change lists its items in order with **+** added, struck through removed, **↕** moved (from its old place), on → off and use settings old → new. A fixed values change shows its Variable / Value / Negative table with the changed cells old → new, a template or combine change marks the words it adds and drops along with the variables it now reads or no longer reads, and a delete card lists what goes with its category chip and rating, how many items a dropped category or tag leaves, and that Undo makes them again. Parts a change leaves alone fold into "N unchanged".
 
@@ -44,6 +50,12 @@ An answer with two or more changes shows them as one **plan card** with numbered
 When one card creates categories and others file items into them, the filing cards show each new category in the colour and icon the Create categories card gives it and say "from Create categories". Either can be applied first; the category is made once.
 
 Every card is checked before you see it, and warns about things like a wildcard that mixes two subjects, repeated options, or a constraint that can leave a wildcard empty. A warning with **Fix it** (for example **Merge the repeats** or **Even out the weights**) fixes the card in place; **Fix all** runs every one. **Ask to fix** asks the assistant for a corrected card.
+
+**Review** on a plan card opens its changes in a window, one at a time. The list on the left says what you decided about each; the right side shows the selected change, either **Changes only** or the **Whole item**. Below it, **What it does to a prompt** runs your items on one seed as they are now and with the change (plus the ones you accepted), and marks the words that differ. It picks a seed where the change shows, and **Another seed** finds the next one. It reads the prompt through the template that uses these items, saves nothing and doesn't ask the model.
+
+Accepting and skipping only mark a change. **Apply N accepted** applies the accepted ones in order and dismisses the skipped ones; anything you didn't decide on keeps waiting, and closing the window keeps your marks. Accepting a change also accepts what it needs. Keys: **J** / **K** move, **Space** accepts, **X** skips, **Enter** applies.
+
+While you have a wildcard open, a change to it also shows on its page. New options stand at the end of the option list, tinted, and you can edit them there first. A changed or removed option says so in its own row. The bar above the list names everything proposed, the description and tags included. The tick keeps a change, the cross skips it, and **Keep all** / **Skip all** answer the rest. Nothing is in the item until you keep it, and a kept change only writes the part it is about, so your own unsaved edits stay. Press **Save** to store what you kept. The card in the chat follows along.
 
 ## What it can change
 
@@ -68,9 +80,21 @@ It only changes items you named, have open, or that its last answer showed you. 
 
 With a model that sees images (Gemma 3, Qwen2.5-VL, Llama 3.2 Vision, Claude, GPT-4o and others), attach up to 4 images: the image button, paste, or drop them on the chat. Try **Make wildcards from this image**: the assistant describes the subject, clothing, pose, setting, lighting, style and camera, and proposes wildcards from them.
 
-Images are shrunk to at most 1568 pixels on the long side and saved again as JPEG, which drops camera details and location. The model sees the newest 8 images of a chat. If your server says the model can't see images, the image button is off.
+Images are shrunk to at most 1568 pixels on the long side and saved again as JPEG, which drops camera details and location. The model sees the newest 8 images of a chat. If your server says the model can't see images, they aren't attached.
 
-## Ask about a test run or the docs
+## Drop an image to read its prompt, or a list
+
+Many tools save the prompt inside the PNG (ComfyUI, A1111, Forge, SwarmUI, InvokeAI, NovelAI). Attach one and the chat shows that prompt above the box: **Make a pack from this prompt** opens the [Pack builder](AI-Pack-Builder) with it filled in, and **Split it into wildcards** asks in the chat. This also works with a model that can't see images. The file is read in your browser.
+
+In a ComfyUI image the prompt is found when it was typed into the text box that feeds the sampler. A prompt a node put together while it ran, as WP Prompt Assembler does, isn't stored in the image, only the workflow is.
+
+A **.txt** file is read as a list, one option per line; empty lines and lines that start with `#` are left out. For more than about 5,000 characters, or a folder of wildcard files, use [wildcard import](How-To).
+
+## Ask about a run, a warning or the docs
+
+On the canvas, **Ask** in **WP Debug**'s header hands the run you are looking at to the assistant: its warnings, what every variable ended up as and why each step came out so. A warning in its Warnings tab has its own **Ask**, and so does a row with a warning in a WP Context (right-click, **Ask about this warning**), before any run. The manager opens in a tab with the report above the message box; nothing is sent until you press Send. The assistant can fix library items with cards. It can't change the canvas, so for those it says what to click. The buttons show once an assistant model is set.
+
+In **Library health**, **Fix** on a row and **Fix all with AI** on a group send the finding to the chat, which proposes each fix as a card. You can also just ask "what is wrong in my library?": it runs the same checks.
 
 After a run in the **Test Runner**, the bar above the results offers **Explain this run**, **Fix the warnings** and **Why do I never get…**. The assistant runs the scenario again itself to check its answer and offers fixes as cards.
 
@@ -88,7 +112,9 @@ Select text anywhere in the manager and a small bar appears: **Explain** sends i
 - **Thumbs up / down**: Rates an answer; the same thumb again takes it back. The rating is kept with the chat on your computer only and is never sent anywhere.
 - **Delete this turn**: The bin under an answer removes it and the message it answered, for you and for the model from the next message on. A summary written before keeps what it said. Not while an answer is being written.
 - **Time, tokens, finished**: At the right under each answer: how long it took (time waiting on you left out), the tokens it used and when it finished. Click the tokens for the usage card: how full the context was and what filled it (instructions, tools, library summary, messages), what the answer read (and how much came from the cache), wrote (and how much of that was thinking) and its model calls, and its time split into the model and the tools, with the time to the first token and the speed.
-- **Chats**: Your saved chats, newest first, with search. Rename, pin or delete each. ComfyUI keeps the newest 100 plus every pinned one.
+- **Start a new chat from here**: The signpost under an answer starts a new chat that knows everything up to that answer, so you can try another direction. The old chat stays in Chats, and changes you applied stay applied.
+- **Full page**: The button beside the × gives the assistant the whole page: your chats on the left, the conversation in the middle and every change of this chat on the right. Untick what you don't want, Test first runs one prompt with and without the ticked changes, and Apply writes them in order; what is done moves below with Undo. Esc, or opening any page, puts the chat back at the side. Narrower windows leave out the chats, then the changes.
+- **Chats**: Your saved chats, newest first, with search. Each says how many of its changes still wait for you, or how many you applied. Rename, pin or delete each. ComfyUI keeps the newest 100 plus every pinned one.
 - **New chat**: Starts over with an empty box.
 - **Model and thinking**: The chip under the message box, next to Send, shows the model and how hard it thinks (the level's mark is a tiny neural net that wires up more links from Min to Max). Click it to pick a model from the list (a search box shows past six) and a thinking level from the strip under it, which has only the levels this model takes (Auto, Off and On for an on/off model, up to all eight of Min to Max), with a line on what the chosen level means. Both are the same settings as Settings › AI assistant. When a model shows only On and Off but takes levels, **Edit levels** next to Thinking opens Settings › AI assistant › Thinking levels to set them by hand (OpenAI-style servers: llama.cpp, LM Studio, OpenRouter, custom).
 - **Switching models**: A new model answers from the next message on. If the new model can't carry on, start a new chat. When the server says which models are in memory (Ollama, LM Studio, llama.cpp's router, or a launcher with `/v1/model-status`), a loaded one has a green dot and "loaded"; a grey dot means the server loads it first, which takes a while. When the server doesn't say, no dot shows. A launcher that reports its backend down counts as nothing loaded. Settings marks them the same way.
@@ -143,6 +169,8 @@ A thanks or a 👍 gets an emoji reaction straight away, without asking the mode
 **Settings › AI assistant › About my library** holds a short note, up to 600 characters, that the assistant reads before every request: the chat, every Draft with AI panel and the Pack builder. Use it for what it can't guess from one request, such as "My wildcards use booru tags, all lowercase", "Variables are snake_case, like $hair_colour" or "I write for Illustrious. Never add artist names." Short, concrete lines work best, above all on small local models. The app's own rules come first, so a note can't turn off a safety check or a permission, and a note that asks for a minor or non-consent in a sexual context isn't saved.
 
 **Suggest** asks your model for a first draft from your library summary (names, variables, tags, how you write options) and puts it in the box. Nothing is saved until you press **Save**, so edit it first; **Put back** returns to the saved note. A chat keeps the note it started with, so its prompt never changes under it (and a local server keeps reusing what it already read); start a new chat to use a new note.
+
+You can also say it in the chat: "remember that I never use artist names". The assistant answers with a card that shows the line it would add. Apply puts it at the end of the note, Undo takes that line out again, and nothing is written without your click. When the note is full, the card rewrites it shorter and shows what changed. This is the only setting the assistant can propose a change to.
 
 **Other languages.** Write in any language your model knows. The chat's own checks (question or change, how many options, did the cards get the negatives, fallback or rules you asked for) read English, so a message that isn't English is first read into English by one short call to your model, for those checks only. The model still answers your own words, and an English message costs no extra call. **Settings › AI assistant › Chat › Language you write in** is **Automatic** by default; **English** never makes the call, **Another language** always does.
 

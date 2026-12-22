@@ -1169,6 +1169,7 @@ Wire a Context's output into a **WP Debug**. After each Generate it shows everyt
 
 - **Run seed**: The seed the run depends on, labelled where it comes from: the Context Loop's seed, a WP Seeds base seed, a Seeds row, or a Context's own seed, whichever most Contexts run on. Click to copy it.
 - **+N seeds**: Shows when some Contexts run on another seed. Point at it to see every Context's seed and where it came from; click it for the Trace, whose node headers say the source beside each seed.
+- **Ask**: Opens the [AI assistant](AI-Chat) in the manager with this run attached, to explain why it came out so. Each warning has its own. Shows once an assistant model is set.
 - **‹ ›**: After a Context Loop, step through the frames' runs. It follows the frame picked under the Loop's **Edit frame**, and stepping here picks that frame on the Loop too.
 
 > [!TIP]

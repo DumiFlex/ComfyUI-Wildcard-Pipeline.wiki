@@ -1,6 +1,6 @@
 # Organize and import
 
-*Sort the library with AI, tidy an imported pack, and the delete permission.*
+*Sort the library with AI, reword a whole bundle, tidy an imported pack, and the delete permission.*
 
 ## Organize the library
 
@@ -12,6 +12,20 @@
 It reuses your categories and tags where they fit; new ones are dashed and created when you apply. Bundles have no category. Only items that would change are listed.
 
 In the chat you can also ask for this directly: "make a Weather category", "rename Clothes to Outfits", "rename #warm to #cozy". Renaming a tag to one you already have merges the two.
+
+## Make a version of a bundle
+
+**Make a version** in a saved bundle's editor rewords the whole bundle at once: "For Flux: plain phrases instead of tags", "Make it all winter". You can also ask for it in the chat.
+
+1. **Say how it should differ** and press **Plan it**. The plan names the version, sets a guide for every item and ticks the items that need new words. Change any of it.
+2. **Write** goes through the ticked items, several at once when the server can. Each text shows old and new; untick one to keep the old wording, or write an item again with a note. You can close the window while it writes.
+3. **Rules and test** lists the rules that moved along, runs both versions on 60 seeds and shows one prompt before and after.
+4. **Save a copy** makes a new bundle and new items for what changed; the rest stays shared with the original. **Change this bundle** rewrites the items in place, also in other bundles that hold them, which it names. The toast has **Undo**.
+
+- Only wording changes: options, weights, tags, variables, references and the run order stay. A new text that drops or adds a `$variable` or `@` reference is asked for once more, then the old wording stays and the item says why.
+- A constraint rule or derivation test that names an option follows its new text without the AI. A test no wording can keep ("contains red" over texts that no longer share a word) is split up or listed as a note.
+- The wildcards a bundle reaches through `@` and the template that prints it are part of the plan too.
+- On some seeds a reference may roll another option, because its roll depends on the words beside it. The odds are the same.
 
 ## Tidy up an imported wildcard pack
 

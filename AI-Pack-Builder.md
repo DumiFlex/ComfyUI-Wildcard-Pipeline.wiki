@@ -38,6 +38,7 @@ These are preferences for any pack. What the pack is about (its subject, LoRAs, 
 ## Working on the plan
 
 - **Questions.** Answer by clicking, type your own under **Other**, or press **Decide for me** (**Decide the rest** for all open ones). Then **Send answers**. Your answers show under **You decided** and the model's guesses under **The assistant assumed**; click either to change it.
+- **List or Map.** **Map** draws the items as boxes and the rules between them as lines that say what each rule does, such as *elven never gun*. Click a box or a line to edit that item under the map. Items no rule touches are listed below as **On their own**. **One prompt in outline** shows the kinds one image could combine under those rules; **Another** picks again.
 - **What the pack must meet.** Under your request, the assistant lists what you asked for as a checklist: the subject, each part that varies, each rule ("elves never carry guns"), each share ("a hat 30% of the time") and the style. The planner must meet every line, each item reads them, and the test run checks them: a rule line needs a rule between the parts it names, a part line a slot or words in the sample prompts. One that isn't met shows as a problem that comes from the plan. Click a line to change it, × takes it out, **Add** adds one; the next **Update plan** sends the changed list.
 - **Edit an item.** Click it to change it by hand, ask the AI to change just that item, or remove it. **Add an item**, **Add a slot** or **Add a relation** adds your own. What you edit by hand is marked "yours" and kept through every update.
 - **Change the plan.** Type what to change and press **Update plan**. Each item then says whether it's new or what changed. **Plan 2 of 3** flips between versions, and nothing is overwritten.
@@ -63,6 +64,7 @@ The quick checks under the plan only look at names: an empty list means every ru
 
 - **Start from a prompt you like.** Paste a prompt and the planner splits it into parts, one wildcard each, to make more like it.
 - **Extend with AI** in a bundle's editor opens the Pack builder on that bundle: describe what to add ("a weather wildcard the outfits follow"). New items are installed where they belong, and Undo puts the bundle back. **Add to the bundle** waits until at least one new item (not just the template) has built.
+- **Make a version** in a bundle's editor rewords all of it for another model, season or style, as a copy. See [Organize and import](AI-Organize-and-Import).
 - **Make sub-bundles** in a bundle's editor groups its children by a name you type, pick or let **Suggest with AI** choose. The AI only groups children that sit next to each other, so the run order stays the same.
 - **Open in Pack builder** on a chat card fills the Describe step with the pack the chat suggested, and any settings it suggested show as recommended. It doesn't start planning, so you can add reference images and check the settings first.
 
