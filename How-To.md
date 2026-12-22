@@ -67,6 +67,10 @@ To compare options side by side, open **Sweep combinations** on the loop, switch
 
 Switch on **Hold across run** on a row, such as the character, and every frame keeps that pick while the rest changes. The next Generate picks a new one. See [Keep something the same](How-To#keep-something-the-same).
 
+### The next option on every Generate
+
+Right-click a wildcard row → **Roll in order** and set the WP Context's **control after generate** to **increment**: every Generate takes the next option in the list. Set ComfyUI's batch count to the number of options to get them all. See [One option after another](Concepts#one-option-after-another).
+
 ### Something different on every frame
 
 Switch on **No repeats** on a wildcard row and no frame takes an option another frame already took, until all of them have been used: eight images with eight different hats. See [No repeats across frames](Concepts#no-repeats-across-frames).
