@@ -71,6 +71,10 @@ Switch on **Hold across run** on a row, such as the character, and every frame k
 
 Switch on **No repeats** on a wildcard row and no frame takes an option another frame already took, until all of them have been used: eight images with eight different hats. See [No repeats across frames](Concepts#no-repeats-across-frames).
 
+### Name the files after the picks
+
+Wire the last WP Context into a [WP File Name](Nodes#wp-file-name) and its **name** into Save Image's `filename_prefix`. `$character/$outfit_%date%` puts each frame in a folder per character, named after its outfit.
+
 ### Number the frames
 
 `$iteration` is the frame number and `$iteration_total` the count. They're hidden from the prompt until you click their globe and Σ buttons on the loop. A derivation can also test `$iteration` to tell a story over the frames.
