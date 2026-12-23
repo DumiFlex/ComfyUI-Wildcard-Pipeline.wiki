@@ -7,7 +7,7 @@
 - With a local server (Ollama, LM Studio, llama.cpp), nothing leaves your PC.
 - With Claude or OpenAI, what you ask about goes to that provider under your account. Requests to OpenAI ask it not to store the response.
 - Chats are stored only in ComfyUI's own database on your PC.
-- Web search, page reading and Danbooru lookups only run after you set them up, and ask each time unless you turn that off.
+- Web search, page reading and Danbooru lookups only run after you set them up, and ask each time unless you turn that off. The same goes for searching the community site, which needs no setup: a search sends only its words, reading a pack only its address, both from your browser and without your account.
 
 > [!WARNING]
 > ComfyUI has no login, so anyone who can reach its port can use the assistant while it is on, which spends your credits on a paid provider. Keep it off on a ComfyUI you share.
@@ -31,7 +31,7 @@ Each chat message sends the chat so far again; the provider may cache it for a f
 ## What it can and can't do
 
 - It can search and read your library and these docs, run test stacks in memory, open pages and point at things, and propose changes as cards.
-- It can't touch files, change its own settings, install or publish packs, or open web pages outside the web search you allow.
+- It can't touch files, change its own settings, install or publish packs, or open web pages outside the web and community searches you allow.
 - Nothing is saved until you press **Apply**, unless you turned on **Apply small changes automatically** for descriptions, tags and categories (still with Undo).
 - It can only propose deleting when you allow it, and every delete waits for you.
 - Its replies can't contain links, images or HTML, so showing a reply can't send your data anywhere.
