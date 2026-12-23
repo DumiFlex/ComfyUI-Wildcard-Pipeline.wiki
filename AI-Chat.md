@@ -151,6 +151,8 @@ You can close the chat while it works: the answer keeps coming. When it lands wi
 
 A thanks or a 👍 gets an emoji reaction straight away, without asking the model. A joke, good news or something you love gets one next to its answer, and a bigger request wears 👀 from the moment you send it until its answer is there. If you delete an item the answer mentioned, its chip is struck through.
 
+**Hover a chip** to see what the item holds without leaving the chat: a wildcard's first options with their share, a rule, a combine's text or a bundle's items, with its description, category, tags and the bundles it is in. The card has **Open**, and **Copy reference** for a wildcard. Tabbing to a chip opens it too, and Escape closes it. A dashed chip is an item that isn't in your library yet: its card shows what applying the change card would make. A grey chip is a name several items share: its card lists them, so you can open the right one.
+
 > [!TIP]
 > Chat works best with a model that follows instructions well. A small model may need a second try or a more specific request; see [Troubleshooting](AI-Troubleshooting).
 

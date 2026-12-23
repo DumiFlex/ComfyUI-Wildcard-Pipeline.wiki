@@ -22,6 +22,7 @@
 - **Make a version**: Your request, the bundle's names, variables and texts, those of the wildcards it points at, and the template that prints it.
 - **Pack builder**: Your description, settings and answers, a sample prompt if given, a summary of your library's style, the bundle's modules when extending, and what the pack has built so far.
 - **Sub-bundle suggestions**: The children's names, types and variables.
+- **Check with AI (wildcard packs)**: The pack's list names, some lines of each list, and the lines that lost something in the conversion.
 - **Images**: Go to the model with their message, shrunk and re-saved first, which drops camera details and location.
 - **Meaning search**: Each item's name, variable, tags, description and first options, and your search phrases, go to the embedding server.
 - **Web**: A search sends only its words to your search engine; a page read fetches that page; a Danbooru lookup sends one tag.
