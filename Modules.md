@@ -36,6 +36,8 @@ A wildcard holds options such as "a cat", "a dog", "a fox" and picks one each ru
 3. Add options, one per row, or paste a list with **Bulk edit**.
 4. Save, then add it to a WP Context with **Add module**.
 
+Open a saved item of any kind and its details (name, category, tags and description) sit on one line, so the options are what you see first. **Edit details** opens them, **Fold** closes them again. The sub-categories fold the same way, and their line names each group with how many options carry each tag. To have them start open, set **Details at the top** and **Sub-categories panel** in **Settings → Editing**.
+
 ### Option fields
 
 - **Value**: The text that goes into the prompt, such as "a cat". It can hold {a|b} choices and @{} references to other wildcards.
