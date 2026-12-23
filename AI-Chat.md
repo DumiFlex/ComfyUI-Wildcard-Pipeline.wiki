@@ -75,7 +75,8 @@ It only changes items you named, have open, or that its last answer showed you. 
 
 - **Show you around.** It opens an editor, a docs page or a Settings section, and points at the part you asked about with an outline and a caption. Esc or a click closes it. On a list it can select rows for you.
 - **Use the page's AI tools.** It can open an item and ask its Describe or Draft with AI panel for you, open **Organize with AI** on the rows it means, or set up and run the Test Runner. You review the result there as usual.
-- **Run a stack on the engine.** Before it answers, it can run modules from your library and report what moves ("wool coat 40% → 0%"). Running changes nothing in your library. The run shows as a card with **Open in Test Runner**.
+- **Run a stack on the engine.** Before it answers, it can run modules from your library and report what moves ("wool coat 40% → 0%"). Running changes nothing in your library. The run shows as a card with **Open in Test Runner**. It can pretend WP nodes are wired in front ("run this over 4 frames", "with $rain switched on").
+- **Run your saved tests again.** Ask "did my edit break anything?" and it runs the Test Runner scenarios you saved and compares each with its baseline on the same seeds. A card says which came out the same and what changed. It can also run them with a change it proposed, before you apply it.
 
 ## Images
 
