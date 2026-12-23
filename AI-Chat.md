@@ -96,6 +96,10 @@ A **.txt** file is read as a list, one option per line; empty lines and lines th
 
 On the canvas, **Ask** in **WP Debug**'s header hands the run you are looking at to the assistant: its warnings, what every variable ended up as and why each step came out so. A warning in its Warnings tab has its own **Ask**, and so does a row with a warning in a WP Context (right-click, **Ask about this warning**), before any run. The manager opens in a tab with the report above the message box; nothing is sent until you press Send. The assistant can fix library items with cards. It can't change the canvas, so for those it says what to click. The buttons show once an assistant model is set.
 
+With your workflow open in another tab, just ask about it: "why is $outfit empty?", "what does my workflow roll?", "what sets $hair?". The assistant reads the graph as it is on the canvas, saved or not, and answers with the node and the row: which nodes set and read a variable in run order, what the canvas flags, and what a few test runs of your WP nodes came out as. It only reads: to change the canvas, it tells you what to click.
+
+A **Read your open workflow** line above the answer lists the nodes it read. Only WP nodes are read in full. The nodes wired to them go along as a name and their sockets, without anything typed in them, and the rest of the graph, notes included, stays on the canvas. With an online model it asks first: once, or for the whole chat.
+
 In **Library health**, **Fix** on a row and **Fix all with AI** on a group send the finding to the chat, which proposes each fix as a card. You can also just ask "what is wrong in my library?": it runs the same checks.
 
 After a run in the **Test Runner**, the bar above the results offers **Explain this run**, **Fix the warnings** and **Why do I never get…**. The assistant runs the scenario again itself to check its answer and offers fixes as cards.
