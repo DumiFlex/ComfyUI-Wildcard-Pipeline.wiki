@@ -7,6 +7,7 @@ Short recipes for the things people ask most.
 - [Make two picks agree](#make-two-picks-agree)
 - [Keep something the same](#keep-something-the-same)
 - [Write a JSON prompt](#write-a-json-prompt)
+- [Go back to an earlier version](#go-back-to-an-earlier-version)
 - [Share a pack or workflow](#share-a-pack-or-workflow)
 
 ---
@@ -182,6 +183,35 @@ Run the **Test Runner** over a few hundred seeds: the Samples tab shows every pa
 - With a loop, a frame's own prompt is JSON too: the switch counts for every frame.
 - Loading a library template that is JSON turns the switch on, and loading a text one turns it off.
 - [WP Prompt Cleaner](Nodes#wp-prompt-cleaner) recognizes a JSON prompt and cleans each value on its own.
+
+---
+
+## Go back to an earlier version
+
+Every save of a wildcard, fixed values, combine, derivation or constraint keeps the version it replaces. So does a change from an assistant card or a community update.
+
+### See what changed
+
+Open the module and press **History** at the bottom of its editor.
+
+- Each save in the list says what is different now, for example "2 options added, description changed".
+- The right side shows only what changed since then: options, values, rules, tag groups, and the name, description, category and tags.
+- It compares with what is in the editor, including changes you haven't saved yet.
+- **Show saved data** shows the stored version as JSON.
+
+![Version history: each save says what is different now, and the picked one lists what changed](Images/version-history.png)
+
+### Put it back
+
+- **Restore this version** puts all of it in the editor.
+- **Restore only the content** leaves the name, description, category and tags as they are; **Restore only the details** does the opposite.
+- In a wildcard, the arrow at the end of a line puts back that one option.
+
+Nothing is stored until you press **Save**, and saving keeps the version you had, so you can go back again. You can also ask the assistant: "what did I change in @Outfit?" or "put yesterday's version of @Outfit back".
+
+### How many are kept
+
+The last ten saves. A very large module keeps fewer, but always at least three. Bundles and prompt templates keep no earlier versions, and versions are never published to the community.
 
 ---
 

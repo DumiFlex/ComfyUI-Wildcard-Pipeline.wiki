@@ -65,6 +65,7 @@ While you have a wildcard open, a change to it also shows on its page. New optio
 - Create constraints, or change their rules, their reach, or the wildcard on either side.
 - Create bundles in the right running order with per-use settings, and group a pack into sub-bundles.
 - Change descriptions, tags, categories and ratings, find duplicates, and tell you what reads a variable before you rename it.
+- Tell you what changed in a module since an earlier save, and put that version back, or only its content or its details. See [Go back to an earlier version](How-To#go-back-to-an-earlier-version).
 - Make or rename categories and rename library tags everywhere. Each is a card with Undo.
 - Hand a whole new pack to the [Pack builder](AI-Pack-Builder) with **Open in Pack builder**, along with the settings it recommends for it.
 
