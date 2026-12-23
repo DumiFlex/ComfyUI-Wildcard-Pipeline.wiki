@@ -27,6 +27,17 @@ In the chat you can also ask for this directly: "make a Weather category", "rena
 - The wildcards a bundle reaches through `@` and the template that prints it are part of the plan too.
 - On some seeds a reference may roll another option, because its roll depends on the words beside it. The odds are the same.
 
+## Check a wildcard pack before you import it
+
+**Check with AI** sits on the review step of **Import / Export → Wildcard packs**. The converter still does the conversion; the assistant reads samples of the result and lists suggestions. Nothing is imported until you continue.
+
+- **Repaired lines.** Lines marked **Needs a look** get a version that works here: a reference to a missing list points at one you have, a leftover command goes. Each repair is checked: it must be valid, keep the line's references and most of its words, and add almost nothing.
+- **Clearer names** for wildcards ("hats_v2" becomes "Hats") and for tag groups ("clothes (2)" becomes "era"). References follow.
+- **Lists that look like one**, such as hair_red and hair_blonde, and merged lists that don't belong together. These start unticked, since they change the pack's shape.
+- **A short summary**: what the pack makes and which wildcards to start with.
+
+Tick what you want and press **Use suggestions**: the pack converts again with them, and **Undo** takes them back. A big pack goes out in small requests; one check reads up to 400 lines that need a look and the 300 wildcards that matter most.
+
 ## Tidy up an imported wildcard pack
 
 Packs imported in **Import / Export → Wildcard packs** arrive as flat lists. After the import, press **Tag and connect with AI**. The chat opens and asks the assistant to tag the options, group the tags, link the lists with constraints (with a fallback where a rule could leave a list empty), gather them into a bundle and run a test. Every change is a card; the option text stays as it was.
