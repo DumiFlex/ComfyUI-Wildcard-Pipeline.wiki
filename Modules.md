@@ -232,7 +232,7 @@ You can also sprinkle `{a|b|c}` inline picks directly inside the template for an
 - `$name.0`, `$outfit.SHOES` and `$name.neg` read one pick of a multi-pick, an accepts group, or a variable's negatives.
 - `@{Colors}` draws a fresh pick from another wildcard each run, as in a wildcard option: type `@` to pick one. Its filters (`@{Colors:warm}`), `!null` and multi-picks (`{2$$, $$@{Colors}}`) work too, and its option negatives go into the combine's negative. A reference sets no variable, so if anything else needs the same pick, make it a wildcard above and read its `$var`.
 
-A constraint whose target is used only inside the combine's references still reaches it: pick the combine row in the constraint's reach list. Publishing a combine with a reference lists the wildcard it points at as a dependency, and needs the community site on schema 17.
+A constraint whose target is used only inside the combine's references still reaches it: pick the combine row in the constraint's reach list. Sharing a combine with a reference takes the wildcard it points at along.
 
 > [!TIP]
 > The variables your template reads show as chips under it. A chip marked missing means no module above sets that variable.

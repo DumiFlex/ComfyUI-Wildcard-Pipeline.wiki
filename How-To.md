@@ -217,7 +217,7 @@ The last ten saves. A very large module keeps fewer, but always at least three. 
 
 ## Share a pack or workflow
 
-*Send a workflow, export modules to a file, or publish to the community.*
+*Send a workflow, export modules to a file, or share anything with a link.*
 
 ### Share a workflow
 
@@ -246,9 +246,22 @@ To bring one in, use the **Import** tab: pick the file or paste its text, choose
 
 Every pack page on the community site has the same **Wildcard files (.zip)** download.
 
-### Publish to the community
+### Share by link, or with everyone
 
-On a module or bundle, the **Publish to community** button opens the publish form with everything filled in; the Export tab has the same button for a selection. Others find it in the **Community** tab and install it in one click, with the wildcards it needs.
+On a module or bundle, **Share** opens the Share window; the Export tab has the same button for a selection. Everything the item uses travels with it in one pack: the wildcards it references, bundles inside a bundle, and their categories.
+
+1. Pick who gets it. **People with the link** keeps it out of every list and search; **Everyone** also puts it in the **Community** tab.
+2. Check the title, the example prompts, the description and the rating, then press **Get link**. The first time, you sign in to the community site there.
+3. Copy the link and send it. **List it for everyone** makes it public later, and you can add pictures.
+
+Share the same item again to send an update: the link stays the same, and people who have it are offered the new version.
+
+### Open a link someone sent you
+
+- Press **Add to ComfyUI** on the post's page. It opens in your own **Community** tab, where **Install** adds it. The first time, the page asks where your ComfyUI runs (usually `127.0.0.1:8188`).
+- Or paste the link in the manager: **Import / Export** → **Import** → **Paste JSON or a link…**.
+
+Both work for posts only people with the link can see. Things you already have are left alone, and you are only asked about ones that differ from yours. When the author sends a new version, the item shows **v2 available**: **Update in place** replaces it and the items that came with it, and keeps what you had in each module's version history.
 
 > [!TIP]
 > A pack that uses a newer feature asks people on an older version to update before it installs, so nothing gets dropped on the way.
