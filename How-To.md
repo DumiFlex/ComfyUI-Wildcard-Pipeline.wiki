@@ -217,11 +217,18 @@ The last ten saves. A very large module keeps fewer, but always at least three. 
 
 ## Share a pack or workflow
 
-*Send a workflow, export modules to a file, or share anything with a link.*
+*Share a workflow or a whole pack with a link, or export modules to a file.*
 
 ### Share a workflow
 
-Save the workflow in ComfyUI as usual and send the file. Every row on a WP Context is a copy of the module, so the workflow runs on another machine even if that library is empty.
+Right-click the empty canvas → **WP: Share this workflow** (or **Extensions** › **Wildcard Pipeline** in ComfyUI's menu). The Share window opens with a copy of the open workflow, for people with the link or for everyone, and you can add pictures of what it makes.
+
+- **Keys and passwords are taken out** of the copy, and folders are cut from file paths. The window names what was removed. Your own workflow is not changed.
+- It also lists what stays in: names of your pictures, notes and web addresses. Your prompts and settings stay in too. To leave something out, change it and share again.
+- Share the same workflow again to send a new version under the same link.
+- **Open in ComfyUI** on a shared workflow opens it in a new workflow tab. The ones you have open stay as they are, and nothing runs until you press Run.
+
+Or save the workflow in ComfyUI as usual and send the file, which holds everything as it is, keys too. Every row on a WP Context is a copy of the module, so the workflow runs on another machine even if that library is empty.
 
 - An `@{…}` reference looks on the node first, then in the library. Keep every wildcard a reference needs on the node (switched off is fine) and it works anywhere.
 - The person you send it to sees **missing** on rows they don't have. Right-click → **Save to library** adds them.
@@ -262,6 +269,10 @@ Share the same item again to send an update: the link stays the same, and people
 - Or paste the link in the manager: **Import / Export** → **Import** → **Paste JSON or a link…**.
 
 Both work for posts only people with the link can see. Things you already have are left alone, and you are only asked about ones that differ from yours. When the author sends a new version, the item shows **v2 available**: **Update in place** replaces it and the items that came with it, and keeps what you had in each module's version history.
+
+### Keep posts together in a collection
+
+On the community site, **Save to a collection** on a post puts it in a list of yours. Give each post a note on why it's there and drag them into order. A collection can be for you alone, for people with its link, or for everyone on the **Collections** page.
 
 > [!TIP]
 > A pack that uses a newer feature asks people on an older version to update before it installs, so nothing gets dropped on the way.
