@@ -11,6 +11,7 @@
 - [[Nodes]]
 - [[Modules]]
 - [[Concepts]]
+- [[Mascots]]
 
 ### 🤖 AI assistant
 
